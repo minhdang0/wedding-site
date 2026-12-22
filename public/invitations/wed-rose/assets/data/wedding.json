@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 2,
+  "theme": null,
+  "site": {
+    "title": "Thiệp Cưới — {groom} & {bride} | {dateCompact}",
+    "description": "{groom} & {bride} — {dateHuman}, {venue}, {city}."
+  },
+  "couple": {
+    "groom": {
+      "name": "Hoàng Vinh",
+      "parents": {
+        "father": "Nguyễn Văn Hùng",
+        "mother": "Trần Thị Lan"
+      },
+      "address": [
+        "Số 96 Nguyễn Vân Bình,",
+        "Yên Bắc Duy Tiên Hà Nam"
+      ]
+    },
+    "bride": {
+      "name": "Nguyễn Nhung",
+      "parents": {
+        "father": "Nguyễn Văn Hùng",
+        "mother": "Trần Thị Lan"
+      },
+      "address": [
+        "Số 96 Nguyễn Vân Bình,",
+        "Yên Bắc Duy Tiên Hà Nam"
+      ]
+    }
+  },
+  "event": {
+    "date": "2026-12-25",
+    "time": "10:30",
+    "countdownTime": "09:00",
+    "lunarDate": "(Tức ngày 15/9 Bính Ngọ)",
+    "venue": "GEM Center",
+    "city": "Hà Nam",
+    "schedule": [
+      {
+        "label": "Đón khách",
+        "time": "17:00"
+      },
+      {
+        "label": "Khai tiệc",
+        "time": "18:30"
+      }
+    ],
+    "ceremonies": {
+      "groom": null,
+      "bride": null
+    }
+  },
+  "locations": [
+    {
+      "side": "groom",
+      "label": "Chú rể",
+      "address": "Số 96 Nguyễn Vân Bình, Yên Bắc, Duy Tiên, Hà Nam",
+      "mapUrl": ""
+    },
+    {
+      "side": "bride",
+      "label": "Cô dâu",
+      "address": "Số 96 Nguyễn Vân Bình, Yên Bắc, Duy Tiên, Hà Nam",
+      "mapUrl": ""
+    }
+  ],
+  "stories": {
+    "groom": {
+      "role": "Chú rể",
+      "text": "Gặp em, mọi con đường anh đi đều có điểm đến.",
+      "image": "./assets/img/groom.jpg",
+      "imageAlt": "Chú rể Hoàng Vinh"
+    },
+    "bride": {
+      "role": "Cô dâu",
+      "text": "Anh là bình yên của em, hôm nay và mãi mãi.",
+      "image": "./assets/img/bride.jpg",
+      "imageAlt": "Cô dâu Nguyễn Nhung"
+    }
+  },
+  "timeline": [
+    {
+      "year": "2021",
+      "title": "Gặp nhau",
+      "text": "Một chiều thu Hà Nội, quán cà phê nhỏ trên phố Nguyễn Hữu Huân, và một cuốn sách để quên.",
+      "image": "./assets/img/image2.jpg"
+    },
+    {
+      "year": "2023",
+      "title": "Cùng đi xa",
+      "text": "Chuyến Đà Lạt đầu tiên, chiếc xe máy cũ và một cơn mưa bất chợt. Từ hôm đó mọi kế hoạch đều có hai người.",
+      "image": "./assets/img/image3.jpg"
+    },
+    {
+      "year": "2024",
+      "title": "Lời cầu hôn",
+      "text": "Dưới ánh đèn thành phố, một câu hỏi giản dị và một cái gật đầu đầy nước mắt.",
+      "image": "./assets/img/image4.jpg"
+    },
+    {
+      "year": "2026",
+      "title": "Về chung một nhà",
+      "text": "Và rất mong có bạn ở đó, cùng chứng kiến khoảnh khắc này.",
+      "image": "./assets/img/image5.jpg"
+    }
+  ],
+  "images": {
+    "envelope": "./assets/icon/couple.png",
+    "heroSlides": [
+      {
+        "src": "./assets/img/vuon-nang/cua-so.webp",
+        "alt": "Ảnh cưới 1"
+      },
+      {
+        "src": "./assets/img/vuon-nang/ben-nhau.webp",
+        "alt": "Ảnh cưới 2"
+      },
+      {
+        "src": "./assets/img/vuon-nang/bac-them.webp",
+        "alt": "Ảnh cưới 3"
+      },
+      {
+        "src": "./assets/img/vuon-nang/cong-hoa.webp",
+        "alt": "Ảnh cưới 4"
+      }
+    ],
+    "introduction": "./assets/img/vuon-nang/khan-voan.webp",
+    "gallery": [
+      "./assets/img/vuon-nang/cua-so.webp",
+      "./assets/img/vuon-nang/ben-nhau.webp",
+      "./assets/img/vuon-nang/cai-hoa.webp",
+      "./assets/img/vuon-nang/co-dau.webp",
+      "./assets/img/vuon-nang/chu-re.webp",
+      "./assets/img/vuon-nang/bac-them.webp",
+      "./assets/img/vuon-nang/nam-tay.webp",
+      "./assets/img/vuon-nang/khan-voan.webp",
+      "./assets/img/vuon-nang/nhan-cuoi.webp",
+      "./assets/img/vuon-nang/khieu-vu.webp",
+      "./assets/img/vuon-nang/thu-tinh.webp",
+      "./assets/img/vuon-nang/hoa-giay.webp",
+      "./assets/img/vuon-nang/cong-hoa.webp",
+      "./assets/img/vuon-nang/xe-cuoi.webp",
+      "./assets/img/vuon-nang/ben-ho.webp",
+      "./assets/img/vuon-nang/dem-nen.webp",
+      "./assets/img/vuon-nang/chay-tren-co.webp",
+      "./assets/img/vuon-nang/duoi-mua.webp",
+      "./assets/img/vuon-nang/bong-nang.webp",
+      "./assets/img/vuon-nang/ban-tiec.webp"
+    ],
+    "countdownMain": {
+      "src": "",
+      "alt": ""
+    },
+    "countdown": [
+      "./assets/img/hero1.jpg",
+      "./assets/img/hero2.jpg",
+      "./assets/img/hero3.jpg",
+      "./assets/img/hero4.jpg"
+    ],
+    "calendar": "./assets/img/hero3.jpg",
+    "thanks": null
+  },
+  "gift": {
+    "groom": null,
+    "bride": null
+  },
+  "music": {
+    "audio": "./assets/sound/vaycuoi.mp3",
+    "icon": "./assets/icon/music-note.png"
+  },
+  "rsvp": {
+    "endpoint": null
+  }
+}

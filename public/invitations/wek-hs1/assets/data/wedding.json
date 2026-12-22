@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 2,
+  "theme": null,
+  "site": {
+    "title": "{groom} & {bride} - Wedding Invitation",
+    "description": "Thiệp mời cưới {groom} & {bride} — {dateHuman}."
+  },
+  "couple": {
+    "groom": {
+      "name": "Hoàng Nam",
+      "parents": {
+        "father": "Nguyễn Văn Hùng",
+        "mother": "Trần Thị Lan"
+      },
+      "address": [
+        "Số 96 Nguyễn Vân Bình,",
+        "Yên Bắc Duy Tiên Hà Nam"
+      ]
+    },
+    "bride": {
+      "name": "Nguyễn Hoài",
+      "parents": {
+        "father": "Lê Văn Bình",
+        "mother": "Phạm Thị Mai"
+      },
+      "address": [
+        "Số 213 Nguyễn Hữu Tiến,",
+        "Đồng Văn Duy Tiên Hà Nam"
+      ]
+    }
+  },
+  "event": {
+    "date": "2026-12-19",
+    "time": "10:30",
+    "countdownTime": "09:00",
+    "lunarDate": "(Tức ngày 19/11 Bính Ngọ)",
+    "venue": "Tư gia họ nhà trai",
+    "city": null,
+    "schedule": [
+      {
+        "label": "Lễ thành hôn",
+        "time": "09:00"
+      },
+      {
+        "label": "Đón khách",
+        "time": "17:00"
+      },
+      {
+        "label": "Khai tiệc",
+        "time": "18:30"
+      }
+    ],
+    "ceremonies": {
+      "groom": null,
+      "bride": null
+    }
+  },
+  "locations": [
+    {
+      "side": "groom",
+      "label": "Tư gia họ nhà trai",
+      "address": "Số 213 Nguyễn Hữu Tiến, Đồng Văn Duy Tiên Hà Nam",
+      "mapUrl": ""
+    }
+  ],
+  "stories": {
+    "groom": {
+      "role": "Trưởng Nam",
+      "text": "Tình yêu không chỉ là lời nói, mà là cách chúng ta cùng bước đi qua những năm tháng.",
+      "image": "./assets/img/image2.jpg",
+      "imageAlt": "Chú rể Hoàng Nam"
+    },
+    "bride": {
+      "role": "Út Nữ",
+      "text": "Em chọn cùng anh viết tiếp chương hạnh phúc nhất đời mình.",
+      "image": "./assets/img/image3.jpg",
+      "imageAlt": "Cô dâu"
+    }
+  },
+  "timeline": [],
+  "images": {
+    "envelope": null,
+    "heroSlides": [
+      {
+        "src": "./assets/img/vuon-nang/bong-nang.webp",
+        "alt": "Ảnh cưới 1"
+      },
+      {
+        "src": "./assets/img/vuon-nang/ben-nhau.webp",
+        "alt": "Ảnh cưới 2"
+      },
+      {
+        "src": "./assets/img/vuon-nang/bac-them.webp",
+        "alt": "Ảnh cưới 3"
+      },
+      {
+        "src": "./assets/img/vuon-nang/cong-hoa.webp",
+        "alt": "Ảnh cưới 4"
+      }
+    ],
+    "introduction": "./assets/img/vuon-nang/khan-voan.webp",
+    "gallery": [
+      "./assets/img/vuon-nang/bong-nang.webp",
+      "./assets/img/vuon-nang/ben-nhau.webp",
+      "./assets/img/vuon-nang/cai-hoa.webp",
+      "./assets/img/vuon-nang/co-dau.webp",
+      "./assets/img/vuon-nang/chu-re.webp",
+      "./assets/img/vuon-nang/bac-them.webp",
+      "./assets/img/vuon-nang/nam-tay.webp",
+      "./assets/img/vuon-nang/khan-voan.webp",
+      "./assets/img/vuon-nang/nhan-cuoi.webp",
+      "./assets/img/vuon-nang/khieu-vu.webp",
+      "./assets/img/vuon-nang/thu-tinh.webp",
+      "./assets/img/vuon-nang/hoa-giay.webp",
+      "./assets/img/vuon-nang/cong-hoa.webp",
+      "./assets/img/vuon-nang/xe-cuoi.webp",
+      "./assets/img/vuon-nang/ben-ho.webp",
+      "./assets/img/vuon-nang/dem-nen.webp",
+      "./assets/img/vuon-nang/cua-so.webp",
+      "./assets/img/vuon-nang/chay-tren-co.webp",
+      "./assets/img/vuon-nang/duoi-mua.webp",
+      "./assets/img/vuon-nang/ban-tiec.webp"
+    ],
+    "countdownMain": {
+      "src": "./assets/img/image10.jpg",
+      "alt": "Ảnh cưới"
+    },
+    "countdown": [
+      "./assets/img/image4.jpg",
+      "./assets/img/image6.jpg",
+      "./assets/img/image8.jpg",
+      "./assets/img/image5.jpg"
+    ],
+    "calendar": null,
+    "thanks": "./assets/img/vuon-nang/khieu-vu.webp"
+  },
+  "gift": {
+    "groom": {
+      "holder": "",
+      "bank": "",
+      "accountNumber": "1234567890",
+      "qr": ""
+    },
+    "bride": null
+  },
+  "music": {
+    "audio": "./assets/music/vaycuoi.mp3",
+    "icon": null
+  },
+  "rsvp": {
+    "endpoint": ""
+  }
+}

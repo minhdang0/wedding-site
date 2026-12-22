@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 2,
+  "theme": "thu",
+  "site": {
+    "title": "{groom} & {bride} - Wedding Invitation",
+    "description": "Thiệp mời cưới {groom} & {bride} — {dateHuman}."
+  },
+  "couple": {
+    "groom": {
+      "name": "Hoàng Long",
+      "parents": {
+        "father": "Vũ Minh Tuấn",
+        "mother": "Hoàng Thị Lan"
+      },
+      "address": [
+        "Số 12 Phan Đình Phùng,",
+        "Quận Ba Đình, Hà Nội"
+      ]
+    },
+    "bride": {
+      "name": "Bảo Anh",
+      "parents": {
+        "father": "Đặng Văn Khoa",
+        "mother": "Trịnh Thị Nga"
+      },
+      "address": [
+        "Số 31 Hàng Bông,",
+        "Quận Hoàn Kiếm, Hà Nội"
+      ]
+    }
+  },
+  "event": {
+    "date": "2027-10-16",
+    "time": "10:30",
+    "countdownTime": "09:00",
+    "lunarDate": "(Tức ngày 17/09 năm Đinh Mùi)",
+    "venue": "Trung tâm hội nghị Cốm Vòng",
+    "city": null,
+    "schedule": [
+      {
+        "label": "Đón khách",
+        "time": "08:30"
+      },
+      {
+        "label": "Lễ thành hôn",
+        "time": "09:00"
+      },
+      {
+        "label": "Khai tiệc",
+        "time": "10:30"
+      }
+    ],
+    "ceremonies": {
+      "groom": null,
+      "bride": null
+    }
+  },
+  "locations": [
+    {
+      "side": "groom",
+      "label": "Trung tâm hội nghị Cốm Vòng",
+      "address": "Số 2 Trần Quang Khải, Hoàn Kiếm, Hà Nội",
+      "mapUrl": ""
+    }
+  ],
+  "stories": {
+    "groom": {
+      "role": "Trưởng Nam",
+      "text": "Mùa thu năm ấy anh gặp em, và chọn em cho mọi mùa sau.",
+      "image": "./assets/img/story-groom.jpg",
+      "imageAlt": "Chú rể Hoàng Long"
+    },
+    "bride": {
+      "role": "Út Nữ",
+      "text": "Em thương anh, như lá vàng thương gió thu.",
+      "image": "./assets/img/story-bride.jpg",
+      "imageAlt": "Cô dâu Bảo Anh"
+    }
+  },
+  "timeline": [],
+  "images": {
+    "envelope": null,
+    "heroSlides": [
+      {
+        "src": "./assets/img/vuon-nang/ben-ho.webp",
+        "alt": "Ảnh cưới 1"
+      },
+      {
+        "src": "./assets/img/vuon-nang/ben-nhau.webp",
+        "alt": "Ảnh cưới 2"
+      },
+      {
+        "src": "./assets/img/vuon-nang/bac-them.webp",
+        "alt": "Ảnh cưới 3"
+      },
+      {
+        "src": "./assets/img/vuon-nang/cong-hoa.webp",
+        "alt": "Ảnh cưới 4"
+      }
+    ],
+    "introduction": "./assets/img/vuon-nang/khan-voan.webp",
+    "gallery": [
+      "./assets/img/vuon-nang/ben-ho.webp",
+      "./assets/img/vuon-nang/ben-nhau.webp",
+      "./assets/img/vuon-nang/cai-hoa.webp",
+      "./assets/img/vuon-nang/co-dau.webp",
+      "./assets/img/vuon-nang/chu-re.webp",
+      "./assets/img/vuon-nang/bac-them.webp",
+      "./assets/img/vuon-nang/nam-tay.webp",
+      "./assets/img/vuon-nang/khan-voan.webp",
+      "./assets/img/vuon-nang/nhan-cuoi.webp",
+      "./assets/img/vuon-nang/khieu-vu.webp",
+      "./assets/img/vuon-nang/thu-tinh.webp",
+      "./assets/img/vuon-nang/hoa-giay.webp",
+      "./assets/img/vuon-nang/cong-hoa.webp",
+      "./assets/img/vuon-nang/xe-cuoi.webp",
+      "./assets/img/vuon-nang/dem-nen.webp",
+      "./assets/img/vuon-nang/cua-so.webp",
+      "./assets/img/vuon-nang/chay-tren-co.webp",
+      "./assets/img/vuon-nang/duoi-mua.webp",
+      "./assets/img/vuon-nang/bong-nang.webp",
+      "./assets/img/vuon-nang/ban-tiec.webp"
+    ],
+    "countdownMain": {
+      "src": "./assets/img/vuon-nang/ben-nhau.webp",
+      "alt": "Ảnh cưới"
+    },
+    "countdown": [
+      "./assets/img/gallery-image2.jpg",
+      "./assets/img/gallery-image3.jpg",
+      "./assets/img/gallery-image4.jpg",
+      "./assets/img/gallery-image5.jpg"
+    ],
+    "calendar": null,
+    "thanks": "./assets/img/vuon-nang/khieu-vu.webp"
+  },
+  "gift": {
+    "groom": {
+      "holder": "VU HOANG LONG",
+      "bank": "BIDV",
+      "accountNumber": "12510000987654",
+      "qr": "./assets/img/qr-groom.png"
+    },
+    "bride": {
+      "holder": "DANG BAO ANH",
+      "bank": "VPBank",
+      "accountNumber": "190288776655",
+      "qr": "./assets/img/qr-bride.png"
+    }
+  },
+  "music": {
+    "audio": "./assets/music/vaycuoi.mp3",
+    "icon": null
+  },
+  "rsvp": {
+    "endpoint": ""
+  }
+}

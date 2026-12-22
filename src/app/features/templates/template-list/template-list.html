@@ -1,0 +1,37 @@
+<section class="container page">
+  <app-section-title
+    kicker="Our collection"
+    title="Mẫu thiệp cưới online"
+    subtitle="Rê chuột lên một mẫu để xem thiệp tự mở cổng và chạy thử từ đầu đến cuối."
+  />
+
+  <div class="toolbar">
+    <div class="chips" role="tablist" aria-label="Lọc theo phong cách">
+      <button type="button" class="chip" [class.is-on]="!tag()" (click)="tag.set('')">Tất cả</button>
+      @for (t of store.tags(); track t) {
+        <button type="button" class="chip" [class.is-on]="tag() === t" (click)="tag.set(t)">{{ t }}</button>
+      }
+    </div>
+    <div class="tools">
+      <input class="input" type="search" placeholder="Tìm mẫu thiệp…" [value]="query()" (input)="query.set($any($event.target).value)" />
+      <select class="input" [value]="sort()" (change)="onSort($any($event.target).value)" aria-label="Sắp xếp">
+        <option value="default">Nổi bật</option>
+        <option value="price-asc">Giá thấp → cao</option>
+        <option value="price-desc">Giá cao → thấp</option>
+      </select>
+    </div>
+  </div>
+
+  @if (!store.loaded()) {
+    <p class="empty">Đang tải mẫu thiệp…</p>
+  } @else {
+    <p class="count">{{ list().length }} mẫu</p>
+    <div class="grid">
+      @for (t of list(); track t.id) {
+        <app-template-card [template]="t" />
+      } @empty {
+        <p class="empty">Không có mẫu nào phù hợp. Thử bỏ bớt bộ lọc nhé.</p>
+      }
+    </div>
+  }
+</section>

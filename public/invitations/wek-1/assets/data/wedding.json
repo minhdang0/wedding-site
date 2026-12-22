@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 2,
+  "theme": null,
+  "site": {
+    "title": "Phùng Vinh - Phương Nhung",
+    "description": ""
+  },
+  "couple": {
+    "groom": {
+      "name": "Phùng Vinh",
+      "parents": {
+        "father": "Ông Phùng Văn Thiết",
+        "mother": "Bà Hoàng Thị Thuý"
+      },
+      "address": []
+    },
+    "bride": {
+      "name": "Phương Nhung",
+      "parents": {
+        "father": "Ông Nguyễn Đức Châu",
+        "mother": "Bà Nguyễn Thị Lan"
+      },
+      "address": []
+    }
+  },
+  "event": {
+    "date": null,
+    "time": null,
+    "countdownTime": null,
+    "lunarDate": null,
+    "venue": null,
+    "city": null,
+    "schedule": [],
+    "ceremonies": {
+      "groom": {
+        "date": "2026-11-25",
+        "time": "16:30",
+        "arrival": "16:00",
+        "ceremony": "16:30",
+        "banquet": "16:30"
+      },
+      "bride": {
+        "date": "2026-11-24",
+        "time": "09:30",
+        "arrival": "09:00",
+        "ceremony": "09:30",
+        "banquet": "12:00"
+      }
+    }
+  },
+  "locations": [
+    {
+      "side": "groom",
+      "label": "Nhà trai",
+      "address": "Tại Nhà riêng - Xóm Cổ Phương, xã Trùng Khánh, Tỉnh Cao Bằng",
+      "mapUrl": "https://www.google.com/maps/place/22%C2%B047'06.9%22N+106%C2%B030'33.3%22E/@22.7857062,106.508718,17.75z/data=!4m4!3m3!8m2!3d22.785245!4d106.509246?entry=ttu&g_ep=EgoyMDI2MTAyOC4wIKXMDSoASAFQAw%3D%3D"
+    },
+    {
+      "side": "bride",
+      "label": "Nhà gái",
+      "address": "Đình Quan Nha Tổ dân phố Quan Nha- phường Duy Tiên- tỉnh Ninh Bình",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=20.63713836669922,105.98127746582031"
+    }
+  ],
+  "stories": {
+    "groom": {
+      "role": "Chú rể",
+      "text": "Anh từng nghĩ hạnh phúc còn xa lắm. Cho đến ngày gặp em.",
+      "image": "./assets/img/gallery-optimized/image8.jpg",
+      "imageAlt": "Chú rể Hoàng Vinh"
+    },
+    "bride": {
+      "role": "Cô dâu",
+      "text": "Chỉ cần một người nắm tay em mỗi sáng thức dậy. Và người ấy, hóa ra, chính là anh.",
+      "image": "./assets/img/gallery-optimized/image10.jpg",
+      "imageAlt": "Cô dâu Nguyễn Nhung"
+    }
+  },
+  "timeline": [],
+  "images": {
+    "envelope": null,
+    "heroSlides": [
+      {
+        "src": "./assets/img/vuon-nang/chay-tren-co.webp",
+        "alt": "Ảnh cưới 1"
+      },
+      {
+        "src": "./assets/img/vuon-nang/ben-nhau.webp",
+        "alt": "Ảnh cưới 2"
+      },
+      {
+        "src": "./assets/img/vuon-nang/bac-them.webp",
+        "alt": "Ảnh cưới 3"
+      }
+    ],
+    "introduction": null,
+    "gallery": [
+      "./assets/img/vuon-nang/chay-tren-co.webp",
+      "./assets/img/vuon-nang/ben-nhau.webp",
+      "./assets/img/vuon-nang/cai-hoa.webp",
+      "./assets/img/vuon-nang/co-dau.webp",
+      "./assets/img/vuon-nang/chu-re.webp",
+      "./assets/img/vuon-nang/bac-them.webp",
+      "./assets/img/vuon-nang/nam-tay.webp",
+      "./assets/img/vuon-nang/khan-voan.webp",
+      "./assets/img/vuon-nang/nhan-cuoi.webp",
+      "./assets/img/vuon-nang/khieu-vu.webp",
+      "./assets/img/vuon-nang/thu-tinh.webp",
+      "./assets/img/vuon-nang/hoa-giay.webp",
+      "./assets/img/vuon-nang/cong-hoa.webp",
+      "./assets/img/vuon-nang/xe-cuoi.webp",
+      "./assets/img/vuon-nang/ben-ho.webp",
+      "./assets/img/vuon-nang/dem-nen.webp",
+      "./assets/img/vuon-nang/cua-so.webp",
+      "./assets/img/vuon-nang/duoi-mua.webp",
+      "./assets/img/vuon-nang/bong-nang.webp",
+      "./assets/img/vuon-nang/ban-tiec.webp"
+    ],
+    "countdownMain": {
+      "src": "./assets/img/image18.jpg",
+      "alt": "Ảnh cưới"
+    },
+    "countdown": [
+      "./assets/img/hero-optimized/hero1.jpg",
+      "./assets/img/hero-optimized/hero2.jpg",
+      "./assets/img/hero-optimized/hero3.jpg",
+      "./assets/img/hero-optimized/hero4.jpg"
+    ],
+    "calendar": null,
+    "thanks": null
+  },
+  "gift": {
+    "groom": {
+      "holder": "PHUNG VAN VINH",
+      "bank": "VIB",
+      "accountNumber": "044871214",
+      "qr": "./assets/img/groom-qr.jpg"
+    },
+    "bride": {
+      "holder": "NGUYEN THI NHUNG",
+      "bank": "BIDV",
+      "accountNumber": "1280750882",
+      "qr": "./assets/img/bride-qr.jpg"
+    }
+  },
+  "music": {
+    "audio": "./assets/sound/vaycuoi.mp3",
+    "icon": null
+  },
+  "rsvp": {
+    "endpoint": "https://script.google.com/macros/s/AKfycbxojB-5_Pcyp8hBP5q0hm64PLmEYidO4nokolSOIzcuagisBGbb2Dv4qsi7zhujJOo/exec"
+  }
+}

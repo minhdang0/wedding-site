@@ -1,0 +1,68 @@
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="copy">
+      <p class="kicker">Our wedding, your invitation</p>
+      <h1>Thiệp cưới online <em>đẹp như một bộ phim</em></h1>
+      <p class="lead">Chọn mẫu, gửi thông tin, nhận ngay một đường link thiệp có nhạc, album ảnh, đếm ngược, bản đồ và nhận lời chúc của khách mời.</p>
+      <div class="cta">
+        <a class="btn btn--primary" routerLink="/mau-thiep">Xem mẫu thiệp</a>
+        <a class="btn btn--ghost" routerLink="/chinh-thiep">✎ Tự làm thiệp</a>
+        <a class="btn btn--ghost" routerLink="/bang-gia">Bảng giá</a>
+      </div>
+      <p class="note">✓ Không cần cài app &nbsp; ✓ Xem đẹp trên mọi điện thoại</p>
+    </div>
+    <div class="stack" aria-hidden="true">
+      @for (p of heroPosters(); track p; let i = $index) {
+        <img [src]="p" alt="" [class]="'s' + i" />
+      }
+    </div>
+  </div>
+</section>
+
+<section class="container block">
+  <app-section-title kicker="Featured" title="Mẫu thiệp nổi bật" subtitle="Rê chuột lên thẻ để xem thiệp tự mở và chạy thử." />
+  <div class="grid">
+    @for (t of featured(); track t.id) {
+      <app-template-card [template]="t" />
+    }
+  </div>
+  <div class="more">
+    <a class="btn btn--ghost" routerLink="/mau-thiep">Xem tất cả mẫu →</a>
+  </div>
+</section>
+
+<section class="steps-wrap">
+  <div class="container block">
+    <app-section-title kicker="How it works" title="3 bước có thiệp cưới online" />
+    <ol class="steps">
+      @for (s of steps; track s.no) {
+        <li>
+          <span class="no">{{ s.no }}</span>
+          <h3>{{ s.title }}</h3>
+          <p>{{ s.text }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<section class="container block">
+  <app-section-title kicker="Everything inside" title="Mỗi thiệp đều có" />
+  <div class="features">
+    @for (f of features; track f.title) {
+      <div class="feature">
+        <span class="icon">{{ f.icon }}</span>
+        <h3>{{ f.title }}</h3>
+        <p>{{ f.text }}</p>
+      </div>
+    }
+  </div>
+</section>
+
+<section class="container">
+  <div class="banner">
+    <h2>Sẵn sàng gửi thiệp tới khách mời?</h2>
+    <p>Đặt thiệp hôm nay, nhận link trong 24 giờ.</p>
+    <a class="btn btn--light" routerLink="/dat-thiep">Đặt thiệp ngay</a>
+  </div>
+</section>

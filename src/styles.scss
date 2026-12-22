@@ -1,0 +1,174 @@
+/* =========================================================
+   Biến màu, chữ và các lớp dùng chung toàn site
+   ========================================================= */
+:root {
+  --cream: #fcf8f6;
+  --surface: #ffffff;
+  --blush-50: #f8eef0;
+  --blush-100: #f0dde2;
+  --blush-300: #ddb3bf;
+  --rose-500: #b96c83;
+  --rose-700: #963e58;
+  --rose-900: #4a1b2b;
+  --ink: #2f2226;
+  --ink-soft: #6f5d62;
+  --line: rgb(150 62 88 / 16%);
+  --radius: 10px;
+  --radius-lg: 18px;
+  --shadow-sm: 0 4px 18px rgb(74 27 43 / 8%);
+  --shadow-lg: 0 22px 48px rgb(74 27 43 / 18%);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --f-ui: 'Be Vietnam Pro', system-ui, sans-serif;
+  --f-serif: 'Cormorant Garamond', Georgia, serif;
+  --f-script: 'Great Vibes', cursive;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--f-ui);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  width: min(1180px, 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+.card {
+  padding: 1.8rem;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.muted {
+  color: var(--ink-soft);
+}
+
+/* nút */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.8rem 1.5rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    transform 0.2s,
+    box-shadow 0.2s;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  &--primary {
+    background: var(--rose-700);
+    color: #fff;
+    box-shadow: 0 8px 20px rgb(150 62 88 / 28%);
+
+    &:hover {
+      background: var(--rose-900);
+    }
+  }
+
+  &--ghost {
+    border-color: var(--rose-700);
+    background: transparent;
+    color: var(--rose-700);
+
+    &:hover {
+      background: var(--blush-50);
+    }
+  }
+
+  &--light {
+    background: #fff;
+    color: var(--rose-700);
+  }
+
+  &--sm {
+    padding: 0.5rem 1.1rem;
+    font-size: 0.85rem;
+  }
+
+  &--block {
+    width: 100%;
+  }
+}
+
+/* ô nhập */
+.field {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+
+  > span {
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+}
+
+.input {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid #e3d3d8;
+  border-radius: var(--radius);
+  background: #fff;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--ink);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+
+  &:focus {
+    outline: none;
+    border-color: var(--rose-500);
+    box-shadow: 0 0 0 3px rgb(185 108 131 / 18%);
+  }
+
+  &.ng-invalid.ng-touched {
+    border-color: #c0392b;
+  }
+}
+
+.err {
+  font-size: 0.78rem;
+  color: #c0392b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

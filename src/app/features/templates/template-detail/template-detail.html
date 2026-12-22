@@ -1,0 +1,72 @@
+@if (template(); as t) {
+  <section class="container detail">
+    <div class="preview">
+      <app-phone-frame [url]="t.url" [title]="t.name" />
+      <p class="tip">Chạm vào con dấu để mở thiệp, cuộn để xem như khách mời.</p>
+    </div>
+
+    <div class="info">
+      <a routerLink="/mau-thiep" class="back">← Tất cả mẫu</a>
+      <div class="tags">
+        @for (tag of t.tags; track tag) {
+          <a class="tag" routerLink="/mau-thiep" [queryParams]="{ tag }">{{ tag }}</a>
+        }
+      </div>
+      <h1>{{ t.name }}</h1>
+      <p class="tagline">{{ t.tagline }}</p>
+      <p class="views">👁 {{ viewCount().toLocaleString('vi-VN') }} lượt xem</p>
+      <p class="desc">{{ t.description }}</p>
+
+      <div class="palette" aria-label="Màu chủ đạo">
+        @for (c of t.colors; track c) {
+          <i [style.background]="c" [title]="c"></i>
+        }
+      </div>
+
+      <h2>Mẫu này có</h2>
+      <ul class="features">
+        @for (f of t.features; track f) {
+          <li>{{ f }}</li>
+        }
+      </ul>
+
+      <div class="demo">
+        <p class="demo-h">Link demo <span>gửi thử cho người thân xem như thiệp thật</span></p>
+        <label class="demo-guest">
+          <span>Tên khách trên thiệp (tuỳ chọn)</span>
+          <input class="input" placeholder="Anh Tuấn & gia đình" [value]="guest()" (input)="guest.set($any($event.target).value)" />
+        </label>
+        <div class="demo-row">
+          <input class="input demo-url" [value]="demoLink()" readonly (focus)="$any($event.target).select()" aria-label="Link demo" />
+          <button type="button" class="btn btn--primary btn--sm" (click)="copyLink()">{{ copied() ? 'Đã chép ✓' : 'Sao chép' }}</button>
+          <a class="btn btn--ghost btn--sm" [href]="demoLink()" target="_blank" rel="noopener">Mở</a>
+        </div>
+      </div>
+
+      <p class="price">Từ <b>{{ t.price | vnd }}</b></p>
+      <div class="actions">
+        <a class="btn btn--primary" [routerLink]="['/chinh-thiep', t.id]">✎ Tự chỉnh thiệp</a>
+        <a class="btn btn--ghost" routerLink="/dat-thiep" [queryParams]="{ mau: t.id }">Dùng mẫu này</a>
+        <button type="button" class="btn btn--ghost" (click)="favorites.toggle(t.id)">
+          {{ favorites.ids().includes(t.id) ? '♥ Đã thích' : '♡ Yêu thích' }}
+        </button>
+      </div>
+    </div>
+  </section>
+
+  @if (related().length) {
+    <section class="container related">
+      <h2>Mẫu cùng phong cách</h2>
+      <div class="grid">
+        @for (r of related(); track r.id) {
+          <app-template-card [template]="r" />
+        }
+      </div>
+    </section>
+  }
+} @else if (loaded()) {
+  <section class="container missing">
+    <h1>Không tìm thấy mẫu thiệp</h1>
+    <a class="btn btn--primary" routerLink="/mau-thiep">Xem các mẫu khác</a>
+  </section>
+}

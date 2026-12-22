@@ -1,0 +1,47 @@
+<section class="container page">
+  <app-section-title kicker="Say hello" title="Liên hệ tư vấn" subtitle="Để lại số điện thoại, chúng mình gọi lại tư vấn mẫu thiệp phù hợp." />
+
+  <div class="layout">
+    <form class="card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      @if (sent()) {
+        <p class="ok">Đã gửi! Chúng mình sẽ liên hệ lại sớm.</p>
+      }
+      <label class="field">
+        <span>Họ tên *</span>
+        <input class="input" formControlName="name" />
+        @if (invalid('name')) {
+          <small class="err">Nhập họ tên</small>
+        }
+      </label>
+      <label class="field">
+        <span>Số điện thoại *</span>
+        <input class="input" type="tel" formControlName="phone" />
+        @if (invalid('phone')) {
+          <small class="err">Số điện thoại chưa đúng</small>
+        }
+      </label>
+      <label class="field">
+        <span>Bạn cần tư vấn gì? *</span>
+        <textarea class="input" rows="4" formControlName="message"></textarea>
+        @if (invalid('message')) {
+          <small class="err">Viết vài chữ để chúng mình hiểu nhé</small>
+        }
+      </label>
+      <button type="submit" class="btn btn--primary">Gửi tin nhắn</button>
+    </form>
+
+    <div id="faq">
+      <h2>Câu hỏi thường gặp</h2>
+      @for (f of faqs; track f.q; let i = $index) {
+        <div class="faq" [class.is-open]="open() === i">
+          <button type="button" (click)="open.set(open() === i ? null : i)" [attr.aria-expanded]="open() === i">
+            {{ f.q }} <span>{{ open() === i ? '−' : '+' }}</span>
+          </button>
+          @if (open() === i) {
+            <p>{{ f.a }}</p>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>

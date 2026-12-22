@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 2,
+  "theme": "ha",
+  "site": {
+    "title": "{groom} & {bride} - Wedding Invitation",
+    "description": "Thiệp mời cưới {groom} & {bride} — {dateHuman}."
+  },
+  "couple": {
+    "groom": {
+      "name": "Đức Anh",
+      "parents": {
+        "father": "Phạm Quốc Bảo",
+        "mother": "Ngô Thị Mai"
+      },
+      "address": [
+        "Số 27 Hoàng Diệu,",
+        "Quận Hải Châu, Đà Nẵng"
+      ]
+    },
+    "bride": {
+      "name": "Thanh Hà",
+      "parents": {
+        "father": "Lê Văn Phúc",
+        "mother": "Đỗ Thị Hương"
+      },
+      "address": [
+        "Số 9 Bạch Đằng,",
+        "Quận Sơn Trà, Đà Nẵng"
+      ]
+    }
+  },
+  "event": {
+    "date": "2027-06-19",
+    "time": "10:30",
+    "countdownTime": "09:00",
+    "lunarDate": "(Tức ngày 15/05 năm Đinh Mùi)",
+    "venue": "Nhà hàng Sen Hồ",
+    "city": null,
+    "schedule": [
+      {
+        "label": "Đón khách",
+        "time": "08:30"
+      },
+      {
+        "label": "Lễ thành hôn",
+        "time": "09:00"
+      },
+      {
+        "label": "Khai tiệc",
+        "time": "10:30"
+      }
+    ],
+    "ceremonies": {
+      "groom": null,
+      "bride": null
+    }
+  },
+  "locations": [
+    {
+      "side": "groom",
+      "label": "Nhà hàng Sen Hồ",
+      "address": "Số 88 Võ Nguyên Giáp, Sơn Trà, Đà Nẵng",
+      "mapUrl": ""
+    }
+  ],
+  "stories": {
+    "groom": {
+      "role": "Trưởng Nam",
+      "text": "Anh muốn cùng em đi qua thật nhiều mùa hạ.",
+      "image": "./assets/img/image2.jpg",
+      "imageAlt": "Chú rể Đức Anh"
+    },
+    "bride": {
+      "role": "Út Nữ",
+      "text": "Có anh, mùa hè nào cũng trong xanh.",
+      "image": "./assets/img/image3.jpg",
+      "imageAlt": "Cô dâu Thanh Hà"
+    }
+  },
+  "timeline": [],
+  "images": {
+    "envelope": null,
+    "heroSlides": [
+      {
+        "src": "./assets/img/vuon-nang/xe-cuoi.webp",
+        "alt": "Ảnh cưới 1"
+      },
+      {
+        "src": "./assets/img/vuon-nang/ben-nhau.webp",
+        "alt": "Ảnh cưới 2"
+      },
+      {
+        "src": "./assets/img/vuon-nang/bac-them.webp",
+        "alt": "Ảnh cưới 3"
+      },
+      {
+        "src": "./assets/img/vuon-nang/cong-hoa.webp",
+        "alt": "Ảnh cưới 4"
+      }
+    ],
+    "introduction": "./assets/img/vuon-nang/khan-voan.webp",
+    "gallery": [
+      "./assets/img/vuon-nang/xe-cuoi.webp",
+      "./assets/img/vuon-nang/ben-nhau.webp",
+      "./assets/img/vuon-nang/cai-hoa.webp",
+      "./assets/img/vuon-nang/co-dau.webp",
+      "./assets/img/vuon-nang/chu-re.webp",
+      "./assets/img/vuon-nang/bac-them.webp",
+      "./assets/img/vuon-nang/nam-tay.webp",
+      "./assets/img/vuon-nang/khan-voan.webp",
+      "./assets/img/vuon-nang/nhan-cuoi.webp",
+      "./assets/img/vuon-nang/khieu-vu.webp",
+      "./assets/img/vuon-nang/thu-tinh.webp",
+      "./assets/img/vuon-nang/hoa-giay.webp",
+      "./assets/img/vuon-nang/cong-hoa.webp",
+      "./assets/img/vuon-nang/ben-ho.webp",
+      "./assets/img/vuon-nang/dem-nen.webp",
+      "./assets/img/vuon-nang/cua-so.webp",
+      "./assets/img/vuon-nang/chay-tren-co.webp",
+      "./assets/img/vuon-nang/duoi-mua.webp",
+      "./assets/img/vuon-nang/bong-nang.webp",
+      "./assets/img/vuon-nang/ban-tiec.webp"
+    ],
+    "countdownMain": {
+      "src": "./assets/img/vuon-nang/ben-nhau.webp",
+      "alt": "Ảnh cưới"
+    },
+    "countdown": [
+      "./assets/img/image10.jpg",
+      "./assets/img/image4.jpg",
+      "./assets/img/image9.jpg",
+      "./assets/img/image5.jpg"
+    ],
+    "calendar": null,
+    "thanks": "./assets/img/vuon-nang/khieu-vu.webp"
+  },
+  "gift": {
+    "groom": {
+      "holder": "PHAM DUC ANH",
+      "bank": "MB Bank",
+      "accountNumber": "0886123456789",
+      "qr": "./assets/img/qr-groom.png"
+    },
+    "bride": {
+      "holder": "LE THANH HA",
+      "bank": "ACB",
+      "accountNumber": "24681357",
+      "qr": "./assets/img/qr-bride.png"
+    }
+  },
+  "music": {
+    "audio": "./assets/music/vaycuoi.mp3",
+    "icon": null
+  },
+  "rsvp": {
+    "endpoint": ""
+  }
+}

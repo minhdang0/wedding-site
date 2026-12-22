@@ -1,0 +1,153 @@
+<section class="hero">
+  <div class="hero-inner">
+    <div class="copy">
+      <p class="kicker">Our wedding, your invitation</p>
+      <h1>
+        <span class="h-line">Thiệp cưới online</span>
+        <em class="h-line">đẹp như một bộ phim</em>
+      </h1>
+      <p class="lead">
+        Chọn mẫu, gửi thông tin, nhận link thiệp có nhạc, album, đếm ngược, bản đồ và lời chúc của khách mời.
+      </p>
+      <div class="cta">
+        <a class="btn btn--primary" routerLink="/mau-thiep">Xem mẫu thiệp</a>
+        <a class="btn btn--ghost" routerLink="/chinh-thiep">✎ Tự làm thiệp</a>
+      </div>
+      <div class="big">
+        <b [attr.data-count]="templates().length">0</b>
+        <span>mẫu thiệp đang chờ<br />hai bạn chọn</span>
+      </div>
+    </div>
+
+    <!-- tường thiệp: 3 cột ảnh mẫu nghiêng, trôi lên/xuống liên tục -->
+    <div class="wall" aria-hidden="true">
+      @for (col of wall(); track $index) {
+        <div class="col">
+          @for (t of col; track $index) {
+            <a class="tile" [routerLink]="['/mau-thiep', t.id]" tabindex="-1">
+              <img [src]="t.poster" alt="" />
+              <span>{{ t.name }}</span>
+            </a>
+          }
+        </div>
+      }
+    </div>
+  </div>
+  <div class="hero-fade" aria-hidden="true"></div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    @for (k of [0, 1]; track k) {
+      <span class="marquee-set">
+        @for (t of templates(); track t.id) {
+          <span>{{ t.name }}</span><i>✦</i>
+        }
+      </span>
+    }
+  </div>
+</div>
+
+<section class="stats" id="so-lieu">
+  <div class="container stats-grid">
+    @for (s of stats(); track s.label) {
+      <div class="stat">
+        <b><span [attr.data-count]="s.value">0</span></b>
+        <h3>{{ s.label }}</h3>
+        <p>{{ s.text }}</p>
+      </div>
+    }
+  </div>
+</section>
+
+<section class="container block">
+  <app-section-title kicker="Featured" title="Mẫu thiệp nổi bật" subtitle="Rê chuột lên thẻ để xem thiệp tự mở và chạy thử." />
+  <div class="grid reveal-group">
+    @for (t of featured(); track t.id) {
+      <app-template-card [template]="t" />
+    }
+  </div>
+  <div class="more">
+    <a class="btn btn--ghost" routerLink="/mau-thiep">Xem tất cả {{ templates().length }} mẫu →</a>
+  </div>
+</section>
+
+<section class="container block">
+  <app-section-title kicker="Collections" title="Chọn theo phong cách" subtitle="Mỗi phong cách có nhiều mẫu, bấm để xem toàn bộ." />
+  <div class="styles reveal-group">
+    @for (g of groups(); track g.tag) {
+      <a class="style" routerLink="/mau-thiep">
+        <img [src]="g.poster" alt="" loading="lazy" />
+        <span class="style-tx">
+          <b>{{ g.tag }}</b>
+          <small><span [attr.data-count]="g.count">0</span> mẫu thiệp</small>
+        </span>
+      </a>
+    }
+  </div>
+</section>
+
+<section class="steps-wrap">
+  <div class="container block">
+    <app-section-title kicker="How it works" title="3 bước có thiệp cưới online" />
+    <ol class="steps">
+      <span class="steps-line" aria-hidden="true"></span>
+      @for (s of steps; track s.no) {
+        <li>
+          <span class="no">{{ s.no }}</span>
+          <h3>{{ s.title }}</h3>
+          <p>{{ s.text }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<section class="container block">
+  <app-section-title kicker="Everything inside" title="Mỗi thiệp đều có" />
+  <div class="features reveal-group">
+    @for (f of features; track f.title) {
+      <div class="feature">
+        <span class="icon">{{ f.icon }}</span>
+        <h3>{{ f.title }}</h3>
+        <p>{{ f.text }}</p>
+      </div>
+    }
+  </div>
+</section>
+
+<section class="container block">
+  <div class="price">
+    <div>
+      <p class="kicker">Pricing</p>
+      <h2>Một thiệp, một đường link, dùng cho mọi khách mời</h2>
+      <p class="muted">Giá đã gồm nhạc nền, album, bản đồ, lời chúc và mừng cưới QR.</p>
+      <a class="btn btn--primary" routerLink="/bang-gia">Xem bảng giá chi tiết</a>
+    </div>
+    <div class="price-num">
+      <small>chỉ từ</small>
+      <b><span [attr.data-count]="minPrice()">0</span><sup>đ</sup></b>
+      <small>đến {{ maxPrice() | vnd }}</small>
+    </div>
+  </div>
+</section>
+
+<section class="container block">
+  <app-section-title kicker="Questions" title="Câu hỏi thường gặp" />
+  <div class="faq reveal-group">
+    @for (q of faq; track q.q) {
+      <details>
+        <summary>{{ q.q }}</summary>
+        <p>{{ q.a }}</p>
+      </details>
+    }
+  </div>
+</section>
+
+<section class="container">
+  <div class="banner">
+    <h2>Sẵn sàng gửi thiệp tới khách mời?</h2>
+    <p>Đặt thiệp hôm nay, nhận link trong 24 giờ.</p>
+    <a class="btn btn--light" routerLink="/dat-thiep">Đặt thiệp ngay</a>
+  </div>
+</section>

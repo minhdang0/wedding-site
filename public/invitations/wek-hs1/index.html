@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <script src="../../editor-bridge.js"></script>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#5e2226" />
+    <title data-wedding="site.title">Wedding Invitation</title>
+    <meta name="description" data-wedding-content="site.description" content="" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Antonio:wght@300;400;600&family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Pinyon+Script&family=Corinthia&family=Allura&family=Comforter+Brush&family=Patrick+Hand&family=Mr+De+Haviland&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preload" as="image" href="./assets/img/floral-emboss.svg" />
+    <link rel="preload" as="image" href="./assets/img/paper-texture.webp" />
+    <link rel="stylesheet" href="./css/main.css" />
+  </head>
+
+  <body class="is-locked">
+    <audio id="bg-music" data-wedding-src="music.audio" loop preload="none"></audio>
+    <audio id="unlock-sound" src="./assets/music/unlock.mp3" preload="auto"></audio>
+
+    <canvas id="petal-canvas" aria-hidden="true"></canvas>
+
+    <!-- ═══════════ CỔNG: LÁ THƯ 4 CÁNH ═══════════
+         - 2 cánh trái/phải đối xứng, viền cắt ren (scalloped) có lỗ đục li ti; viền do js/main.js dựng theo kích thước màn hình
+         - 2 cánh trên/dưới tam giác, nằm dưới 2 cánh ren nên không lộ hình tam giác
+         - Bề mặt giấy đỏ rượu, hoạ tiết hoa lá dập nổi cùng màu: assets/img/floral-emboss.svg
+         - Chạm con dấu: 4 cánh từ từ mở ra 4 phía, thiệp hiện dần qua khe hở -->
+    <div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="Mở thiệp cưới">
+      <div class="envelope">
+        <div class="lt-flap lt-flap--t" aria-hidden="true"><div class="lt-face"></div></div>
+        <div class="lt-flap lt-flap--b" aria-hidden="true"><div class="lt-face"></div></div>
+        <div class="lt-wing lt-wing--l" aria-hidden="true">
+          <div class="lt-wing-in"><div class="lt-face"></div><svg class="lt-lace"></svg></div>
+        </div>
+        <div class="lt-wing lt-wing--r" aria-hidden="true">
+          <div class="lt-wing-in"><div class="lt-face"></div><svg class="lt-lace"></svg></div>
+        </div>
+
+        <div class="env-text env-text--top">
+          <p class="env-kicker">Thiệp Mời Cưới</p>
+          <p class="env-names">
+            <span data-wedding="couple.groom.name"></span>
+            <span class="env-amp">&amp;</span>
+            <span data-wedding="couple.bride.name"></span>
+          </p>
+          <p class="env-date" data-wedding="couple.dateDisplay"></p>
+        </div>
+
+        <!-- Con dấu sáp vàng hoa lan (ảnh: assets/img/seal-hs1.webp) -->
+        <button type="button" class="wax-seal" id="gate-seal" aria-label="Chạm vào con dấu để mở thiệp">
+          <img src="./assets/img/seal-swan.webp" alt="" draggable="false" />
+        </button>
+
+        <div class="env-text env-text--bottom">
+          <p class="env-invite">Trân trọng kính mời</p>
+          <p class="env-guest" id="gate-guest">Quý Khách</p>
+        </div>
+        <p class="gate-hint">Chạm vào con dấu để mở thiệp</p>
+      </div>
+    </div>
+    <div class="page" id="page">
+      <!-- ═══════════ HERO: ảnh tràn màn hình, tên trong bong bóng thoại, chữ ký lớn ═══════════
+           Ảnh đổi vòng từ images.heroSlides (chấm tròn dưới cùng = ảnh đang xem).
+           Vị trí 2 bong bóng tên chỉnh ở CSS: --bubble-g-x/y, --bubble-b-x/y -->
+      <header class="hero" id="top">
+        <!-- bộ lọc nét cọ khô cho chữ "The Story of Our Love" -->
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+          <filter id="dry-brush" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.9 0.14" numOctaves="2" seed="3" result="n" />
+            <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  3.4 0 0 0 -0.15" result="m" />
+            <feComposite in="SourceGraphic" in2="m" operator="in" result="c" />
+            <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7" result="w" />
+            <feDisplacementMap in="c" in2="w" scale="2.5" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+        </svg>
+        <div class="hero-slides" id="hero-slides" aria-hidden="true"></div>
+        <div class="hero-veil" aria-hidden="true"></div>
+        <div class="hero-hearts" id="hero-hearts" aria-hidden="true"></div>
+
+        <!-- hoạ tiết vẽ tay hai bên: hoa 5 cánh nét mảnh + sao lấp lánh -->
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+          <symbol id="hd-flower" viewBox="-34 -34 68 68">
+            <g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path pathLength="1" d="M0.5,-8 C-6,-13 -9.5,-26 -0.5,-31 C8.5,-28 7,-15 0.5,-8Z" />
+              <path pathLength="1" transform="rotate(72)" d="M0,-8.5 C-6.5,-13 -8.5,-25 0,-29.5 C8,-26 6.5,-14 0,-8.5Z" />
+              <path pathLength="1" transform="rotate(146)" d="M0.5,-8 C-6,-14 -9,-27 0.5,-31.5 C9,-27 6,-14 0.5,-8Z" />
+              <path pathLength="1" transform="rotate(216)" d="M0,-8 C-7,-13.5 -8.5,-26 -0.5,-30 C8,-27 6.5,-13 0,-8Z" />
+              <path pathLength="1" transform="rotate(288)" d="M-0.5,-8.5 C-6.5,-14 -9,-26.5 0,-31 C8.5,-27.5 6,-14.5 -0.5,-8.5Z" />
+            </g>
+            <circle r="2" fill="currentColor" />
+          </symbol>
+          <symbol id="hd-spark" viewBox="-20 -20 40 40">
+            <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path pathLength="1" d="M0,-2 Q0.6,-9 0,-17" />
+              <path pathLength="1" d="M0,2 Q-0.6,9 0.4,16" />
+              <path pathLength="1" d="M-2,0 Q-9,0.6 -16,0" />
+              <path pathLength="1" d="M2,0 Q9,-0.5 17,0.4" />
+              <path pathLength="1" d="M1.5,-1.5 L8,-8" />
+              <path pathLength="1" d="M-1.5,1.5 L-7.5,7.5" />
+              <path pathLength="1" d="M-1.5,-1.5 L-7,-7.5" />
+              <path pathLength="1" d="M1.5,1.5 L7.5,7" />
+            </g>
+          </symbol>
+        </svg>
+        <div class="hero-doodles" aria-hidden="true">
+          <svg class="hd hd--l" style="--x:3%;--y:14%;--s:20;--r:-14deg"><use href="#hd-flower" /></svg>
+          <svg class="hd hd--l hd--sp" style="--x:15%;--y:31%;--s:7;--r:10deg"><use href="#hd-spark" /></svg>
+          <svg class="hd hd--l hd--sp" style="--x:3%;--y:42%;--s:10;--r:-8deg"><use href="#hd-spark" /></svg>
+          <svg class="hd hd--l" style="--x:5%;--y:53%;--s:15;--r:22deg"><use href="#hd-flower" /></svg>
+          <svg class="hd hd--r hd--sp" style="--x:6%;--y:12%;--s:9;--r:6deg"><use href="#hd-spark" /></svg>
+          <svg class="hd hd--r" style="--x:2%;--y:24%;--s:17;--r:18deg"><use href="#hd-flower" /></svg>
+          <svg class="hd hd--r hd--sp" style="--x:14%;--y:40%;--s:6.5;--r:-12deg"><use href="#hd-spark" /></svg>
+          <svg class="hd hd--r" style="--x:4%;--y:44%;--s:12;--r:-26deg"><use href="#hd-flower" /></svg>
+        </div>
+
+        <p class="hl-date" data-wedding="couple.dateDots"></p>
+        <div class="hl-bottom">
+          <h1 class="hl-script">
+            <span class="visually-hidden"><span data-wedding="couple.groom.name"></span> &amp; <span data-wedding="couple.bride.name"></span> — </span>
+            <span class="hl-s1" aria-hidden="true">The Story</span>
+            <span class="hl-s2" aria-hidden="true"><span class="hl-of">of</span> Our Love</span>
+          </h1>
+        </div>
+
+        <!-- poster credits cuối hero: 3 vòng hoa (thay vòng lá nguyệt quế) + hàng chú thích -->
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="hc-half" viewBox="0 0 50 100"><g fill="currentColor"><path d="M44,94 C10,82 4,30 30,6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M38.18,91.42 L36.34,94.72" stroke="currentColor" stroke-width="1"/><ellipse cx="40.33" cy="94.72" rx="2.60" ry="2.02" transform="rotate(0 40.33 94.72)"/><ellipse cx="37.58" cy="98.52" rx="2.60" ry="2.02" transform="rotate(72 37.58 98.52)"/><ellipse cx="33.11" cy="97.07" rx="2.60" ry="2.02" transform="rotate(144 33.11 97.07)"/><ellipse cx="33.11" cy="92.38" rx="2.60" ry="2.02" transform="rotate(216 33.11 92.38)"/><ellipse cx="37.58" cy="90.93" rx="2.60" ry="2.02" transform="rotate(288 37.58 90.93)"/><circle cx="36.34" cy="94.72" r="1.76" fill="#e9cf74"/><path d="M26.99,82.54 L30.51,79.46" stroke="currentColor" stroke-width="1"/><ellipse cx="35.06" cy="81.39" rx="3.22" ry="2.50" transform="rotate(23 35.06 81.39)"/><ellipse cx="30.08" cy="84.38" rx="3.22" ry="2.50" transform="rotate(95 30.08 84.38)"/><ellipse cx="25.70" cy="80.57" rx="3.22" ry="2.50" transform="rotate(167 25.70 80.57)"/><ellipse cx="27.97" cy="75.23" rx="3.22" ry="2.50" transform="rotate(239 27.97 75.23)"/><ellipse cx="33.75" cy="75.73" rx="3.22" ry="2.50" transform="rotate(311 33.75 75.73)"/><circle cx="30.51" cy="79.46" r="2.18" fill="#e9cf74"/><circle cx="23.82" cy="85.32" r="1.98"/><path d="M18.35,68.66 L13.68,70.55" stroke="currentColor" stroke-width="1"/><ellipse cx="17.38" cy="74.38" rx="3.47" ry="2.69" transform="rotate(46 17.38 74.38)"/><ellipse cx="11.18" cy="75.25" rx="3.47" ry="2.69" transform="rotate(118 11.18 75.25)"/><ellipse cx="8.44" cy="69.63" rx="3.47" ry="2.69" transform="rotate(190 8.44 69.63)"/><ellipse cx="12.94" cy="65.29" rx="3.47" ry="2.69" transform="rotate(262 12.94 65.29)"/><ellipse cx="18.46" cy="68.22" rx="3.47" ry="2.69" transform="rotate(334 18.46 68.22)"/><circle cx="13.68" cy="70.55" r="2.35" fill="#e9cf74"/><path d="M14.24,52.39 L18.89,51.93" stroke="currentColor" stroke-width="1"/><ellipse cx="20.66" cy="56.54" rx="3.22" ry="2.50" transform="rotate(69 20.66 56.54)"/><ellipse cx="15.05" cy="55.04" rx="3.22" ry="2.50" transform="rotate(141 15.05 55.04)"/><ellipse cx="14.75" cy="49.24" rx="3.22" ry="2.50" transform="rotate(213 14.75 49.24)"/><ellipse cx="20.17" cy="47.16" rx="3.22" ry="2.50" transform="rotate(285 20.17 47.16)"/><ellipse cx="23.83" cy="51.67" rx="3.22" ry="2.50" transform="rotate(357 23.83 51.67)"/><circle cx="18.89" cy="51.93" r="2.18" fill="#e9cf74"/><circle cx="10.04" cy="52.81" r="1.98"/><path d="M14.74,35.41 L10.66,34.68" stroke="currentColor" stroke-width="1"/><ellipse cx="10.51" cy="39.05" rx="2.85" ry="2.21" transform="rotate(92 10.51 39.05)"/><ellipse cx="6.46" cy="35.89" rx="2.85" ry="2.21" transform="rotate(164 6.46 35.89)"/><ellipse cx="8.22" cy="31.06" rx="2.85" ry="2.21" transform="rotate(236 8.22 31.06)"/><ellipse cx="13.35" cy="31.24" rx="2.85" ry="2.21" transform="rotate(308 13.35 31.24)"/><ellipse cx="14.77" cy="36.18" rx="2.85" ry="2.21" transform="rotate(380 14.77 36.18)"/><circle cx="10.66" cy="34.68" r="1.93" fill="#e9cf74"/><path d="M19.05,21.29 L22.14,22.74" stroke="currentColor" stroke-width="1"/><ellipse cx="20.62" cy="26.01" rx="2.36" ry="1.82" transform="rotate(115 20.62 26.01)"/><ellipse cx="18.56" cy="22.30" rx="2.36" ry="1.82" transform="rotate(187 18.56 22.30)"/><ellipse cx="21.45" cy="19.20" rx="2.36" ry="1.82" transform="rotate(259 21.45 19.20)"/><ellipse cx="25.30" cy="20.99" rx="2.36" ry="1.82" transform="rotate(331 25.30 20.99)"/><ellipse cx="24.78" cy="25.20" rx="2.36" ry="1.82" transform="rotate(403 24.78 25.20)"/><circle cx="22.14" cy="22.74" r="1.60" fill="#e9cf74"/><circle cx="16.26" cy="19.97" r="1.44"/><path d="M26.34,9.80 L24.31,8.02" stroke="currentColor" stroke-width="1"/><ellipse cx="22.19" cy="9.93" rx="1.86" ry="1.44" transform="rotate(138 22.19 9.93)"/><ellipse cx="21.84" cy="6.60" rx="1.86" ry="1.44" transform="rotate(210 21.84 6.60)"/><ellipse cx="24.90" cy="5.23" rx="1.86" ry="1.44" transform="rotate(282 24.90 5.23)"/><ellipse cx="27.14" cy="7.72" rx="1.86" ry="1.44" transform="rotate(354 27.14 7.72)"/><ellipse cx="25.47" cy="10.63" rx="1.86" ry="1.44" transform="rotate(426 25.47 10.63)"/><circle cx="24.31" cy="8.02" r="1.26" fill="#e9cf74"/></g></symbol></svg>
+        <div class="hl-credits">
+          <div class="hc-wreaths">
+            <div class="hc-wreath">
+              <svg class="hc-half" viewBox="0 0 50 100"><use href="#hc-half" /></svg>
+              <p class="hc-in"><span data-wedding="couple.groom.name"></span></p>
+              <svg class="hc-half hc-half--r" viewBox="0 0 50 100"><use href="#hc-half" /></svg>
+            </div>
+            <div class="hc-wreath hc-wreath--mid">
+              <svg class="hc-half" viewBox="0 0 50 100"><use href="#hc-half" /></svg>
+              <p class="hc-in">The<br />Wedding<br /><span data-wedding="couple.dateYear"></span></p>
+              <svg class="hc-half hc-half--r" viewBox="0 0 50 100"><use href="#hc-half" /></svg>
+            </div>
+            <div class="hc-wreath">
+              <svg class="hc-half" viewBox="0 0 50 100"><use href="#hc-half" /></svg>
+              <p class="hc-in"><span data-wedding="couple.bride.name"></span></p>
+              <svg class="hc-half hc-half--r" viewBox="0 0 50 100"><use href="#hc-half" /></svg>
+            </div>
+          </div>
+      
+        </div>
+      </header>
+
+      <!-- ═══════════ THƯ NGỎ (CONFESSION) — bố cục ghép 4 khung từ 2 ảnh ═══════════
+           Chỉ dùng 2 ảnh: stories.groom.image và stories.bride.image (mỗi ảnh hiện 2 lần với khung cắt khác nhau) -->
+      <section class="section section--paper" id="letter">
+        <div class="section-head wt">
+          <span class="wt-icon" aria-hidden="true"></span>
+          <h2 class="wt-title"><span class="wt-1">Our</span><span class="wt-2">Confession</span></h2>
+          <p class="kicker wt-sub">Thư ngỏ</p>
+        </div>
+
+        <div class="lv">
+
+          <figure class="lv-ph lv-a">
+            <canvas class="smoke-canvas" aria-hidden="true"></canvas>
+            <img data-wedding-src="stories.groom.image" data-wedding-alt="stories.groom.imageAlt" alt="" loading="lazy" />
+          </figure>
+          <figure class="lv-ph lv-b">
+            <canvas class="smoke-canvas" aria-hidden="true"></canvas>
+            <img data-wedding-src="stories.bride.image" data-wedding-alt="stories.bride.imageAlt" alt="" loading="lazy" />
+          </figure>
+          <figure class="lv-ph lv-c sway-1" aria-hidden="true">
+            <img data-wedding-src="stories.bride.image" alt="" loading="lazy" />
+          </figure>
+          <figure class="lv-ph lv-d sway-2" aria-hidden="true">
+            <img data-wedding-src="stories.groom.image" alt="" loading="lazy" />
+          </figure>
+
+          <p class="lv-vert" aria-hidden="true">Forever With You</p>
+
+          <div class="lv-note lv-note--g">
+            <p class="label" data-wedding="stories.groom.role"></p>
+            <h3 class="lv-name" data-wedding="couple.groom.name"></h3>
+            <p class="lv-quote" data-wedding="stories.groom.text"></p>
+          </div>
+          <div class="lv-note lv-note--b">
+            <p class="label" data-wedding="stories.bride.role"></p>
+            <h3 class="lv-name" data-wedding="couple.bride.name"></h3>
+            <p class="lv-quote" data-wedding="stories.bride.text"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════ ALBUM: DẢI ẢNH DỌC CHẠY VÒNG + ẢNH NỀN ĐỔI THEO ═══════════ -->
+      <!-- ═══════════ ALBUM: tiêu đề ═══════════ -->
+      <section class="section section--paper album-head" aria-hidden="false">
+        <div class="section-head wt">
+          <span class="wt-icon" aria-hidden="true"></span>
+          <h2 class="wt-title"><span class="wt-1">Our Timeless</span><span class="wt-2">Moments</span></h2>
+          <p class="kicker wt-sub">Những phút giây bên nhau</p>
+        </div>
+      </section>
+      <section class="reel" id="reel" aria-label="Album ảnh cưới">
+        <div class="reel-bg" id="reel-bg"></div>
+        <div class="reel-veil" aria-hidden="true"></div>
+
+        <div class="reel-strip" id="reel-strip" aria-label="Kéo dải ảnh để xem" role="region">
+          <div class="reel-track" id="reel-track"></div>
+          <span class="reel-focus" aria-hidden="true"></span>
+        </div>
+
+        <div class="reel-date" aria-hidden="true">
+          <span data-wedding="event.day"></span>
+          <span id="reel-month"></span>
+          <span id="reel-year"></span>
+          <small>We said yes</small>
+        </div>
+
+        <div class="reel-caption">
+          <p class="reel-kicker">Our Album</p>
+          <h2 class="reel-title">Những Phút Giây Bên Nhau</h2>
+          <p class="reel-count"><span id="reel-index">01</span> / <span id="reel-total">01</span></p>
+          <p class="reel-names">
+            <span data-wedding="couple.groom.name"></span> &amp; <span data-wedding="couple.bride.name"></span>
+          </p>
+          <p class="reel-hint" aria-hidden="true">← Kéo dải ảnh để xem</p>
+        </div>
+      </section>
+
+      <!-- ═══════════ THÔNG TIN LỄ CƯỚI ═══════════ -->
+      <section class="section section--paper info" id="info">
+        <div class="section-head wt">
+          <span class="wt-icon" aria-hidden="true"></span>
+          <h2 class="wt-title"><span class="wt-1">Wedding</span><span class="wt-2">Ceremony</span></h2>
+          <p class="kicker wt-sub">Thông tin lễ cưới</p>
+        </div>
+        <div class="families">
+          <div class="family">
+            <p class="label">Nhà Trai</p>
+            <p class="family-parents">
+              <span data-wedding="couple.groom.parents.father"></span><br />
+              <span data-wedding="couple.groom.parents.mother"></span>
+            </p>
+            <p class="family-addr" data-wedding-lines="couple.groom.address"></p>
+          </div>
+          <svg class="families-sep" viewBox="0 0 34 34" aria-hidden="true"><use href="#hd-flower" width="34" height="34" /></svg>
+          <div class="family">
+            <p class="label">Nhà Gái</p>
+            <p class="family-parents">
+              <span data-wedding="couple.bride.parents.father"></span><br />
+              <span data-wedding="couple.bride.parents.mother"></span>
+            </p>
+            <p class="family-addr" data-wedding-lines="couple.bride.address"></p>
+          </div>
+        </div>
+
+        <p class="announce">Trân trọng báo tin<br />lễ thành hôn của con chúng tôi</p>
+
+        <div class="couple-block">
+          <h3 class="couple-name" data-wedding="couple.groom.name"></h3>
+          <p class="label" data-wedding="stories.groom.role"></p>
+          <span class="couple-amp" aria-hidden="true">&amp;</span>
+          <h3 class="couple-name" data-wedding="couple.bride.name"></h3>
+          <p class="label" data-wedding="stories.bride.role"></p>
+        </div>
+
+        <!-- NGÀY TRỌNG ĐẠI: ngày in lớn kiểu tạp chí + dòng thời gian các nghi lễ (event.schedule + event.time) -->
+        <div class="bd">
+          <div class="bd-date">
+            <p class="bd-week" data-wedding="event.weekday"></p>
+            <p class="bd-day" data-wedding="event.day"></p>
+            <div class="bd-my">
+              <span data-wedding="event.month"></span>
+              <span class="bd-dot" aria-hidden="true"></span>
+              <span data-wedding="event.year"></span>
+            </div>
+            <p class="bd-lunar" data-wedding="event.lunarDate"></p>
+          </div>
+          <ol class="bd-timeline" id="schedule"></ol>
+        </div>
+
+        <div class="venue">
+          <p class="event-title"><span class="ev-script">The Venue</span>Địa Điểm</p>
+          <p class="venue-name" id="venue-name"></p>
+          <p class="venue-addr" id="venue-addr"></p>
+          <a class="btn venue-btn" id="venue-link" target="_blank" rel="noopener noreferrer">Xem bản đồ Google Maps ↗</a>
+        </div>
+      </section>
+
+      <!-- ═══════════ ĐẾM NGƯỢC ═══════════ -->
+      <!-- ═══════════ SAVE THE DATE — dàn trang kiểu tạp chí ═══════════
+           Ảnh lớn: images.countdownMain · 4 ảnh nhỏ: images.countdown[0..3]
+           Chữ lớn in mờ trên ảnh = ngày/tháng cưới, lịch tháng in thẳng lên nửa dưới ảnh (tự dựng theo event.date) -->
+      <section class="section section--paper countdown ed">
+        <div class="section-head wt">
+          <span class="wt-icon" aria-hidden="true"></span>
+          <h2 class="wt-title"><span class="wt-1">Save</span><span class="wt-2">The Date</span></h2>
+          <p class="kicker wt-sub">Đếm ngược ngày chung đôi</p>
+        </div>
+
+        <!-- ảnh lớn kiểu poster: hoạ tiết cúc vẽ tay + hàng chú thích như hero -->
+        <div class="sd-photo">
+          <figure class="countdown-main">
+            <img data-wedding-src="images.countdownMain.src" data-wedding-alt="images.countdownMain.alt" alt="" loading="lazy" />
+          </figure>
+          <div class="sd-doodles" aria-hidden="true">
+            <svg class="hd hd--l" style="--x:4%;--y:24%;--s:14;--r:-12deg"><use href="#hd-flower" /></svg>
+            <svg class="hd hd--l hd--sp" style="--x:6%;--y:42%;--s:6;--r:6deg"><use href="#hd-spark" /></svg>
+            <svg class="hd hd--r hd--sp" style="--x:6%;--y:22%;--s:8;--r:-8deg"><use href="#hd-spark" /></svg>
+            <svg class="hd hd--r" style="--x:3%;--y:36%;--s:11;--r:18deg"><use href="#hd-flower" /></svg>
+          </div>
+          <div class="sd-credits">
+            <p><span>The</span><b>Date</b><em data-wedding="couple.dateCompact"></em></p>
+            <p><span>The</span><b>Time</b><em data-wedding="event.countdownTime"></em></p>
+            <p><span>The</span><b>Place</b><em data-wedding="event.venue"></em></p>
+          </div>
+  <!-- tờ lịch dán băng keo ngay trên ảnh, ngày cưới khoanh bằng nét bút vẽ tay -->
+          <div class="sd-cal" id="cd-cal" aria-label="Lịch tháng cưới">
+            
+            <div class="ed-cal-head">
+              <span class="cd-cal-m" id="cd-cal-m"></span>
+              <span class="cd-cal-y" id="cd-cal-y"></span>
+            </div>
+            <div class="cd-cal-grid" id="cd-cal-grid"></div>
+          </div>
+        </div>
+
+        <p class="sd-note" id="countdown-note">Mỗi giây trôi qua là một bước gần hơn đến ngày chúng mình về chung một nhà.</p>
+
+        <div class="sd-count" role="timer" aria-label="Đếm ngược đến ngày cưới">
+          <div class="sd-unit"><span class="cd-num" data-unit="days">00</span><span class="cd-label">Days</span></div>
+          <svg class="sd-sep" viewBox="0 0 34 34" aria-hidden="true"><use href="#hd-spark" width="34" height="34" /></svg>
+          <div class="sd-unit"><span class="cd-num" data-unit="hours">00</span><span class="cd-label">Hours</span></div>
+          <svg class="sd-sep" viewBox="0 0 34 34" aria-hidden="true"><use href="#hd-spark" width="34" height="34" /></svg>
+          <div class="sd-unit"><span class="cd-num" data-unit="minutes">00</span><span class="cd-label">Minutes</span></div>
+          <svg class="sd-sep" viewBox="0 0 34 34" aria-hidden="true"><use href="#hd-spark" width="34" height="34" /></svg>
+          <div class="sd-unit"><span class="cd-num" data-unit="seconds">00</span><span class="cd-label">Seconds</span></div>
+        </div>
+
+        <!-- 4 ảnh polaroid rải nghiêng (images.countdown) -->
+        <div class="sd-polas" aria-hidden="true">
+          <figure class="sd-pola"><img data-countdown-image="0" alt="" loading="lazy" /></figure>
+          <figure class="sd-pola"><img data-countdown-image="1" alt="" loading="lazy" /></figure>
+          <figure class="sd-pola"><img data-countdown-image="2" alt="" loading="lazy" /></figure>
+          <figure class="sd-pola"><img data-countdown-image="3" alt="" loading="lazy" /></figure>
+        </div>
+
+        <div class="ed-foot sd-foot">
+          <a class="cd-save" id="cd-save" href="#" target="_blank" rel="noopener">Lưu ngày cưới vào lịch</a>
+        </div>
+      </section>
+
+      <!-- ═══════════ MỪNG CƯỚI ═══════════ -->
+      <section class="section section--paper gift">
+        <div class="section-head wt">
+          <span class="wt-icon" aria-hidden="true"></span>
+          <h2 class="wt-title"><span class="wt-1">Wedding</span><span class="wt-2">Gift</span></h2>
+          <p class="kicker wt-sub">Mừng hạnh phúc</p>
+        </div>
+        <p class="body-copy">Nếu bạn muốn gửi chút yêu thương đến chúng mình, hãy chạm vào phong bì nhé.</p>
+        <div class="gift-scene" id="gift-scene">
+          <div class="bills" id="bills" aria-hidden="true"></div>
+          <button type="button" class="lixi" id="gift-open" aria-haspopup="dialog" aria-label="Mở thông tin mừng cưới">
+            <svg viewBox="0 0 240 170" aria-hidden="true">
+              <rect x="4" y="4" width="232" height="162" rx="6" fill="#efe4d0" />
+              <rect x="4" y="4" width="232" height="162" rx="6" fill="none" stroke="#d8c6a6" stroke-width="1.2" />
+              <path d="M4 166 L120 92 L236 166" fill="#e6d8bf" stroke="#d8c6a6" stroke-width="1" />
+              <path d="M4 4 L120 96 L236 4" fill="#e9dcc4" stroke="#d3c09e" stroke-width="1.2" />
+              <g transform="translate(120 96)">
+                <circle r="25" fill="#5e2226" />
+                <circle r="21" fill="none" stroke="#f3e3c3" stroke-width=".8" stroke-dasharray="2 2.6" />
+                <use href="#hd-flower" x="-15" y="-15" width="30" height="30" style="color:#fffaf2" />
+              </g>
+              <text x="120" y="150" text-anchor="middle" font-size="17" font-family="Allura, cursive" fill="#5e2226" id="lixi-names"></text>
+              <text x="28" y="30" font-size="9" letter-spacing="2.5" font-family="Antonio, sans-serif" fill="#a88a5c">WITH LOVE</text>
+            </svg>
+          </button>
+        </div>
+        <p class="hint">Chạm vào phong bì để mở</p>
+
+        <div class="modal" id="gift-modal" role="dialog" aria-modal="true" aria-labelledby="gift-modal-title" hidden>
+          <div class="modal-card">
+            <button type="button" class="modal-close" data-close aria-label="Đóng">×</button>
+            <p class="kicker">Mừng cưới</p>
+            <h3 class="modal-title" id="gift-modal-title">Gửi Yêu Thương</h3>
+            <div class="gift-tabs" id="gift-tabs" role="tablist"></div>
+            <div id="gift-panels"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════════ LỜI CHÚC / RSVP ═══════════ -->
+      <section class="section section--rose rsvp">
+        <div class="section-head wt">
+          <span class="wt-icon" aria-hidden="true"></span>
+          <h2 class="wt-title"><span class="wt-1">Send</span><span class="wt-2">Your Wishes</span></h2>
+          <p class="kicker wt-sub">Lời chúc phúc</p>
+        </div>
+        <form class="rsvp-card" id="rsvp-form" novalidate>
+          <label class="field">
+            <span>Tên của bạn</span>
+            <input name="name" type="text" maxlength="80" autocomplete="name" required />
+          </label>
+          <fieldset class="segmented">
+            <legend>Bạn sẽ tham dự chứ?</legend>
+            <label><input type="radio" name="attend" value="yes" checked /><span>Sẽ đến dự</span></label>
+            <label><input type="radio" name="attend" value="no" /><span>Rất tiếc vắng mặt</span></label>
+          </fieldset>
+          <div class="field-row" data-when-attend>
+            <label class="field">
+              <span>Khách của</span>
+              <select name="side"><option>Nhà trai</option><option>Nhà gái</option></select>
+            </label>
+            <label class="field">
+              <span>Số người</span>
+              <select name="guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+            </label>
+          </div>
+          <label class="field">
+            <span>Lời chúc</span>
+            <textarea name="message" rows="3" maxlength="1000" placeholder="Gửi lời chúc đến chúng mình nhé..."></textarea>
+          </label>
+          <input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button class="btn btn--solid" type="submit">Gửi lời chúc</button>
+          <p class="form-status" id="rsvp-status" aria-live="polite"></p>
+        </form>
+
+        <div class="modal" id="thanks-modal" role="dialog" aria-modal="true" aria-labelledby="thanks-title" hidden>
+          <div class="modal-card modal-card--thanks">
+            <svg class="thanks-seal" viewBox="0 0 34 34" aria-hidden="true"><use href="#hd-flower" width="34" height="34" /></svg>
+            <p class="kicker">Thank you</p>
+            <h3 class="modal-title" id="thanks-title">Cảm ơn bạn</h3>
+            <p class="thanks-text" id="thanks-text"></p>
+            <button type="button" class="btn btn--ghost" data-close>Đóng</button>
+          </div>
+        </div>
+      </section>
+      <!-- ═══ LỜI CHÚC: thiệp nhỏ vuốt ngang (js/wish-wall.js) ═══ -->
+      <section class="section section--paper wishes-wall" id="wishes">
+        <div class="section-head wt">
+          <span class="wt-icon" aria-hidden="true"></span>
+          <h2 class="wt-title"><span class="wt-1">Sweet</span><span class="wt-2">Wishes</span></h2>
+          <p class="kicker wt-sub">Lời chúc gửi đến chúng mình</p>
+        </div>
+        <div class="ww ww--paper" data-wish-wall data-mode="fan" data-deco="✿ 囍 ✿" data-corner="✿" data-cta=".rsvp"></div>
+      </section>
+
+      <!-- ═══════════ FOOTER ═══════════ -->
+      <!-- ═══════════ LỜI CẢM ƠN: poster ảnh (images.thanks) + chữ ký lớn ═══════════ -->
+      <footer class="footer">
+        <figure class="footer-photo">
+          <img data-wedding-src="images.thanks" alt="" loading="lazy" />
+        </figure>
+        <div class="footer-doodles" aria-hidden="true">
+          <svg class="hd hd--l" style="--x:6%;--y:8%;--s:15;--r:-12deg"><use href="#hd-flower" /></svg>
+          <svg class="hd hd--r hd--sp" style="--x:8%;--y:16%;--s:8;--r:8deg"><use href="#hd-spark" /></svg>
+          <svg class="hd hd--r" style="--x:5%;--y:62%;--s:13;--r:20deg"><use href="#hd-flower" /></svg>
+          <svg class="hd hd--l hd--sp" style="--x:10%;--y:70%;--s:7;--r:-10deg"><use href="#hd-spark" /></svg>
+        </div>
+        <p class="footer-names"><span data-wedding="couple.groom.name"></span> &amp; <span data-wedding="couple.bride.name"></span></p>
+        <p class="footer-thanks" aria-label="Thank you"><span>Thank</span><span>you</span></p>
+        <p class="footer-sig" data-wedding="couple.dateCompact"></p>
+      </footer>
+    </div>
+
+    <div class="lightbox" id="lightbox" hidden>
+      <button type="button" class="lightbox-close" data-close aria-label="Đóng">×</button>
+      <button type="button" class="lightbox-nav prev" data-step="-1" aria-label="Ảnh trước">‹</button>
+      <img id="lightbox-img" alt="" />
+      <button type="button" class="lightbox-nav next" data-step="1" aria-label="Ảnh sau">›</button>
+    </div>
+
+    <div class="wish-corner" id="wish-corner" aria-live="polite">
+      <span class="wish-icon" aria-hidden="true">✉</span>
+      <div class="wish-bubble">
+        <p class="wish-name" id="wish-name"></p>
+        <p class="wish-text" id="wish-text"></p>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <button type="button" class="music-toggle" id="music-toggle" aria-label="Bật nhạc" aria-pressed="false">
+      <span aria-hidden="true">♪</span>
+    </button>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Draggable.min.js"></script>
+    <!-- giữ khung ổn định trên iPhone/Messenger + nút tự cuộn -->
+    <script src="./js/invite-kit.js"></script>
+    <script src="./js/wish-wall.js" defer></script>
+    <script src="./js/main.js"></script>
+      <script src="./js/guard.js"></script>
+  </body>
+</html>

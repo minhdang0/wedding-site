@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <script src="../../editor-bridge.js"></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#5a3343" />
+    <title data-wedding="site.title">Thiệp cưới</title>
+    <meta name="description" data-wedding-content="site.description" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Antonio:wght@300;400&family=Be+Vietnam+Pro:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/dong.css" />
+    <link rel="stylesheet" href="./css/extras.css" />
+  </head>
+  <body class="is-locked">
+    <!-- Thiệp cưới ĐÔNG — cùng bố cục thiệp Xuân, khác loài hoa và màu chủ đạo -->
+    <canvas id="petal-canvas" aria-hidden="true"></canvas>
+
+    <!-- ═══════════ CỔNG: 4 CÁNH REN (kiểu wek-2) · VẢI HOA IN MÀU CỦA MÙA ═══════════ -->
+    <div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="Mở thiệp cưới">
+      <div class="envelope">
+        <div class="lt-flap lt-flap--t" aria-hidden="true"><div class="lt-face"></div></div>
+        <div class="lt-flap lt-flap--b" aria-hidden="true"><div class="lt-face"></div></div>
+        <div class="lt-wing lt-wing--l" aria-hidden="true">
+          <div class="lt-wing-in"><div class="lt-face"></div><svg class="lt-lace"></svg></div>
+        </div>
+        <div class="lt-wing lt-wing--r" aria-hidden="true">
+          <div class="lt-wing-in"><div class="lt-face"></div><svg class="lt-lace"></svg></div>
+        </div>
+
+        <div class="env-text env-text--top">
+          <p class="env-kicker">Thiệp Mời Cưới</p>
+          <p class="env-names">
+            <span data-wedding="couple.groom.name"></span>
+            <span class="env-amp">&amp;</span>
+            <span data-wedding="couple.bride.name"></span>
+          </p>
+          <p class="env-date" data-wedding="couple.dateDisplay"></p>
+        </div>
+
+        <!-- Con dấu sáp vàng in nổi bông tuyết (muốn dùng ảnh dấu thật: thay cả thẻ <svg> bằng <img src="...">) -->
+        <button type="button" class="wax-seal" id="gate-seal" aria-label="Chạm vào con dấu để mở thiệp">
+          <img src="./assets/img/seal-dong.webp" alt="" draggable="false" />
+        </button>
+
+        <div class="env-text env-text--bottom">
+          <p class="env-invite">Trân trọng kính mời</p>
+          <p class="env-guest" id="gate-guest">Quý Khách</p>
+        </div>
+        <p class="gate-hint">Chạm vào con dấu để mở thiệp</p>
+      </div>
+    </div>
+    <button class="music" id="music-toggle" type="button" aria-pressed="false" aria-label="Bật nhạc">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /><circle cx="6.5" cy="18" r="2.5" fill="currentColor" /><circle cx="16.5" cy="16" r="2.5" fill="currentColor" /></svg>
+    </button>
+    <audio id="bg-music" loop preload="none" data-wedding-src="music.audio"></audio>
+
+    <main class="page">
+      <!-- ═══════════ HERO — kiểu bìa sổ ép hoa: cột chữ dọc + ảnh lệch phải + tên chồng lên mép ảnh ═══════════ -->
+      <header class="hero hx" id="top" style="--fx: 5; --fy: 12; --fw: 90; --fh: 70">
+        <!-- bìa kiểu poster tạp chí: ảnh cắt 3 dải dọc, chữ LOVE lớn xuyên qua ảnh -->
+        <div class="hx-light" aria-hidden="true"></div>
+        <div class="hx-brand">
+          <span class="hx-star" aria-hidden="true">✦</span>
+          <p><b data-wedding="couple.groom.name"></b> &amp; <b data-wedding="couple.bride.name"></b><small>Wedding Invitation</small></p>
+        </div>
+        <i class="hx-vline" aria-hidden="true"></i>
+        <p class="hx-note hx-note--tl">Two hearts.<br />One promise.<br />Always together.</p>
+        <p class="hx-note hx-note--tr">Save<br />the date<br /><span class="hx-spark" aria-hidden="true">✦</span></p>
+
+        <p class="hx-word hx-word--back" aria-hidden="true">Love</p>
+        <svg class="hx-arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M3 99 V34 C3 12 26 2 50 2 C74 2 97 12 97 34 V99" />
+          <path d="M6 99 V35 C6 15 27 5.5 50 5.5 C73 5.5 94 15 94 35 V99" />
+        </svg>
+        <div class="hx-strip hx-strip--1" style="--l: 6; --t: 22; --w: 29.6; --h: 54"><div class="hx-pic"></div></div>
+        <div class="hx-strip hx-strip--2" style="--l: 36; --t: 12; --w: 29; --h: 70"><div class="hx-pic"></div></div>
+        <div class="hx-strip hx-strip--3" style="--l: 65.4; --t: 23; --w: 28.6; --h: 49"><div class="hx-pic"></div></div>
+        <p class="hx-word hx-word--solid" aria-hidden="true">Love</p>
+        <p class="hx-word hx-word--ghost" aria-hidden="true">Love</p>
+
+        <h1 class="hx-names">
+          <span data-wedding="couple.groom.name"></span>
+          <span class="hx-amp"><i>&amp;</i> <span data-wedding="couple.bride.name"></span></span>
+        </h1>
+
+        <p class="hx-note hx-note--br">Lễ thành hôn<br /><span data-wedding="event.weekday"></span><br /><span data-wedding="couple.dateCompact"></span><br /><span data-wedding="event.countdownTime"></span><br /><span data-wedding="event.venue"></span></p>
+
+        <div class="hx-est"><small>Est.</small><b data-wedding="couple.dateYear"></b></div>
+        <div class="hx-code" aria-hidden="true"><i></i><span data-wedding="couple.dateCompact"></span></div>
+        <p class="hx-sign" aria-hidden="true">Happily<br />ever<br />after</p>
+        <i class="hx-tw" style="--x: 8%; --y: 24%; --d: 0s">✦</i>
+        <i class="hx-tw" style="--x: 90%; --y: 33%; --d: 1.1s">✦</i>
+        <i class="hx-tw" style="--x: 30%; --y: 9%; --d: 2s">✦</i>
+        <i class="hx-tw hx-tw--s" style="--x: 84%; --y: 72%; --d: 0.6s">✦</i>
+        <i class="hx-tw hx-tw--s" style="--x: 14%; --y: 76%; --d: 1.6s">✦</i>
+        <p class="hx-foot">Trân trọng kính mời<br /><span data-wedding="event.lunarDate"></span></p>
+      </header>
+
+      <!-- ═══════════ THƯ NGỎ — tấm thiệp viền ren, 2 mặt dây chuyền trái tim lồng ảnh dâu rể ═══════════ -->
+      <section class="sec sec--lace" id="letter">
+        <div class="ttl">
+          <h2><span class="t1">The Sweetest</span><span class="t2">Confession</span></h2>
+        </div>
+        <article class="lace-card" id="lace-card">
+          <div class="lace-in">
+            <div class="vp-stage">
+              <svg class="vp-twine" viewBox="0 0 400 420" aria-hidden="true">
+                <path d="M104 14 C 150 -30, 250 20, 296 96" />
+                <path class="vp-heart" d="M205 16 c-6 -8 -18 -4 -16 6 c1 7 16 16 16 16 s15 -9 16 -16 c2 -10 -10 -14 -16 -6z" />
+              </svg>
+              <figure class="vp vp--g">
+                <div class="vp-ph"><img data-wedding-src="stories.groom.image" data-wedding-alt="stories.groom.imageAlt" alt="" loading="lazy" /></div>
+                <figcaption><small data-wedding="stories.groom.role"></small><span data-wedding="couple.groom.name"></span></figcaption>
+                <i class="vp-pin" aria-hidden="true"></i>
+              </figure>
+              <figure class="vp vp--b">
+                <div class="vp-ph"><img data-wedding-src="stories.bride.image" data-wedding-alt="stories.bride.imageAlt" alt="" loading="lazy" /></div>
+                <figcaption><small data-wedding="stories.bride.role"></small><span data-wedding="couple.bride.name"></span></figcaption>
+                <i class="vp-pin" aria-hidden="true"></i>
+              </figure>
+              <p class="vp-amp" aria-hidden="true">&amp;</p>
+              <p class="vp-stamp" aria-hidden="true">Two hearts · One love</p>
+            </div>
+
+            <div class="lk-text">
+              <p><span data-wedding="stories.groom.text"></span><b data-wedding="couple.groom.name"></b></p>
+              <p><span data-wedding="stories.bride.text"></span><b data-wedding="couple.bride.name"></b></p>
+            </div>
+
+          </div>
+        </article>
+      </section>
+
+      <!-- ═══════════ ALBUM — 2 dải phim chạy ngược chiều (chạm để dừng) ═══════════ -->
+      <section class="sec sec--film" id="album">
+        <div class="float-bg" aria-hidden="true"><img id="float-bg-img" alt="" /><i class="float-beam"></i></div>
+        <div class="ttl">
+          <h2><span class="t1">Cherished</span><span class="t2">Moments</span></h2>
+        </div>
+        <div class="float-board" id="float-board"></div>
+        <p class="reel-hint">chạm vào ảnh để xem lớn</p>
+      </section>
+
+      <!-- ═══════════ THÔNG TIN — scrapbook giấy kraft: chỉ ngày, giờ lễ, giờ khai tiệc, địa điểm ═══════════ -->
+      <section class="sec sec--note" id="info">
+        <div class="ttl">
+          <h2><span class="t1">Wedding</span><span class="t2">Details</span></h2>
+        </div>
+        <div class="sb">
+          <div class="sb-scrap sb-news" aria-hidden="true">
+            <p>our love story · chapter one · the day we said yes · two hearts one home · forever starts today · our love story · chapter one · the day we said yes · two hearts one home</p>
+          </div>
+          <div class="sb-scrap sb-grid" aria-hidden="true"></div>
+          <article class="sb-sheet">
+            <div class="sb-paper">
+              <!-- hai bên gia đình: couple.{groom,bride}.parents + address (JS điền, trống thì ẩn) -->
+              <div class="sb-fam" id="sb-fam" hidden>
+                <div class="sb-f" data-side="groom"><p class="sb-f-l">Nhà trai</p><p class="sb-f-n"></p><p class="sb-f-a"></p></div>
+                <i class="sb-f-amp" aria-hidden="true">&amp;</i>
+                <div class="sb-f" data-side="bride"><p class="sb-f-l">Nhà gái</p><p class="sb-f-n"></p><p class="sb-f-a"></p></div>
+              </div>
+              <p class="sb-date"><span data-wedding="event.weekday"></span> · <span data-wedding="couple.dateCompact"></span></p>
+              <p class="sb-lunar" data-wedding="event.lunarDate"></p>
+              <div class="sb-times">
+                <div class="sb-t">
+                  <p class="sb-t-l" id="sb-cer-l">Lễ thành hôn</p>
+                  <p class="sb-t-v" id="sb-cer"></p>
+                </div>
+                <i class="sb-sep" aria-hidden="true">✦</i>
+                <div class="sb-t">
+                  <p class="sb-t-l" id="sb-feast-l">Khai tiệc</p>
+                  <p class="sb-t-v" id="sb-feast"></p>
+                </div>
+              </div>
+              <p class="sb-venue" id="venue-name"></p>
+              <p class="sb-addr" id="venue-addr"></p>
+              <a class="sb-map" id="venue-link" target="_blank" rel="noopener noreferrer">Xem bản đồ</a>
+            </div>
+          </article>
+          <svg class="sb-clip" viewBox="0 0 30 80" aria-hidden="true"><path d="M10 70 V14 a7 7 0 0 1 14 0 V62 a10 10 0 0 1 -20 0 V20 a4 4 0 0 1 8 0 V58" /></svg>
+          <div class="sb-flower" aria-hidden="true"><img src="./assets/img/dried-gypsophila.webp" alt="" /><i class="sb-tape"></i></div>
+          <div class="sb-scrap sb-note" aria-hidden="true"><p>always &amp;<br />forever <span>♡</span></p></div>
+        </div>
+      </section>
+
+      <!-- ═══════════ SAVE THE DATE — 4 ô ảnh đếm ngược + tờ lịch khung cổ điển ═══════════ -->
+      <section class="sec sd" id="countdown" aria-label="Đếm ngược đến ngày cưới">
+        <div class="ttl">
+          <h2><span class="t1">Save</span><span class="t2">The Date</span></h2>
+        </div>
+        <div class="sd-frame">
+          <div class="sd-portrait">
+            <header>
+              <img id="sd-bgph" alt="Ảnh cưới" loading="lazy" />
+              <div class="units" role="timer" aria-label="Đếm ngược đến ngày cưới">
+                <div><b data-unit="days">00</b><span>Days</span></div>
+                <div><b data-unit="hours">00</b><span>Hours</span></div>
+                <div><b data-unit="minutes">00</b><span>Min</span></div>
+                <div><b data-unit="seconds">00</b><span>Sec</span></div>
+              </div>
+            </header>
+            <aside aria-hidden="true">
+              <svg viewBox="0 0 42 108" fill="none" stroke="currentColor" stroke-width="1.1">
+                <path d="M20 106Q32 80 18 54T24 14M24 89Q22 72 5 65M21 62Q20 46 34 37M15 45Q14 30 5 24"/>
+                <path fill="currentColor" d="M24 15Q19 5 29 1Q31 10 24 15M5 24Q17 25 15 39Q4 35 5 24M34 37Q36 49 23 52Q23 42 34 37M5 65Q18 63 20 77Q8 78 5 65M25 85Q25 69 38 65Q38 80 25 85"/>
+                <path d="M23 31q-12-7-3-10q0-10 7-4q10-1 5 7q2 8-9 7Z"/>
+                <circle cx="25" cy="23" r="2"/>
+              </svg>
+              <span class="sd-stamp"></span>
+              <svg viewBox="0 0 42 108" fill="none" stroke="currentColor" stroke-width="1.1">
+                <path d="M20 106Q32 80 18 54T24 14M24 89Q22 72 5 65M21 62Q20 46 34 37M15 45Q14 30 5 24"/>
+                <path fill="currentColor" d="M24 15Q19 5 29 1Q31 10 24 15M5 24Q17 25 15 39Q4 35 5 24M34 37Q36 49 23 52Q23 42 34 37M5 65Q18 63 20 77Q8 78 5 65M25 85Q25 69 38 65Q38 80 25 85"/>
+                <path d="M23 31q-12-7-3-10q0-10 7-4q10-1 5 7q2 8-9 7Z"/>
+                <circle cx="25" cy="23" r="2"/>
+              </svg>
+            </aside>
+          </div>
+          <div id="sd-cal" aria-label="Lịch ngày cưới"></div>
+          <a class="sd-btn" id="cd-save" href="#" target="_blank" rel="noopener">Lưu ngày cưới vào lịch</a>
+        </div>
+      </section>
+
+      <!-- ═══════════ MỪNG CƯỚI — vé mời cắt góc, chạm lật xem mã QR ═══════════ -->
+      <section class="sec" id="gift">
+        <div class="ttl">
+          <h2><span class="t1">Wedding</span><span class="t2">Gift</span></h2>
+        </div>
+        <p class="lead">Nếu bạn muốn gửi chút yêu thương đến chúng mình, hãy chạm vào tấm vé nhé.</p>
+        <!-- vé mời của chú rể & cô dâu: chạm lật xem QR ngân hàng (gift.groom / gift.bride, js/season-extras.js) -->
+        <div class="tk-list" id="tk-list"></div>
+        <p class="tk-hint">chạm vào vé để lật xem mã QR</p>
+      </section>
+
+      <!-- ═══════════ GỬI LỜI CHÚC — trang sổ kẻ dòng ═══════════ -->
+      <section class="sec sec--tint" id="rsvp">
+        <div class="ttl">
+          <h2><span class="t1">Send</span><span class="t2">Your Wishes</span></h2>
+        </div>
+        <form class="notebook" id="rsvp-form" novalidate>
+          <span class="nb-rings" aria-hidden="true"></span>
+          <label class="line"><span>Tên của bạn</span><input name="name" type="text" maxlength="80" autocomplete="name" required /></label>
+          <fieldset class="choose">
+            <legend>Bạn sẽ tham dự chứ?</legend>
+            <label><input type="radio" name="attend" value="yes" checked /><span>Sẽ đến dự</span></label>
+            <label><input type="radio" name="attend" value="no" /><span>Rất tiếc vắng mặt</span></label>
+          </fieldset>
+          <div class="line-row" data-when-attend>
+            <label class="line"><span>Khách của</span><select name="side"><option>Nhà trai</option><option>Nhà gái</option></select></label>
+            <label class="line"><span>Số người</span><select name="guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+          </div>
+          <label class="line"><span>Lời chúc</span><textarea name="message" rows="4" maxlength="1000" placeholder="Viết vài dòng cho chúng mình nhé..."></textarea></label>
+          <input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button class="btn btn--solid" type="submit">Gửi lời chúc</button>
+          <p class="form-status" id="rsvp-status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <!-- ═══ LỜI CHÚC: thiệp nhỏ vuốt ngang (js/wish-wall.js) ═══ -->
+      <section class="sec sec--wishes" id="wishes">
+        <div class="ttl">
+          <h2><span class="t1">Sweet</span><span class="t2">Wishes</span></h2>
+        </div>
+        <div class="ww ww--env" data-wish-wall data-mode="letter" data-deco="✦" data-front="With love" data-cta="#rsvp"></div>
+      </section>
+
+      <!-- ═══════════ CẢM ƠN — ảnh lớn mờ dần + chữ "Thank you" tự viết như chữ ký (js/season-extras.js) ═══════════ -->
+      <footer class="thanks ty3">
+        <figure class="ty3-photo"><img data-wedding-src="images.thanks" alt="" loading="lazy" /></figure>
+        <svg class="ty3-sign" viewBox="0 0 360 140" role="img" aria-label="Thank you"><text x="180" y="100" text-anchor="middle">Thank you</text></svg>
+        <div class="ty3-meta">
+          <p class="ty3-names"><span data-wedding="couple.groom.name"></span> &amp; <span data-wedding="couple.bride.name"></span></p>
+          <p class="thanks-sub">vì đã là một phần trong mùa đông của chúng mình</p>
+          <p class="thanks-date" data-wedding="couple.dateCompact"></p>
+        </div>
+      </footer>
+    </main>
+
+    <div class="lightbox" id="lightbox" hidden><img alt="" /><button type="button" data-close aria-label="Đóng">×</button></div>
+    <div class="modal" id="thanks-modal" role="dialog" aria-modal="true" aria-labelledby="thanks-title" hidden>
+      <div class="modal-card">
+        <h3 class="modal-title" id="thanks-title">Cảm ơn bạn</h3>
+        <p class="thanks-msg" id="thanks-text"></p>
+        <button type="button" class="btn" data-close>Đóng</button>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+    <!-- giữ khung ổn định trên iPhone/Messenger + nút tự cuộn -->
+    <script src="./js/invite-kit.js"></script>
+    <script src="./js/wish-wall.js" defer></script>
+    <script src="./js/dong.js"></script>
+    <script src="./js/season-extras.js" defer></script>
+      <script src="./js/guard.js"></script>
+  </body>
+</html>

@@ -1,0 +1,133 @@
+<section class="container page">
+  @if (done(); as o) {
+    <div class="success card">
+      <p class="kicker">Thank you!</p>
+      <h1>Đã nhận đơn đặt thiệp</h1>
+      <p>Mã đơn của bạn: <b class="code">{{ o.code }}</b></p>
+      <p class="muted">
+        Chúng mình sẽ gọi cho {{ o.contactName }} theo số {{ o.phone }} để xác nhận và gửi bản thiệp
+        {{ o.groomName }} &amp; {{ o.brideName }} trong vòng 24 giờ.
+      </p>
+      <div class="actions">
+        <a class="btn btn--primary" routerLink="/mau-thiep">Xem thêm mẫu</a>
+        <button type="button" class="btn btn--ghost" (click)="again()">Đặt thiệp khác</button>
+      </div>
+    </div>
+  } @else {
+    <app-section-title kicker="Order" title="Đặt thiệp cưới" subtitle="Điền thông tin, chúng mình sẽ liên hệ xác nhận và gửi link thiệp cho bạn." />
+
+    <form class="layout" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="card fields">
+        <h2>1. Mẫu &amp; gói</h2>
+        <div class="row">
+          <label class="field">
+            <span>Mẫu thiệp *</span>
+            <select class="input" formControlName="templateId">
+              <option value="" disabled>Chọn mẫu</option>
+              @for (t of templates(); track t.id) {
+                <option [value]="t.id">{{ t.name }}</option>
+              }
+            </select>
+            @if (invalid('templateId')) {
+              <small class="err">Hãy chọn một mẫu thiệp</small>
+            }
+          </label>
+          <label class="field">
+            <span>Gói *</span>
+            <select class="input" formControlName="packageId">
+              @for (p of orders.packages; track p.id) {
+                <option [value]="p.id">{{ p.name }} · {{ p.price | vnd }}</option>
+              }
+            </select>
+          </label>
+        </div>
+
+        <h2>2. Thông tin lễ cưới</h2>
+        <div class="row">
+          <label class="field">
+            <span>Tên chú rể *</span>
+            <input class="input" formControlName="groomName" placeholder="Nhật Minh" />
+            @if (invalid('groomName')) {
+              <small class="err">Nhập tên chú rể</small>
+            }
+          </label>
+          <label class="field">
+            <span>Tên cô dâu *</span>
+            <input class="input" formControlName="brideName" placeholder="Thu Trang" />
+            @if (invalid('brideName')) {
+              <small class="err">Nhập tên cô dâu</small>
+            }
+          </label>
+        </div>
+        <div class="row row--3">
+          <label class="field">
+            <span>Ngày cưới *</span>
+            <input class="input" type="date" formControlName="weddingDate" />
+            @if (invalid('weddingDate')) {
+              <small class="err">Chọn ngày cưới</small>
+            }
+          </label>
+          <label class="field">
+            <span>Giờ làm lễ *</span>
+            <input class="input" type="time" formControlName="ceremonyTime" />
+          </label>
+          <label class="field">
+            <span>Giờ khai tiệc *</span>
+            <input class="input" type="time" formControlName="feastTime" />
+          </label>
+        </div>
+        <label class="field">
+          <span>Địa điểm tổ chức *</span>
+          <input class="input" formControlName="venue" placeholder="Tư gia nhà trai, số 213 Nguyễn Hữu Tiến…" />
+          @if (invalid('venue')) {
+            <small class="err">Nhập địa điểm</small>
+          }
+        </label>
+
+        <h2>3. Liên hệ</h2>
+        <div class="row row--3">
+          <label class="field">
+            <span>Họ tên *</span>
+            <input class="input" formControlName="contactName" />
+            @if (invalid('contactName')) {
+              <small class="err">Nhập họ tên</small>
+            }
+          </label>
+          <label class="field">
+            <span>Số điện thoại *</span>
+            <input class="input" type="tel" formControlName="phone" placeholder="09xxxxxxxx" />
+            @if (invalid('phone')) {
+              <small class="err">Số điện thoại chưa đúng</small>
+            }
+          </label>
+          <label class="field">
+            <span>Email</span>
+            <input class="input" type="email" formControlName="email" />
+            @if (invalid('email')) {
+              <small class="err">Email chưa đúng</small>
+            }
+          </label>
+        </div>
+        <label class="field">
+          <span>Ghi chú</span>
+          <textarea class="input" rows="3" formControlName="note" placeholder="Bài nhạc muốn dùng, số lượng ảnh…"></textarea>
+        </label>
+      </div>
+
+      <aside class="card summary">
+        <h2>Tóm tắt</h2>
+        @if (chosen(); as t) {
+          <img [src]="t.poster" [alt]="t.name" />
+          <p class="t-name">{{ t.name }}</p>
+        } @else {
+          <p class="muted">Chưa chọn mẫu</p>
+        }
+        @if (pack(); as p) {
+          <p class="line"><span>Gói {{ p.name }}</span><b>{{ p.price | vnd }}</b></p>
+        }
+        <button type="submit" class="btn btn--primary btn--block">Gửi đơn đặt thiệp</button>
+        <p class="muted small">Chưa cần thanh toán. Chúng mình gọi xác nhận trước.</p>
+      </aside>
+    </form>
+  }
+</section>

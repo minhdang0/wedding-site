@@ -1,0 +1,20 @@
+:host { display: block; }
+.head { display: grid; gap: 0.1rem; margin-bottom: 0.6rem; }
+.lbl { font-size: 0.86rem; font-weight: 600; }
+.lbl em { margin-left: 0.35rem; font-style: normal; font-weight: 500; color: var(--ink-soft); font-size: 0.78rem; }
+.hint { font-size: 0.76rem; color: var(--ink-soft); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 0.55rem; margin: 0; padding: 0; list-style: none; }
+.tile { position: relative; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 9px; background: var(--blush-50); cursor: grab; transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s; }
+.tile img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.tile.dragging { opacity: 0.4; }
+.tile.target { box-shadow: 0 0 0 2px var(--rose-700); transform: scale(1.03); }
+.no { position: absolute; top: 5px; left: 5px; min-width: 20px; padding: 0 5px; border-radius: 99px; background: rgb(255 255 255 / 88%); color: var(--rose-900); font-size: 0.68rem; font-weight: 700; text-align: center; line-height: 20px; }
+.tools { position: absolute; inset: auto 0 0; display: flex; justify-content: space-between; padding: 4px; background: linear-gradient(transparent, rgb(47 34 38 / 70%)); opacity: 0; transition: opacity 0.15s; }
+.tile:hover .tools, .tile:focus-within .tools { opacity: 1; }
+@media (hover: none) { .tools { opacity: 1; } }
+.tools button { width: 22px; height: 22px; padding: 0; border: 0; border-radius: 50%; background: rgb(255 255 255 / 92%); color: var(--rose-900); font-size: 0.78rem; line-height: 1; cursor: pointer; }
+.tools button:disabled { opacity: 0.35; cursor: default; }
+.tools .del { background: #fff; color: #b3261e; }
+.add { cursor: default; border: 1.5px dashed var(--blush-300); background: transparent; }
+.add button { display: grid; place-content: center; gap: 0.1rem; width: 100%; height: 100%; border: 0; background: none; color: var(--rose-700); font: inherit; font-size: 0.74rem; font-weight: 600; cursor: pointer; }
+.add b { font-size: 1.4rem; font-weight: 400; line-height: 1; }

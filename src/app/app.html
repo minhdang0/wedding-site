@@ -1,0 +1,9 @@
+@if (!bare()) {
+  <app-header />
+}
+<main>
+  <router-outlet />
+</main>
+@if (!bare()) {
+  <app-footer />
+}

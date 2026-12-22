@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <script src="../../editor-bridge.js"></script>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Mộc Lan · Thiệp mời cưới</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Corinthia&family=Alex+Brush&family=Pinyon+Script&family=Allison&family=Italiana&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+    />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <script defer src="assets/vendor/gsap.min.js"></script>
+    <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
+    <script defer src="assets/vendor/SplitText.min.js"></script>
+    <script defer src="assets/js/invite-kit.js"></script>
+    <script defer src="assets/js/comet-open.js"></script>
+    <script defer src="assets/js/invitation.js"></script>
+    <script defer src="assets/js/wish-wall.js"></script>
+    <script defer src="assets/js/animations.js"></script>
+    <script defer src="assets/js/butterflies.js"></script>
+  </head>
+  <body class="locked">
+    <div id="gate" class="g2" role="dialog" aria-modal="true" aria-label="Thiệp mời cưới">
+      <div class="g-stage">
+        <i class="gd gd-tl" aria-hidden="true"></i><i class="gd gd-tr" aria-hidden="true"></i>
+        <i class="gd gd-bl" aria-hidden="true"></i><i class="gd gd-br" aria-hidden="true"></i>
+        <div class="g-head">
+          <small>Thiệp mời cưới</small>
+          <div class="names"></div>
+          <span class="stamp"></span>
+        </div>
+        <div class="g-env">
+          <div class="envelope" id="gate-env" data-pocket="0 0.54">
+            <div class="env-body"></div>
+            <div class="env-letter"><span class="lt-k">Save the Date</span></div>
+            <div class="env-front"></div>
+            <div class="env-shade" aria-hidden="true"><i></i></div>
+            <div class="env-flap" aria-hidden="true"><i class="f-out"></i><i class="f-in"></i></div>
+            <button id="gate-seal" class="seal" aria-label="Chạm vào dấu sáp để mở thiệp"></button>
+          </div>
+        </div>
+        <div class="guest">
+          <small>Trân trọng kính mời</small><strong id="guest">Quý khách</strong
+          ><span>Chạm vào dấu sáp để mở thiệp</span>
+        </div>
+      </div>
+    </div>
+    <button id="music" hidden aria-label="Bật nhạc" aria-pressed="false">
+      ♫
+    </button>
+    <main inert>
+      <header id="top" class="ll ll--hero">
+        <div class="ll-photo"><img id="hx-photo" alt="" /></div>
+        <div class="ll-hearts" aria-hidden="true"></div>
+        <p class="ll-date stamp"></p>
+        <div class="ll-bubble ll-bubble--bride"><svg viewBox="0 0 120 70" aria-hidden="true"><path d="M60 6C88 5 112 16 113 32C114 48 92 58 66 58L58 68L55 58C28 57 7 47 7 32C7 16 32 7 60 6Z"/></svg><span></span></div>
+        <div class="ll-bubble ll-bubble--groom"><svg viewBox="0 0 120 70" aria-hidden="true"><path d="M60 6C88 5 112 16 113 32C114 48 92 58 66 58L58 68L55 58C28 57 7 47 7 32C7 16 32 7 60 6Z"/></svg><span></span></div>
+        <div class="ll-body">
+          <svg class="ll-title" viewBox="0 0 400 240" role="img" aria-label=""><text class="l1" x="30" y="105"></text><text class="l2" x="110" y="205"></text></svg>
+          <p class="ll-info"><span id="city"></span> · <span id="hx-time"></span></p>
+          <p class="ll-sign names"></p>
+        </div>
+        <a class="mg-down" href="#letter" aria-label="Đọc thư ngỏ">↓</a>
+      </header>
+      <section id="letter" data-title="Love|Letter" class="mz">
+        <div class="mz-box">
+          <div class="mz-issue"><small id="mz-no"></small><small id="mz-date"></small></div>
+          <figure class="mz-s mz-s--l"><img id="lt-left" alt="" loading="lazy" /></figure>
+          <figure class="mz-s mz-s--c">
+            <span class="mz-rot"><img id="lt-center" alt="" loading="lazy" /></span>
+            <span class="mz-rot"><img id="lt-center2" alt="" loading="lazy" /></span>
+          </figure>
+          <figure class="mz-s mz-s--r"><img id="lt-right" alt="" loading="lazy" /></figure>
+          <div class="mz-tx mz-tx--bride"></div>
+          <div class="mz-tx mz-tx--groom"></div>
+        </div>
+      </section>
+      <section id="album" data-title="Our|Memories" class="yt">
+        <div class="yt-wrap">
+        <div class="yt-grid" id="yt-grid"></div>
+        <svg class="yt-script" viewBox="0 0 560 300" aria-hidden="true"><text x="280" y="210" text-anchor="middle" id="yt-script"></text></svg>
+        <p class="yt-l"><span id="yt-month"></span><br /><span id="yt-year"></span></p>
+        <div class="yt-r">
+          <p id="yt-label"></p>
+          <p><small>Cô dâu</small><b id="yt-bride"></b></p>
+          <p><small>Chú rể</small><b id="yt-groom"></b></p>
+        </div>
+        <div class="yt-badge" aria-hidden="true"><small>Our</small>Album</div>
+        <p class="yt-foot"><small id="yt-count"></small><span class="names"></span></p>
+        <div class="al-view" id="al-view" hidden>
+          <div class="al-stage" id="al-stage" tabindex="0" aria-label="Ảnh cưới — vuốt để xem ảnh tiếp"></div>
+          <div class="al-col">
+            <small class="al-k">Our Album</small>
+            <i class="al-line"></i>
+            <div class="al-num"><span id="al-cur">01</span></div>
+            <div class="al-word">Moments</div>
+            <div class="al-num al-num--t"><span id="al-tot">20</span></div>
+            <i class="al-line"></i>
+            <small class="al-hint">Vuốt để xem ảnh</small>
+          </div>
+          <button class="al-nav al-nav--p" aria-label="Ảnh trước">‹</button>
+          <button class="al-nav al-nav--n" aria-label="Ảnh tiếp theo">›</button>
+          <button class="al-close" aria-label="Đóng">×</button>
+        </div>
+        </div>
+      </section>
+      <section id="info" data-title="Wedding|Day" class="ed-wd">
+        <div class="ed-poster">
+          <img id="wd-photo" alt="" loading="lazy" />
+          <div class="ed-pc">
+            <small>Trân trọng báo tin lễ thành hôn</small>
+            <small class="names"></small>
+            <i class="ed-vl"></i>
+            <div class="ed-big"><b id="wd-d"></b><span id="wd-m"></span><b id="wd-y"></b></div>
+            <i class="ed-vl"></i>
+            <small id="wd-wk"></small>
+          </div>
+        </div>
+        <div class="ed-detail">
+          <div id="families"></div>
+          <p class="ed-ann">Trân trọng báo tin lễ thành hôn<br />của con chúng tôi</p>
+          <div id="pair"></div>
+          <div id="day" hidden></div>
+          <p id="lunar"></p>
+          <div id="schedule"></div>
+          <div id="places"></div>
+        </div>
+      </section>
+      <section id="countdown" data-title="Save|The Date" class="ed-cd">
+        <figure class="ed-cdphoto"><img id="cover" alt="" loading="lazy" /></figure>
+        <div class="ed-cal">
+          <div id="month"></div>
+          <div id="grid"></div>
+        </div>
+        <div id="clock" role="timer"></div>
+        <div id="when"></div>
+        <p id="note"></p>
+        <a class="ed-btn" id="save" target="_blank" rel="noopener">Lưu ngày cưới vào lịch</a>
+      </section>
+      <section id="gift" data-title="Wedding|Gift" class="ed-gift">
+        <p class="ed-lead">Nếu muốn gửi chút quà mừng đến hai đứa, bạn chạm vào ảnh để xem mã QR nhé.</p>
+        <div class="gc-list" id="tk-list"></div>
+      </section>
+      <section id="rsvp" data-title="Send Your|Wishes" class="ed-rs">
+        <form class="ed-form">
+          <label
+            >Họ và tên<input
+              name="name"
+              required
+              autocomplete="name"
+              maxlength="80"
+              pattern=".*\S.*"
+          /></label>
+          <label
+            >Bạn sẽ đến chung vui chứ?<select name="attend">
+              <option value="yes">Mình sẽ đến</option>
+              <option value="no">Mình xin phép vắng mặt</option>
+            </select></label
+          >
+          <div class="row">
+            <label
+              >Bạn của<select name="side">
+                <option>Nhà trai</option>
+                <option>Nhà gái</option>
+              </select></label
+            ><label
+              >Số khách<input
+                name="guests"
+                value="1"
+                type="number"
+                min="1"
+                max="50"
+                required
+            /></label>
+          </div>
+          <label
+            >Lời nhắn<textarea
+              rows="3"
+              name="message"
+              placeholder="Gửi đôi lời đến cô dâu chú rể…"
+            ></textarea>
+          </label>
+          <input name="website" hidden tabindex="-1" autocomplete="off" />
+          <p id="status" role="status"></p>
+          <button class="ed-btn" type="submit">Gửi lời chúc</button>
+        </form>
+      </section>
+      <section
+        id="wishes"
+        data-title="Sweet|Wishes"
+      >
+        <div
+          class="ww"
+          data-wish-wall
+          data-mode="fan"
+          data-deco="✦ ♡ ✦"
+          data-cta="#rsvp"
+        ></div>
+      </section>
+      <footer class="thanks ty3">
+        <figure class="ty3-photo"><img id="last" alt="" loading="lazy" /></figure>
+        <svg class="ty3-sign" viewBox="0 0 360 140" role="img" aria-label="Thank you"><text x="180" y="100" text-anchor="middle">Thank you</text></svg>
+        <div class="ty3-meta">
+          <p class="ty3-names names"></p>
+          <p class="ty3-sub">vì đã đến và chung vui cùng chúng mình</p>
+          <small class="stamp"></small>
+        </div>
+      </footer>
+    </main>
+    <dialog>
+      <button id="close" aria-label="Đóng">×</button>
+      <div id="message"></div>
+    </dialog>
+  </body>
+</html>

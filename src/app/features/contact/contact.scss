@@ -1,0 +1,58 @@
+.page {
+  padding-top: 3.5rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.ok {
+  margin: 0 0 1rem;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius);
+  background: #e7f4ea;
+  color: #2b6b3b;
+}
+
+h2 {
+  margin: 0 0 1rem;
+  font-family: var(--f-serif);
+  font-size: 1.6rem;
+}
+
+.faq {
+  border-bottom: 1px solid var(--line);
+
+  button {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding: 1rem 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+
+    span {
+      color: var(--rose-700);
+      font-size: 1.2rem;
+    }
+  }
+
+  p {
+    margin: 0 0 1rem;
+    color: var(--ink-soft);
+    line-height: 1.7;
+  }
+}
+
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <script src="../../editor-bridge.js"></script>
+    <meta charset="utf-8" />
+    <!-- viewport-fit=cover: tràn viền trên iPhone có tai thỏ -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#070b16" />
+    <meta name="description" content="You are invited to our wedding." />
+    <title>Wedding Invitation</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500&family=Corinthia:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Arsenal:ital,wght@0,400;0,700;1,400;1,700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Comic+Neue:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Commissioner:wght@100..900&family=Corinthia:wght@400;700&family=Edu+QLD+Hand:wght@400..700&family=Encode+Sans+Semi+Expanded:wght@100;200;300;400;500;600;700;800;900&family=Great+Vibes&family=Hurricane&family=Imperial+Script&family=Parisienne&family=Pinyon+Script&family=Playwrite+CU+Guides&family=Quattrocento+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Saira+Condensed:wght@100;200;300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Allura&family=Pinyon+Script&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+        rel="stylesheet" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@100..700&display=swap" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Arsenal:ital,wght@0,400;0,700;1,400;1,700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Cinzel:wght@400..900&family=Comic+Neue:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Commissioner:wght@100..900&family=Corinthia:wght@400;700&family=Edu+QLD+Hand:wght@400..700&family=Encode+Sans+Semi+Expanded:wght@100;200;300;400;500;600;700;800;900&family=Great+Vibes&family=Hurricane&family=Imperial+Script&family=Merienda:wght@300..900&family=Parisienne&family=Pinyon+Script&family=Playwrite+CU+Guides&family=Quattrocento+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Saira+Condensed:wght@100;200;300;400;500;600;700;800;900&family=Tangerine:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Mr+De+Haviland&family=Mrs+Saint+Delafield&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="./assets/css/main.css" />
+    <link rel="stylesheet" href="./assets/css/wedding.css" />
+
+    <!-- GSAP (phải đứng TRƯỚC invitation.js và animation.js) -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Flip.min.js"></script>
+    <!-- giữ khung ổn định trên iPhone/Messenger + nút tự cuộn -->
+    <script src="./assets/js/invite-kit.js"></script>
+    <!-- Có GSAP thì để animation.js lo phần hiện chữ; mất mạng/không có GSAP thì CSS tự hiện -->
+    <script>
+        if (window.gsap && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+            document.documentElement.classList.add("gsap-on");
+    </script>
+    <script src="./assets/js/invitation.js" defer></script>
+    <script src="./assets/js/animation.js" defer></script>
+    <script src="./assets/js/album.js" defer></script>
+    <script src="./assets/js/sections.js" defer></script>
+    <script src="./assets/js/starfall.js" defer></script>
+</head>
+
+<body>
+    <!-- Biểu tượng tiêu đề: trăng lưỡi liềm + ngôi sao (dùng lại bằng <use>) -->
+    <svg class="svg-sprite" aria-hidden="true" focusable="false">
+        <defs>
+            <linearGradient id="ico-gold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#f8ecc8" />
+                <stop offset="1" stop-color="#d2ad68" />
+            </linearGradient>
+            <mask id="ico-moon-cut">
+                <circle cx="28" cy="34" r="21" fill="#fff" />
+                <circle cx="37" cy="27" r="17.5" fill="#000" />
+            </mask>
+        </defs>
+        <symbol id="ico-moon" viewBox="0 0 64 64">
+            <rect width="64" height="64" fill="url(#ico-gold)" mask="url(#ico-moon-cut)" />
+        </symbol>
+        <symbol id="ico-star" viewBox="0 0 64 64">
+            <path fill="url(#ico-gold)" d="M42 14 Q43.4 23.6 52 25 Q43.4 26.4 42 36 Q40.6 26.4 32 25 Q40.6 23.6 42 14Z" />
+        </symbol>
+        <symbol id="ico-dot" viewBox="0 0 64 64">
+            <circle cx="55" cy="11" r="1.6" fill="#f8ecc8" />
+            <circle cx="53" cy="40" r="1.1" fill="#f8ecc8" />
+        </symbol>
+    </svg>
+
+    <!-- ═════════ MÀN MỞ THIỆP: cổng 4 cánh giấy dập nổi hoạ tiết vũ trụ ═════════
+         - 2 cánh trái/phải đối xứng, viền cắt ren (scalloped) có lỗ đục li ti, mũi cánh là 1 lá duy nhất
+         - 2 cánh trên/dưới hình tam giác, nằm dưới 2 cánh bên nên không lộ hình tam giác
+         - Chạm dấu sáp: 4 cánh từ từ mở ra 4 phía, thiệp hiện dần qua các khoảng hở
+         - Cổng chỉ rộng bằng khung thiệp (không tràn toàn màn hình máy tính)
+         Tên khách mời: thêm ?to=Tên vào cuối link (vd: index.html?to=Anh%20Minh) -->
+    <div class="opener" id="opener">
+        <div class="op-flap op-flap--t" aria-hidden="true"><div class="op-face"></div></div>
+        <div class="op-flap op-flap--b" aria-hidden="true"><div class="op-face"></div></div>
+        <!-- 2 cánh ren: hình viền + lỗ đục do sections.js dựng theo kích thước màn hình -->
+        <div class="op-wing op-wing--l" aria-hidden="true">
+            <div class="op-wing-in"><div class="op-face"></div><svg class="op-lace"></svg></div>
+        </div>
+        <div class="op-wing op-wing--r" aria-hidden="true">
+            <div class="op-wing-in"><div class="op-face"></div><svg class="op-lace"></svg></div>
+        </div>
+
+        <div class="op-head">
+            <p class="op-kicker">Wedding Invitation</p>
+            <p class="op-names">
+                <span data-wedding="couple.groom.name">Phùng Vinh</span>
+                <i>&amp;</i>
+                <span data-wedding="couple.bride.name">Phương Nhung</span>
+            </p>
+            <p class="op-date" data-wedding="couple.dateDisplay">25 · 11 · 2026</p>
+        </div>
+
+        <!-- Dấu sáp vàng: muốn dùng ảnh dấu thật thì thay cả thẻ <svg> bên trong bằng <img src="..."> -->
+        <button class="op-seal" id="op-open" type="button" aria-label="Chạm vào dấu sáp để mở thiệp">
+            <img src="./assets/img/seal-swan.webp" alt="" draggable="false" />
+        </button>
+
+        <div class="op-foot">
+            <p class="op-guest" id="op-guest" hidden>Thân mời <b></b></p>
+            <p class="op-hint">Chạm vào dấu sáp để mở thiệp</p>
+        </div>
+    </div>
+
+    <!-- Nhạc nền: music.audio trong wedding.json -->
+    <audio id="bgm" data-wedding-src="music.audio" src="./assets/sound/vaycuoi.mp3" loop preload="none"></audio>
+    <button class="music-btn" id="music-btn" type="button" aria-label="Bật / tắt nhạc" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12" /><circle cx="6.5" cy="18" r="2.5" /><circle cx="16.5" cy="16" r="2.5" /></svg>
+    </button>
+    <main class="page">
+        <section class="hero section section--auto">
+            <h1 class="visually-hidden">
+                <span data-wedding="couple.groom.name">Phùng Vinh</span> &amp;
+                <span data-wedding="couple.bride.name">Phương Nhung</span>
+            </h1>
+
+            <!-- Họa tiết chòm sao (nét nối tự vẽ ra, sao nhấp nháy) -->
+                <svg class="constellation constellation--tl" viewBox="0 0 140 50" aria-hidden="true">
+                    <g class="c-lines"><path d="M4 26 L40 8 L72 32 L100 14 L134 38" pathLength="1"/></g>
+                    <g class="c-stars"><circle cx="4" cy="26" r="1.6" style="--d:0.00s"/><circle cx="40" cy="8" r="2.2" style="--d:0.37s"/><circle cx="72" cy="32" r="1.5" style="--d:0.74s"/><circle cx="100" cy="14" r="2" style="--d:1.11s"/><circle cx="134" cy="38" r="1.4" style="--d:1.48s"/></g>
+                </svg>
+                <svg class="constellation constellation--r" viewBox="0 0 90 60" aria-hidden="true">
+                    <g class="c-lines"><path d="M4 4 L34 34 L68 20 L86 56" pathLength="1"/></g>
+                    <g class="c-stars"><circle cx="4" cy="4" r="1.6" style="--d:0.00s"/><circle cx="34" cy="34" r="2.2" style="--d:0.37s"/><circle cx="68" cy="20" r="1.4" style="--d:0.74s"/><circle cx="86" cy="56" r="1.8" style="--d:1.11s"/></g>
+                </svg>
+                <svg class="constellation constellation--l" viewBox="0 0 50 110" aria-hidden="true">
+                    <g class="c-lines"><path d="M4 4 L32 44 L12 84 L44 104" pathLength="1"/></g>
+                    <g class="c-stars"><circle cx="4" cy="4" r="1.8" style="--d:0.00s"/><circle cx="32" cy="44" r="1.4" style="--d:0.37s"/><circle cx="12" cy="84" r="2" style="--d:0.74s"/><circle cx="44" cy="104" r="1.5" style="--d:1.11s"/></g>
+                </svg>
+            <div class="hero-trio">
+                <figure class="trio trio--side" data-wedding-bg="images.heroSlides.0.src" style="--img: url('./assets/img/hero-optimized/hero1.jpg')">
+                    <img data-wedding-src="images.heroSlides.0.src" src="./assets/img/hero-optimized/hero1.jpg" alt="Chú rể" fetchpriority="high" decoding="async" />
+                </figure>
+                <figure class="trio trio--mid" data-wedding-bg="images.heroSlides.1.src" style="--img: url('./assets/img/hero-optimized/hero2.jpg')">
+                    <img data-wedding-src="images.heroSlides.1.src" src="./assets/img/hero-optimized/hero2.jpg" alt="Ảnh cưới" fetchpriority="high" decoding="async" />
+                </figure>
+                <figure class="trio trio--side" data-wedding-bg="images.heroSlides.2.src" style="--img: url('./assets/img/hero-optimized/hero3.jpg')">
+                    <img data-wedding-src="images.heroSlides.2.src" src="./assets/img/hero-optimized/hero3.jpg" alt="Cô dâu" fetchpriority="high" decoding="async" />
+                </figure>
+
+                <!-- <i class="beam beam--l" aria-hidden="true"></i>
+                <i class="beam beam--l" aria-hidden="true"></i>
+                <i class="beam beam--l" aria-hidden="true"></i>
+                <i class="beam beam--r" aria-hidden="true"></i>
+                <i class="beam beam--r" aria-hidden="true"></i>
+                <i class="beam beam--r" aria-hidden="true"></i> -->
+
+                <p class="hero-wish">
+                    <span>We Got</span>
+                    <span>Married</span>
+                </p>
+
+                <span class="sign sign--l" aria-hidden="true" data-wedding="couple.groom.name">Phùng Vinh</span>
+                <span class="sign sign--r" aria-hidden="true" data-wedding="couple.bride.name">Phương Nhung</span>
+            </div>
+            <div class="hero-date">
+                <svg class="constellation constellation--heart" viewBox="0 0 60 50" aria-hidden="true">
+                    <g class="c-lines"><path d="M30 18 L13 4 L5 12 L7 24 L30 46 L53 24 L55 12 L47 4 Z" pathLength="1"/></g>
+                    <g class="c-stars"><circle cx="30" cy="18" r="1.6" style="--d:0s"/><circle cx="13" cy="4" r="1.4" style="--d:.4s"/><circle cx="5" cy="12" r="1.2" style="--d:.8s"/><circle cx="7" cy="24" r="1.4" style="--d:1.2s"/><circle cx="30" cy="46" r="2.3" style="--d:1.6s"/><circle cx="53" cy="24" r="1.4" style="--d:2s"/><circle cx="55" cy="12" r="1.2" style="--d:2.4s"/><circle cx="47" cy="4" r="1.4" style="--d:2.8s"/></g>
+                </svg>
+                <p class="hero-date-kicker"><i aria-hidden="true">✦</i>Save the Date<i aria-hidden="true">✦</i></p>
+                <div class="hero-date-nums">
+                    <span class="date" data-wedding="event.day">25</span>
+                    <i class="sep" aria-hidden="true"></i>
+                    <span class="month" data-wedding="event.monthNum">11</span>
+                </div>
+                <p class="hero-date-note">
+                    <span class="hero-date-day" data-wedding="event.weekday">Thứ Tư</span>
+                    <span class="hero-date-line">ngày chúng mình về chung một nhà</span>
+                </p>
+            </div>
+        </section>
+        <!-- ═════════ GIỚI THIỆU: ảnh ghép + Groom / Bride + chòm sao Nhân Mã & Xử Nữ ═════════
+             Ảnh lấy từ wedding.json: ảnh chính = images.introduction,
+             2 ảnh phụ = stories.groom.image / stories.bride.image (chỉ cần sửa JSON) -->
+        <section class="introduce">
+            <!-- Tiêu đề section (cùng kiểu với thiệp wek-1) -->
+            <svg class="icon-title-main" viewBox="0 0 64 64" aria-hidden="true"><use href="#ico-moon"/><use class="ico-star" href="#ico-star"/><use class="ico-dot" href="#ico-dot"/></svg>
+            <h2 class="block-title">
+                <span class="title-first" data-anim="stardust">Our</span>
+                <span class="title-second" data-anim="stardust" data-delay="0.3">Love Story</span>
+            </h2>
+            <div class="intro-collage">
+                <!-- 2 ảnh phụ: nằm DƯỚI ảnh chính, bị ảnh chính che mất 1 góc -->
+                <img class="ic-photo ic-a" data-wedding-src="stories.groom.image" src="./assets/img/hero-optimized/hero1.jpg" alt="" />
+                <img class="ic-photo ic-d ic-bw" data-wedding-src="stories.bride.image" src="./assets/img/hero-optimized/hero3.jpg" alt="" />
+
+                <!-- Ảnh chính, nằm trên cùng -->
+                <img class="ic-main" data-wedding-src="images.introduction" src="./assets/img/hero-optimized/hero2.jpg" alt="Ảnh cưới" />
+
+                <!-- Khối 1 (góc trên phải): GROOM — tên chú rể -->
+                <div class="ic-box ic-box--tr">
+                    <div class="ic-person">
+                        <p class="ic-role" data-anim="spread">Groom</p>
+                        <p class="ic-name" data-wedding="couple.groom.name" data-anim="stardust">Phùng Vinh</p>
+                    </div>
+                </div>
+
+                <!-- Chòm sao Nhân Mã (Sagittarius) — chú rể -->
+                <figure class="zodiac zodiac--groom" aria-label="Chòm sao Nhân Mã">
+                    <!-- hình Nhân Mã thật: đặt file ảnh vào assets/img/zodiac/sagittarius.png (không có file thì tự ẩn) -->
+                    <img class="z-art" src="./assets/img/zodiac/sagittarius.png" alt="" aria-hidden="true" loading="lazy" onerror="this.remove()" />
+                    <svg viewBox="0 0 100 100" aria-hidden="true">
+                        <path class="z-line" d="M8 52 L26 40 L22 70 Z M26 40 L38 20 L50 42 Z M50 42 L70 32 L78 52 L58 64 Z M58 64 L22 70" pathLength="1" />
+                        <g class="z-stars"><circle cx="8" cy="52" r="1.4"/><circle cx="26" cy="40" r="1.6"/><circle cx="22" cy="70" r="2.2" class="z-gold"/><circle cx="38" cy="20" r="1.5"/><circle cx="50" cy="42" r="1.6"/><circle cx="70" cy="32" r="2.2"/><circle cx="78" cy="52" r="1.4"/><circle cx="58" cy="64" r="1.7"/></g>
+                    </svg>
+                    <figcaption>Sagittarius<span>Nhân Mã</span></figcaption>
+                </figure>
+
+                <!-- Chòm sao Xử Nữ (Virgo) — cô dâu -->
+                <figure class="zodiac zodiac--bride" aria-label="Chòm sao Xử Nữ">
+                    <!-- hình Xử Nữ thật: đặt file ảnh vào assets/img/zodiac/virgo.png (không có file thì tự ẩn) -->
+                    <img class="z-art" src="./assets/img/zodiac/virgo.png" alt="" aria-hidden="true" loading="lazy" onerror="this.remove()" />
+                    <svg viewBox="0 0 100 100" aria-hidden="true">
+                        <path class="z-line" d="M6 22 L22 34 L38 46 L52 32 L70 16 M38 46 L34 66 L42 90 M52 32 L58 58 L78 70 L92 82 M38 46 L58 58" pathLength="1" />
+                        <g class="z-stars"><circle cx="6" cy="22" r="1.4"/><circle cx="22" cy="34" r="1.5"/><circle cx="38" cy="46" r="1.8"/><circle cx="52" cy="32" r="1.5"/><circle cx="70" cy="16" r="1.8"/><circle cx="58" cy="58" r="1.5"/><circle cx="42" cy="90" r="2.4" class="z-gold"/><circle cx="34" cy="66" r="1.4"/><circle cx="78" cy="70" r="1.5"/><circle cx="92" cy="82" r="1.3"/></g>
+                    </svg>
+                    <figcaption>Virgo<span>Xử Nữ</span></figcaption>
+                </figure>
+
+                <!-- Khối 2 (góc dưới trái): BRIDE — tên cô dâu -->
+                <div class="ic-box ic-box--bl">
+                    <div class="ic-person">
+                        <p class="ic-title"><small>THE</small>Bride</p>
+                        <p class="ic-name" data-wedding="couple.bride.name" data-anim="stardust">Phương Nhung</p>
+                    </div>
+                </div>
+                <p class="ic-tagline">WHEN I'M RIGHT NEXT TO YOU.</p>
+                <p class="ic-fine">I LOVE YOU WITHOUT KNOWING HOW, OR WHEN, OR FROM WHERE.<br />I LOVE YOU SIMPLY, WITHOUT PROBLEMS OR PRIDE.</p>
+            </div>
+            <!-- lời nhắn của hai bạn: stories.groom.text / stories.bride.text -->
+            <div class="ic-notes">
+                <p class="ic-note" data-story-note="groom" hidden><span>Groom</span><q></q></p>
+                <p class="ic-note" data-story-note="bride" hidden><span>Bride</span><q></q></p>
+            </div>
+        </section>
+
+        <!-- ═════════ ALBUM: lưới 3×3, ô giữa "Save the Date" ═════════
+             Ảnh lấy từ wedding.json → images.gallery (16 ảnh dọc). 8 ảnh hiện
+             trên lưới, 8 ảnh còn lại lần lượt được lật vào thay (album.js). -->
+        <section class="album" id="album">
+            <svg class="icon-title-main" viewBox="0 0 64 64" aria-hidden="true"><use href="#ico-moon"/><use class="ico-star" href="#ico-star"/><use class="ico-dot" href="#ico-dot"/></svg>
+            <h2 class="block-title">
+                <span class="title-first" data-anim="stardust">Our Timeless</span>
+                <span class="title-second" data-anim="stardust" data-delay="0.3">Moments</span>
+            </h2>
+            <div class="album-grid" id="album-grid">
+                <div class="album-center" aria-hidden="true">
+                    <span class="album-std">Save<br />the Date</span>
+                </div>
+            </div>
+            <p class="album-hint">Chạm vào ảnh để xem lớn</p>
+        </section>
+
+        <!-- ═════════ THÔNG TIN LỄ CƯỚI: "Hành trình sao" ═════════
+             Danh sách lễ do invitation.js dựng từ wedding.json:
+             event.ceremonies (giờ đón khách / làm lễ / khai tiệc) + locations (địa chỉ, mapUrl).
+             Sắp theo ngày, lễ cuối cùng là ngôi sao vàng. -->
+        <section class="journey" id="journey">
+            <svg class="icon-title-main" viewBox="0 0 64 64" aria-hidden="true"><use href="#ico-moon"/><use class="ico-star" href="#ico-star"/><use class="ico-dot" href="#ico-dot"/></svg>
+            <h2 class="block-title">
+                <span class="title-first" data-anim="stardust">Wedding</span>
+                <span class="title-second" data-anim="stardust" data-delay="0.3">Ceremony</span>
+            </h2>
+            <p class="jn-lead" data-anim="words">Hai ngày — một hành trình về chung nhà</p>
+            <div class="jn-wrap">
+                <i class="jn-rail" aria-hidden="true"></i>
+                <ol class="jn-list" id="journey-list"></ol>
+            </div>
+            <p class="jn-end" data-anim="words">… và từ đây, mãi mãi.</p>
+        </section>
+
+        <!-- ═════════ SAVE THE DATE: ảnh lớn + đếm ngược 1 hàng (chữ ký phát sáng) + dải tuần ═════════
+             Ảnh: images.countdownMain.src · Mốc đếm: event.countdownTime (nếu có) hoặc lễ chính.
+             Dải tuần tự dựng theo tuần có lễ chính, đánh dấu các ngày trong event.ceremonies.
+             Đếm ngược tới giờ cưới, đến giờ thì dừng ở 00. -->
+        <section class="std" id="countdown">
+            <svg class="icon-title-main" viewBox="0 0 64 64" aria-hidden="true"><use href="#ico-moon"/><use class="ico-star" href="#ico-star"/><use class="ico-dot" href="#ico-dot"/></svg>
+            <h2 class="block-title">
+                <span class="title-first" data-anim="stardust">Save</span>
+                <span class="title-second" data-anim="stardust" data-delay="0.3">The Date</span>
+            </h2>
+
+            <div class="std-stage">
+                <img class="std-photo" data-wedding-src="images.countdownMain.src" src="./assets/img/gallery-optimized/image7.jpg" alt="Ảnh cưới" loading="lazy" decoding="async" />
+                <div class="std-over" role="timer" aria-live="off">
+                    <p class="std-kicker">Còn lại</p>
+                    <div class="std-row">
+                        <div class="std-cell"><b class="cd-num" data-cd="d">00</b><span>Ngày</span></div>
+                        <i class="std-sep" aria-hidden="true"></i>
+                        <div class="std-cell"><b class="cd-num" data-cd="h">00</b><span>Giờ</span></div>
+                        <i class="std-sep" aria-hidden="true"></i>
+                        <div class="std-cell"><b class="cd-num" data-cd="m">00</b><span>Phút</span></div>
+                        <i class="std-sep" aria-hidden="true"></i>
+                        <div class="std-cell"><b class="cd-num cd-num--gold" data-cd="s">00</b><span>Giây</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="std-week" id="std-week"></div>
+            <p class="std-date" id="std-date"></p>
+            <a class="std-btn" id="std-gcal" href="#" target="_blank" rel="noopener">✦ Lưu vào lịch của bạn</a>
+        </section>
+
+        <!-- ═════════ XÁC NHẬN THAM DỰ (RSVP) → Google Apps Script (rsvp.endpoint) ═════════ -->
+        <section class="rsvp" id="rsvp">
+            <svg class="icon-title-main" viewBox="0 0 64 64" aria-hidden="true"><use href="#ico-moon"/><use class="ico-star" href="#ico-star"/><use class="ico-dot" href="#ico-dot"/></svg>
+            <h2 class="block-title">
+                <span class="title-first" data-anim="stardust">Will You</span>
+                <span class="title-second" data-anim="stardust" data-delay="0.3">Join Us</span>
+            </h2>
+            <p class="rsvp-lead">Sự hiện diện của bạn là niềm vui lớn nhất của chúng mình. Bạn xác nhận giúp trước ngày cưới nhé!</p>
+            <form class="rsvp-form" id="rsvp-form" novalidate>
+                <label class="f">
+                    <span>Tên của bạn</span>
+                    <input name="guestName" type="text" autocomplete="name" maxlength="80" placeholder="Nhập tên của bạn" required />
+                </label>
+                <fieldset class="f seg">
+                    <legend>Bạn sẽ đến chứ?</legend>
+                    <label><input type="radio" name="attend" value="yes" checked /><span>✦ Mình sẽ đến</span></label>
+                    <label><input type="radio" name="attend" value="no" /><span>Tiếc quá, không đến được</span></label>
+                </fieldset>
+                <div class="f-row" id="rsvp-extra">
+                    <label class="f">
+                        <span>Bạn là khách</span>
+                        <select name="side"><option>Nhà trai</option><option>Nhà gái</option></select>
+                    </label>
+                    <label class="f">
+                        <span>Số người</span>
+                        <select name="guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+                    </label>
+                </div>
+                <label class="f">
+                    <span>Lời chúc</span>
+                    <textarea name="message" rows="4" maxlength="1000" placeholder="Gửi đôi lời chúc tới cô dâu chú rể…"></textarea>
+                </label>
+                <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+                <button class="rsvp-submit" type="submit">✦ Gửi xác nhận</button>
+                <p class="rsvp-status" role="status" aria-live="polite"></p>
+            </form>
+
+            <div class="rsvp-thanks" id="rsvp-thanks" role="dialog" aria-modal="true" aria-label="Cảm ơn bạn" hidden>
+                <div class="rt-card">
+                    <svg class="constellation-mini" viewBox="0 0 60 50" aria-hidden="true">
+                        <g class="c-lines"><path d="M30 18 L13 4 L5 12 L7 24 L30 46 L53 24 L55 12 L47 4 Z" pathLength="1" /></g>
+                        <g class="c-stars"><circle cx="30" cy="18" r="1.6" /><circle cx="13" cy="4" r="1.4" /><circle cx="5" cy="12" r="1.2" /><circle cx="7" cy="24" r="1.4" /><circle cx="30" cy="46" r="2.3" /><circle cx="53" cy="24" r="1.4" /><circle cx="55" cy="12" r="1.2" /><circle cx="47" cy="4" r="1.4" /></g>
+                    </svg>
+                    <p class="rt-title">Cảm ơn bạn</p>
+                    <p class="rt-text"></p>
+                    <button type="button" class="rt-close" data-close>Đóng</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═════════ SỔ LỜI CHÚC "THƯ TAY": mỗi lời chúc là 1 tấm thiệp giấy ngà, vuốt ngang để xem ═════════
+             Lời chúc lấy từ Google Sheet qua rsvp.endpoint?action=wishes (xem apps-script-doGet.gs) -->
+        <section class="wishes" id="wishes">
+            <svg class="icon-title-main" viewBox="0 0 64 64" aria-hidden="true"><use href="#ico-moon"/><use class="ico-star" href="#ico-star"/><use class="ico-dot" href="#ico-dot"/></svg>
+            <h2 class="block-title">
+                <span class="title-first" data-anim="stardust">Sweet</span>
+                <span class="title-second" data-anim="stardust" data-delay="0.3">Wishes</span>
+            </h2>
+            <p class="wishes-lead">Những tấm thiệp nhỏ gửi đến chúng mình</p>
+
+            <div class="wl-stage">
+                <div class="wl-track" id="wishes-list" tabindex="0" aria-label="Lời chúc — vuốt ngang để xem"></div>
+            </div>
+
+            <div class="wl-nav">
+                <button type="button" class="wl-arrow" data-dir="-1" aria-label="Lời chúc trước">‹</button>
+                <p class="wl-count" id="wishes-count" aria-live="polite">Đang tải lời chúc…</p>
+                <button type="button" class="wl-arrow" data-dir="1" aria-label="Lời chúc sau">›</button>
+            </div>
+            <div class="wl-dots" id="wl-dots" aria-hidden="true"></div>
+
+            <a class="wishes-cta" href="#rsvp">✦ Gửi lời chúc của bạn</a>
+        </section>
+
+        <!-- ═════════ MỪNG CƯỚI: QR + số tài khoản (gift.groom / gift.bride) ═════════ -->
+        <section class="gift" id="gift">
+            <svg class="icon-title-main" viewBox="0 0 64 64" aria-hidden="true"><use href="#ico-moon"/><use class="ico-star" href="#ico-star"/><use class="ico-dot" href="#ico-dot"/></svg>
+            <h2 class="block-title">
+                <span class="title-first" data-anim="stardust">Wedding</span>
+                <span class="title-second" data-anim="stardust" data-delay="0.3">Gift</span>
+            </h2>
+            <p class="gift-lead">Nếu không thể đến chung vui, bạn có thể gửi lời chúc<br />và quà mừng qua mã QR bên dưới.</p>
+            <div class="gift-tabs" id="gift-tabs" role="tablist"></div>
+            <div class="gift-box">
+                <div class="gift-card" id="gift-card" role="tabpanel"></div>
+            </div>
+        </section>
+
+        <!-- ═════════ LỜI CẢM ƠN: ảnh lớn mờ dần vào nền đêm + chữ "Thank you" tự viết như chữ ký ═════════
+             Ảnh: images.countdown[3] trong wedding.json (hero4) -->
+        <footer class="wfoot">
+            <figure class="wf-photo">
+                <img data-wedding-src="images.countdown.3" src="./assets/img/hero-optimized/hero4.jpg" alt="Ảnh cưới" loading="lazy" decoding="async" />
+            </figure>
+            <p class="wf-names">
+                <span data-wedding="couple.groom.name">Phùng Vinh</span> &amp; <span data-wedding="couple.bride.name">Phương Nhung</span>
+            </p>
+            <svg class="wf-sign" viewBox="0 0 360 140" role="img" aria-label="Thank you"><text x="180" y="100" text-anchor="middle">Thank you</text></svg>
+            <p class="wf-date">
+                <span data-wedding="event.day">25</span>.<span data-wedding="event.monthNum">11</span>.<span data-wedding="event.year">2026</span>
+            </p>
+        </footer>
+
+
+
+        <!-- Trình xem ảnh lớn: slider thẻ chạy vòng vô tận -->
+        <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Xem ảnh cưới" hidden>
+            <button type="button" class="viewer-close" data-close aria-label="Đóng">×</button>
+            <div class="viewer-stage" id="viewer-stage"></div>
+            <div class="viewer-bar">
+                <button type="button" class="viewer-nav" data-step="-1" aria-label="Ảnh trước">‹</button>
+                <span class="viewer-count"><b id="viewer-index">01</b> / <span id="viewer-total">16</span></span>
+                <button type="button" class="viewer-nav" data-step="1" aria-label="Ảnh sau">›</button>
+            </div>
+        </div>
+    </main>
+    <script src="./assets/js/guard.js"></script>
+  </body>
+
+</html>

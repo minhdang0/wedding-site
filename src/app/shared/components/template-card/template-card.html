@@ -1,0 +1,59 @@
+@let t = template();
+<article class="tcard" [class.is-active]="playing()">
+  <div class="screen" #screen [style.aspect-ratio]="phoneW + ' / ' + phoneH">
+    <img class="poster" [src]="t.poster" [alt]="t.name" loading="lazy" [class.is-hidden]="ready()" />
+
+    @if (visible()) {
+      <iframe
+        #frame
+        class="frame"
+        [src]="src()"
+        [title]="'Xem thử ' + t.name"
+        [style.width.px]="phoneW"
+        [style.height.px]="phoneH"
+        [style.transform]="'scale(' + scale() + ')'"
+        [class.is-ready]="ready()"
+        tabindex="-1"
+        (load)="onFrameLoad(frame)"
+      ></iframe>
+    }
+
+    @if (t.badge) {
+      <span class="badge">{{ t.badge }}</span>
+    }
+    <button type="button" class="fav" [class.is-on]="isFav()" (click)="toggleFav($event)" [attr.aria-label]="isFav() ? 'Bỏ yêu thích' : 'Yêu thích'">
+      {{ isFav() ? '♥' : '♡' }}
+    </button>
+    <button type="button" class="try" (click)="toggle($event)">{{ playing() ? 'Dừng xem' : 'Xem thử' }}</button>
+    <span class="hint" aria-hidden="true">Rê chuột để mở thiệp</span>
+  </div>
+
+  <div class="info">
+    <div class="meta">
+      <div class="dots" aria-hidden="true">
+        @for (c of t.colors; track c) {
+          <i [style.background]="c"></i>
+        }
+      </div>
+      <span class="views" [title]="viewCount() + ' lượt xem'">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></svg>
+        {{ short(viewCount()) }}<span class="sr"> lượt xem</span>
+      </span>
+    </div>
+    <h3 class="name">{{ t.name }}</h3>
+    <p class="tagline">{{ t.tagline }}</p>
+    <div class="row">
+      <span class="price"><small>Giá từ</small>{{ t.price | vnd }}</span>
+    </div>
+    <div class="actions">
+      <a class="act act--edit" [routerLink]="['/chinh-thiep', t.id]">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z" /><path d="M13.5 6.5l4 4" /></svg>
+        Chỉnh thiệp
+      </a>
+      <a class="act act--detail" [routerLink]="['/mau-thiep', t.id]">
+        Chi tiết
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+      </a>
+    </div>
+  </div>
+</article>

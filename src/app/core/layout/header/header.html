@@ -1,0 +1,32 @@
+<header class="bar">
+  <div class="container inner">
+    <a routerLink="/" class="logo" (click)="menuOpen.set(false)">
+      <span class="mark">囍</span>
+      <span>Thiệp <em>Hồng</em></span>
+    </a>
+
+    <button type="button" class="burger" (click)="menuOpen.set(!menuOpen())" [attr.aria-expanded]="menuOpen()" aria-label="Mở menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav" [class.is-open]="menuOpen()">
+      @for (l of links; track l.path) {
+        <a
+          [routerLink]="l.path"
+          routerLinkActive="is-active"
+          [routerLinkActiveOptions]="{ exact: l.exact }"
+          (click)="menuOpen.set(false)"
+          >{{ l.label }}</a
+        >
+      }
+      <a routerLink="/yeu-thich" routerLinkActive="is-active" class="fav" (click)="menuOpen.set(false)">
+        ♡ Yêu thích
+        @if (favorites.count()) {
+          <b>{{ favorites.count() }}</b>
+        }
+      </a>
+      <a routerLink="/chinh-thiep" class="btn btn--ghost btn--sm" (click)="menuOpen.set(false)">✎ Tự làm thiệp</a>
+      <a routerLink="/dat-thiep" class="btn btn--primary btn--sm" (click)="menuOpen.set(false)">Đặt thiệp</a>
+    </nav>
+  </div>
+</header>

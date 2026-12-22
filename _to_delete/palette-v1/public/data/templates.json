@@ -1,0 +1,370 @@
+[
+  {
+    "id": "wek-xuan",
+    "name": "Xuân · Linh Lan",
+    "tagline": "Hồng mận dịu dàng, linh lan và bướm",
+    "description": "Bộ thiệp mùa xuân với hoa linh lan, tông hồng mận. Bìa kiểu poster tạp chí, ảnh dâu rể vintage, album khối ảnh lơ lửng và thông tin cưới trên giấy thủ công.",
+    "tags": [
+      "Bốn mùa",
+      "Pastel"
+    ],
+    "colors": [
+      "#963e58",
+      "#f0dde2",
+      "#fcf8f6"
+    ],
+    "price": 399000,
+    "views": 2480,
+    "badge": "Mới",
+    "url": "invitations/wek-xuan/index.html",
+    "poster": "invitations/wek-xuan/assets/img/image10.jpg",
+    "preview": {
+      "openSelector": "#gate-seal",
+      "openDelay": 3200
+    },
+    "features": [
+      "Cổng vải hoa mở 4 cánh",
+      "Hero poster tạp chí",
+      "Album khối ảnh lơ lửng",
+      "Đếm ngược ngày cưới",
+      "Mừng cưới QR",
+      "Gửi lời chúc"
+    ],
+    "editor": {
+      "sections": {
+        "couple": "top",
+        "cover": "top",
+        "letter": "#letter",
+        "album": "#album",
+        "event": "#info",
+        "places": "#info",
+        "countdown": "#countdown",
+        "story": null,
+        "gift": "#gift",
+        "thanks": "footer.thanks",
+        "settings": "top"
+      }
+    }
+  },
+  {
+    "id": "wek-ha",
+    "name": "Hạ · Sen Nhỏ",
+    "tagline": "Xanh cổ vịt mát lành, sen và chuồn chuồn",
+    "description": "Bộ thiệp mùa hạ tông xanh cổ vịt, hoạ tiết sen nhỏ. Cùng bố cục với bộ Bốn mùa, khác loài hoa và màu chủ đạo.",
+    "tags": [
+      "Bốn mùa",
+      "Hiện đại"
+    ],
+    "colors": [
+      "#18626e",
+      "#d4e7e8",
+      "#f8fbfa"
+    ],
+    "price": 399000,
+    "views": 1935,
+    "url": "invitations/wek-ha/index.html",
+    "poster": "invitations/wek-ha/assets/img/image17.jpg",
+    "preview": {
+      "openSelector": "#gate-seal",
+      "openDelay": 3200
+    },
+    "features": [
+      "Cổng vải hoa mở 4 cánh",
+      "Hero poster tạp chí",
+      "Album khối ảnh lơ lửng",
+      "Đếm ngược ngày cưới",
+      "Mừng cưới QR",
+      "Gửi lời chúc"
+    ],
+    "editor": {
+      "sections": {
+        "couple": "top",
+        "cover": "top",
+        "letter": "#letter",
+        "album": "#album",
+        "event": "#info",
+        "places": "#info",
+        "countdown": "#countdown",
+        "story": null,
+        "gift": "#gift",
+        "thanks": "footer.thanks",
+        "settings": "top"
+      }
+    }
+  },
+  {
+    "id": "wek-thu",
+    "name": "Thu · Cúc Vàng",
+    "tagline": "Đỏ gạch ấm áp, cúc và lá phong",
+    "description": "Bộ thiệp mùa thu tông đỏ gạch, hoa cúc nhỏ và lá phong rơi. Hợp tiệc cưới cuối năm.",
+    "tags": [
+      "Bốn mùa",
+      "Cổ điển"
+    ],
+    "colors": [
+      "#843422",
+      "#efd9cb",
+      "#fcf8f3"
+    ],
+    "price": 399000,
+    "views": 3120,
+    "badge": "Bán chạy",
+    "url": "invitations/wek-thu/index.html",
+    "poster": "invitations/wek-thu/assets/img/gallery-image11.jpg",
+    "preview": {
+      "openSelector": "#gate-seal",
+      "openDelay": 3200
+    },
+    "features": [
+      "Cổng vải hoa mở 4 cánh",
+      "Hero poster tạp chí",
+      "Album khối ảnh lơ lửng",
+      "Đếm ngược ngày cưới",
+      "Mừng cưới QR",
+      "Gửi lời chúc"
+    ],
+    "editor": {
+      "sections": {
+        "couple": "top",
+        "cover": "top",
+        "letter": "#letter",
+        "album": "#album",
+        "event": "#info",
+        "places": "#info",
+        "countdown": "#countdown",
+        "story": null,
+        "gift": "#gift",
+        "thanks": "footer.thanks",
+        "settings": "top"
+      }
+    }
+  },
+  {
+    "id": "wek-dong",
+    "name": "Đông · Mai Trắng",
+    "tagline": "Xanh navy sang trọng, mai trắng và tuyết",
+    "description": "Bộ thiệp mùa đông tông navy, hoa mai trắng và tuyết rơi nhẹ.",
+    "tags": [
+      "Bốn mùa",
+      "Sang trọng"
+    ],
+    "colors": [
+      "#263458",
+      "#dbe1ee",
+      "#f8f9fc"
+    ],
+    "price": 399000,
+    "views": 1764,
+    "url": "invitations/wek-dong/index.html",
+    "poster": "invitations/wek-dong/assets/img/image14.jpg",
+    "preview": {
+      "openSelector": "#gate-seal",
+      "openDelay": 3200
+    },
+    "features": [
+      "Cổng vải hoa mở 4 cánh",
+      "Hero poster tạp chí",
+      "Album khối ảnh lơ lửng",
+      "Đếm ngược ngày cưới",
+      "Mừng cưới QR",
+      "Gửi lời chúc"
+    ],
+    "editor": {
+      "sections": {
+        "couple": "top",
+        "cover": "top",
+        "letter": "#letter",
+        "album": "#album",
+        "event": "#info",
+        "places": "#info",
+        "countdown": "#countdown",
+        "story": null,
+        "gift": "#gift",
+        "thanks": "footer.thanks",
+        "settings": "top"
+      }
+    }
+  },
+  {
+    "id": "wed-rose",
+    "name": "Rose Bordeaux",
+    "tagline": "Đỏ rượu vang, phong bì vàng và hoa hồng",
+    "description": "Thiệp tông đỏ rượu vang cổ điển. Mở phong bì: lá thư bay vòng như sao chổi rồi đập vào phong bì để lộ thiệp.",
+    "tags": [
+      "Cổ điển",
+      "Sang trọng"
+    ],
+    "colors": [
+      "#4e0707",
+      "#c9a227",
+      "#fbf6ec"
+    ],
+    "price": 499000,
+    "views": 4210,
+    "badge": "Cao cấp",
+    "url": "invitations/wed-rose/index.html",
+    "poster": "invitations/wed-rose/assets/img/hero1.jpg",
+    "preview": {
+      "openSelector": "#envelope",
+      "openDelay": 5600
+    },
+    "features": [
+      "Phong bì mở kiểu sao chổi",
+      "Cánh hoa hồng rơi",
+      "Album ảnh",
+      "Mừng cưới QR",
+      "Gửi lời chúc"
+    ],
+    "editor": {
+      "sections": {
+        "couple": "section.invite@0",
+        "cover": "top",
+        "letter": "section@0",
+        "album": "section@2",
+        "event": "section.invite@0",
+        "places": ".wishes-map-section",
+        "countdown": "section@4",
+        "story": "section@1",
+        "gift": null,
+        "thanks": null,
+        "settings": "top"
+      }
+    }
+  },
+  {
+    "id": "wek-1",
+    "name": "Ivory Leaf",
+    "tagline": "Trắng ngà tối giản, lá vàng nhũ",
+    "description": "Thiệp tối giản tông trắng ngà và vàng nhũ, chữ Hỷ trên con dấu. Mở phong bì bằng hiệu ứng sao chổi.",
+    "tags": [
+      "Tối giản",
+      "Cổ điển"
+    ],
+    "colors": [
+      "#c2a26a",
+      "#f6f1e7",
+      "#1e1b18"
+    ],
+    "price": 299000,
+    "views": 2890,
+    "url": "invitations/wek-1/index.html",
+    "poster": "invitations/wek-1/assets/img/hero1.jpg",
+    "preview": {
+      "openSelector": "#open-invitation",
+      "openDelay": 5400
+    },
+    "features": [
+      "Phong bì mở kiểu sao chổi",
+      "Thư tỏ tình",
+      "Album ảnh",
+      "Mừng cưới QR",
+      "Gửi lời chúc"
+    ],
+    "editor": {
+      "sections": {
+        "couple": "[data-family=\"groom-father\"]",
+        "cover": "top",
+        "letter": ".love-section",
+        "album": ".moments-section",
+        "event": ".info-section",
+        "places": ".info-section",
+        "countdown": ".countdown-section",
+        "story": null,
+        "gift": ".gift-section",
+        "thanks": null,
+        "settings": "top"
+      }
+    }
+  },
+  {
+    "id": "wek-2",
+    "name": "Starlight",
+    "tagline": "Sao rơi lấp lánh, sáp niêm phong",
+    "description": "Thiệp có sao rơi lấp lánh và con dấu sáp niêm phong.",
+    "tags": [
+      "Hiện đại",
+      "Sang trọng"
+    ],
+    "colors": [
+      "#1f2a44",
+      "#d8b26a",
+      "#f7f3ea"
+    ],
+    "price": 449000,
+    "views": 2275,
+    "url": "invitations/wek-2/index.html",
+    "poster": "invitations/wek-2/assets/img/hero-optimized/hero1.jpg",
+    "preview": {
+      "openSelector": "#op-open",
+      "openDelay": 3600
+    },
+    "features": [
+      "Mở dấu sáp niêm phong",
+      "Sao rơi lấp lánh",
+      "Album ảnh",
+      "Mừng cưới QR",
+      "Gửi lời chúc"
+    ],
+    "editor": {
+      "sections": {
+        "couple": ".introduce",
+        "cover": "top",
+        "letter": ".introduce",
+        "album": "#album",
+        "event": "#journey",
+        "places": "#journey",
+        "countdown": "#countdown",
+        "story": null,
+        "gift": "#gift",
+        "thanks": null,
+        "settings": "top"
+      },
+      "dateFrom": "ceremonies"
+    }
+  },
+  {
+    "id": "wek-hs1",
+    "name": "Daisy Garden",
+    "tagline": "Cúc hoạ mi trắng, chữ cọ khô",
+    "description": "Thiệp cúc hoạ mi tươi tắn, chữ viết cọ khô và hoa cúc rơi.",
+    "tags": [
+      "Pastel",
+      "Tối giản"
+    ],
+    "colors": [
+      "#5e2226",
+      "#f3ecdf",
+      "#ffffff"
+    ],
+    "price": 349000,
+    "views": 3540,
+    "url": "invitations/wek-hs1/index.html",
+    "poster": "invitations/wek-hs1/assets/img/image17.jpg",
+    "preview": {
+      "openSelector": "#gate-seal",
+      "openDelay": 3000
+    },
+    "features": [
+      "Cổng mở dấu sáp",
+      "Cúc hoạ mi rơi",
+      "Album ảnh",
+      "Mừng cưới QR",
+      "Gửi lời chúc"
+    ],
+    "editor": {
+      "sections": {
+        "couple": "#info",
+        "cover": "top",
+        "letter": "#letter",
+        "album": "#reel",
+        "event": "#info",
+        "places": "#venue-name",
+        "countdown": ".countdown",
+        "story": null,
+        "gift": ".gift",
+        "thanks": "#thanks-text",
+        "settings": "top"
+      }
+    }
+  }
+]

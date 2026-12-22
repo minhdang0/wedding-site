@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <script src="../../editor-bridge.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Thiệp mời chung vui ngày cưới của chúng mình."
+    />
+    <meta name="theme-color" content="#FAF6EF" />
+    <title>Phùng Vinh - Hồng Nhung</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Phùng Vinh - Hồng Nhung" />
+    <meta property="og:title" content="Phùng Vinh - Hồng Nhung" />
+    <meta
+      property="og:description"
+      content="Thiệp mời chung vui ngày cưới của chúng mình."
+    />
+    <meta
+      property="og:url"
+      content="https://weddingphungvinhhongnhung.vercel.app/"
+    />
+    <meta
+      property="og:image"
+      content="https://weddingphungvinhhongnhung.vercel.app/assets/img/image18.jpg"
+    />
+    <meta property="og:image:alt" content="Thiệp mời ngày cưới" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Phùng Vinh - Hồng Nhung" />
+    <meta
+      name="twitter:description"
+      content="Thiệp mời chung vui ngày cưới của chúng mình."
+    />
+    <meta
+      name="twitter:image"
+      content="https://weddingphungvinhhongnhung.vercel.app/assets/img/image18.jpg"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;500;700&family=Be+Vietnam+Pro:wght@300;400;500&family=Caramel&family=Corinthia:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;500;700&family=Be+Vietnam+Pro:wght@300;400;500&family=Caramel&family=Corinthia:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Great+Vibes&display=swap"
+      rel="stylesheet"
+    />
+    <!-- tải trước hoạ tiết cổng để hiện cùng lúc với cổng -->
+    <link rel="preload" as="image" href="./assets/img/leaf-mask.webp" type="image/webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="./assets/img/double-happiness-mask.webp" type="image/webp" fetchpriority="high" />
+    <link rel="stylesheet" href="./assets/css/main.css" />
+    <link rel="stylesheet" href="./assets/css/wedding.css" />
+    <script src="./assets/js/comet-open.js" defer></script>
+    <script src="./assets/js/invitation.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Draggable.min.js"></script>
+    <!-- giữ khung ổn định trên iPhone/Messenger + nút tự cuộn -->
+    <script src="./assets/js/invite-kit.js"></script>
+    <script src="./assets/js/wish-wall.js" defer></script>
+    <script>
+      gsap.registerPlugin(SplitText, ScrollTrigger, Draggable);
+      // ScrollTrigger.config (ignoreMobileResize…) đã được invite-kit.js đặt sau khi trang có <body>
+      let w0 = innerWidth,
+        t0;
+      addEventListener("resize", () => {
+        if (innerWidth === w0) return;
+        w0 = innerWidth;
+        clearTimeout(t0);
+        t0 = setTimeout(() => ScrollTrigger.refresh(), 250);
+      });
+    </script>
+  </head>
+
+  <body class="is-closed">
+    <div
+      class="opening-screen"
+      id="opening-screen"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="opening-title"
+    >
+      <div
+        class="envelope"
+        id="open-invitation"
+        data-pocket="0 0.54"
+        role="button"
+        tabindex="0"
+        aria-label="Chạm để mở thiệp"
+      >
+        <div class="envelope-letter"><span class="lt-k">Save the Date</span></div>
+        <div class="envelope-shade" aria-hidden="true"><i></i></div>
+        <div class="envelope-flap"></div>
+        <div class="wax-seal"></div>
+      </div>
+      <p class="opening-kicker">Một lời mời thân thương</p>
+      <h1 id="opening-title" class="opening-title">Ngày vui của chúng mình</h1>
+      <p class="opening-hint">Chạm vào thiệp để mở</p>
+    </div>
+    <script>
+      (function () {
+        var s = document.getElementById("opening-screen"), im = new Image();
+        im.onload = im.onerror = function () { s.classList.add("is-ready"); };
+        im.src = "./assets/img/leaf-mask.webp";
+      })();
+    </script>
+    <main id="invitation-content" inert>
+      <section class="hero" id="home" aria-labelledby="hero-names">
+        <div class="hero-slides" aria-hidden="true">
+          <figure class="hero-slide is-active">
+            <img data-hero-slide="0" alt="" fetchpriority="high" />
+          </figure>
+          <figure class="hero-slide">
+            <img data-hero-slide="1" alt="" />
+          </figure>
+          <figure class="hero-slide"><img data-hero-slide="2" alt="" /></figure>
+        </div>
+        <div class="hero-warmth" aria-hidden="true"></div>
+        <div class="main-title">
+          <div class="title-line-1">We</div>
+          <div class="title-line-2">
+            <p>Got Married</p>
+            <p>The Greatest Happiness</p>
+          </div>
+        </div>
+        <div class="detail-content">
+          <div class="hn-groom">
+            <span>Groom</span>
+            <span data-name="groom"></span>
+          </div>
+          <div class="hn-main">
+            <span data-hero-date="day"></span>
+            <span data-hero-date="month"></span>
+          </div>
+          <div class="hn-bride">
+            <span>Bride</span>
+            <span data-name="bride"></span>
+          </div>
+        </div>
+      </section>
+      <section class="love-section">
+        <div class="icon-title-main"></div>
+        <div class="block-title">
+          <div class="title-first">Our</div>
+          <div class="title-second">Confession</div>
+        </div>
+
+        <div class="love-letter">
+          <div class="confession-wrap">
+            <article class="confession-content">
+              <figure class="image-confession" data-story-card="groom">
+                <img data-story-image="groom" alt="" loading="lazy" />
+              </figure>
+              <div class="text-confession">
+                <span class="role" data-story-role="groom"></span>
+                <h3 class="who" data-story-name="groom"></h3>
+                <p class="story" data-story-text="groom"></p>
+              </div>
+            </article>
+
+            <article class="confession-content is-reverse">
+              <figure class="image-confession" data-story-card="bride">
+                <img data-story-image="bride" alt="" loading="lazy" />
+              </figure>
+              <div class="text-confession">
+                <span class="role" data-story-role="bride"></span>
+                <h3 class="who" data-story-name="bride"></h3>
+                <p class="story" data-story-text="bride"></p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="moments-section" aria-labelledby="moments-title">
+        <div class="icon-title-main"></div>
+        <div class="block-title" id="moments-title">
+          <div class="title-first">Our Timeless</div>
+          <div class="title-second">Moments</div>
+        </div>
+        <div class="album-wrap">
+          <!-- <div class="component-design"></div> -->
+
+          <div class="gallery">
+            <ul class="cards"></ul>
+          </div>
+          <div class="drag-proxy"></div>
+        </div>
+      </section>
+      <section class="info-section" aria-labelledby="info-title">
+        <div class="icon-title-main"></div>
+        <div class="block-title" id="info-title">
+          <div class="title-first">Wedding</div>
+          <div class="title-second">Ceremony</div>
+        </div>
+
+        <p class="info-invite">
+          Trân trọng kính mời bạn đến chung vui trong lễ thành hôn của chúng
+          mình
+        </p>
+
+        <div class="info-couple">
+          <div class="info-person">
+            <span class="info-role">Chú rể</span>
+            <span class="info-name" data-name="groom"></span>
+          </div>
+          <span class="info-amp" aria-hidden="true">&amp;</span>
+          <div class="info-person">
+            <span class="info-role">Cô dâu</span>
+            <span class="info-name" data-name="bride"></span>
+          </div>
+        </div>
+
+        <div class="info-dates">
+          <div class="info-date">
+            <span class="info-date-label">Lễ thành hôn · Nhà trai</span>
+            <span class="info-weekday" data-wd-weekday="groom"></span>
+            <span class="info-day" data-wd-day="groom"></span>
+            <span class="info-monthyear" data-wd-monthyear="groom"></span>
+            <span class="info-time" data-wd-time="groom"></span>
+          </div>
+          <div class="info-date">
+            <span class="info-date-label">Lễ vu quy · Nhà gái</span>
+            <span class="info-weekday" data-wd-weekday="bride"></span>
+            <span class="info-day" data-wd-day="bride"></span>
+            <span class="info-monthyear" data-wd-monthyear="bride"></span>
+            <span class="info-time" data-wd-time="bride"></span>
+          </div>
+        </div>
+
+        <div class="info-split">
+          <article class="split-side split-side--groom venue-card">
+            <span class="info-role">Gia đình</span>
+            <h3 class="info-side">Nhà Trai</h3>
+            <p class="info-family">
+              <span data-family="groom-father"></span><br />
+              <span data-family="groom-mother"></span>
+            </p>
+
+            <dl class="split-details">
+              <div>
+                <dt>Đón khách</dt>
+                <dd data-event-time="groom-arrival"></dd>
+              </div>
+              <div>
+                <dt>Khai tiệc</dt>
+                <dd data-event-time="groom-ceremony"></dd>
+              </div>
+              <div>
+                <dt>Lễ thành hôn</dt>
+                <dd data-event-time="groom-banquet"></dd>
+              </div>
+            </dl>
+
+            <div class="split-addr">
+              <p class="info-label">Địa chỉ</p>
+              <p class="venue-address" data-venue="groom"></p>
+            </div>
+
+            <a
+              class="venue-pin"
+              data-map="groom"
+              aria-label="Xem địa chỉ nhà trai trên Google Maps"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="24"
+                height="24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"
+                />
+                <circle cx="12" cy="9.5" r="2.6" />
+              </svg>
+            </a>
+            <span class="venue-hint">Chạm để chỉ đường</span>
+          </article>
+
+          <span class="split-amp" aria-hidden="true">&amp;</span>
+
+          <article class="split-side split-side--bride venue-card">
+            <span class="info-role">Gia đình</span>
+            <h3 class="info-side">Nhà Gái</h3>
+            <p class="info-family">
+              <span data-family="bride-father"></span><br />
+              <span data-family="bride-mother"></span>
+            </p>
+
+            <dl class="split-details">
+              <div>
+                <dt>Đón khách</dt>
+                <dd data-event-time="bride-arrival"></dd>
+              </div>
+              <div>
+                <dt>Khai tiệc</dt>
+                <dd data-event-time="bride-ceremony"></dd>
+              </div>
+              <div>
+                <dt>Lễ vu quy</dt>
+                <dd data-event-time="bride-banquet"></dd>
+              </div>
+            </dl>
+
+            <div class="split-addr">
+              <p class="info-label">Địa chỉ</p>
+              <p class="venue-address" data-venue="bride"></p>
+            </div>
+
+            <a
+              class="venue-pin"
+              data-map="bride"
+              aria-label="Xem địa chỉ nhà gái trên Google Maps"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="24"
+                height="24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"
+                />
+                <circle cx="12" cy="9.5" r="2.6" />
+              </svg>
+            </a>
+            <span class="venue-hint">Chạm để chỉ đường</span>
+          </article>
+        </div>
+      </section>
+      <section class="countdown-section" aria-labelledby="count-title">
+        <div class="icon-title-main"></div>
+        <div class="block-title" id="count-title">
+          <div class="title-first">Save</div>
+          <div class="title-second">The Date</div>
+        </div>
+        <div class="count-wrap">
+          <div class="main-image">
+            <img data-image="countdownMain" alt="" loading="lazy" />
+            <div class="sub-text">
+              <div class="sub-text-item">Forever</div>
+              <div class="sub-text-item">Starts</div>
+              <div class="sub-text-item">Very</div>
+              <div class="sub-text-item">Soon</div>
+            </div>
+            <div class="sub-image">
+              <div class="sub-item">
+                <img data-countdown-image="0" alt="" loading="lazy" />
+                <span class="title-count">Day</span>
+                <span class="time-count" data-unit="days">00</span>
+              </div>
+              <div class="sub-item">
+                <img data-countdown-image="1" alt="" loading="lazy" />
+                <span class="title-count">Hour</span>
+                <span class="time-count" data-unit="hours">00</span>
+              </div>
+              <div class="sub-item">
+                <img data-countdown-image="2" alt="" loading="lazy" />
+                <span class="title-count">Min</span>
+                <span class="time-count" data-unit="minutes">00</span>
+              </div>
+              <div class="sub-item">
+                <img data-countdown-image="3" alt="" loading="lazy" />
+                <span class="title-count">Sec</span>
+                <span class="time-count" data-unit="seconds">00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="count-note">
+          <span class="count-note-line" aria-hidden="true"></span>
+          <p class="count-note-text">
+            Mỗi giây trôi qua là một bước chân gần hơn đến ngày chúng mình về
+            chung một nhà.
+          </p>
+          <p class="count-note-date" data-wedding-date></p>
+        </div>
+      </section>
+
+      <section class="rsvp-section" aria-labelledby="rsvp-title">
+        <div class="icon-title-main"></div>
+        <div class="block-title" id="rsvp-title">
+          <div class="title-first">Send</div>
+          <div class="title-second">Your Wishes</div>
+        </div>
+
+        <p class="rsvp-intro">
+          Sự hiện diện và lời chúc của bạn là món quà trọn vẹn nhất với chúng
+          mình.
+        </p>
+
+        <form class="rsvp-form" id="rsvpForm" novalidate>
+          <label class="rsvp-field">
+            <span>Tên của bạn</span>
+            <input
+              id="rsvpName"
+              name="guestName"
+              type="text"
+              maxlength="80"
+              autocomplete="name"
+              required
+            />
+          </label>
+
+          <fieldset class="rsvp-choice">
+            <legend>Bạn sẽ tham dự chứ?</legend>
+            <label>
+              <input type="radio" name="attend" value="yes" checked />
+              <span>Sẽ tham dự</span>
+            </label>
+            <label>
+              <input type="radio" name="attend" value="no" />
+              <span>Rất tiếc, không thể</span>
+            </label>
+          </fieldset>
+
+          <div class="rsvp-row" data-when-attend>
+            <label class="rsvp-field">
+              <span>Bạn là khách của</span>
+              <select name="side">
+                <option value="Nhà trai">Nhà trai</option>
+                <option value="Nhà gái">Nhà gái</option>
+              </select>
+            </label>
+            <label class="rsvp-field">
+              <span>Số người</span>
+              <select name="guests">
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="rsvp-field">
+            <span>Lời chúc</span>
+            <textarea name="message" rows="4" maxlength="1000"></textarea>
+          </label>
+
+          <!-- bẫy bot: người thật không thấy -->
+          <input
+            class="rsvp-hp"
+            name="website"
+            type="text"
+            tabindex="-1"
+            autocomplete="off"
+            aria-hidden="true"
+          />
+
+          <button class="rsvp-submit" type="submit">Gửi lời chúc</button>
+          <p class="rsvp-status" aria-live="polite"></p>
+        </form>
+
+        <div
+          class="rsvp-thanks"
+          id="rsvpThanks"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="rsvpThanksTitle"
+          hidden
+        >
+          <div class="rsvp-thanks-card">
+            <span
+              class="thanks-corner thanks-corner--tl"
+              aria-hidden="true"
+            ></span>
+            <span
+              class="thanks-corner thanks-corner--tr"
+              aria-hidden="true"
+            ></span>
+            <span
+              class="thanks-corner thanks-corner--bl"
+              aria-hidden="true"
+            ></span>
+            <span
+              class="thanks-corner thanks-corner--br"
+              aria-hidden="true"
+            ></span>
+
+            <span class="rsvp-thanks-seal" aria-hidden="true">囍</span>
+            <p class="rsvp-thanks-kicker">Thank you</p>
+            <h3 class="rsvp-thanks-title" id="rsvpThanksTitle">Cảm ơn bạn</h3>
+            <p class="rsvp-thanks-guest"></p>
+            <span class="rsvp-thanks-line" aria-hidden="true"></span>
+            <p class="rsvp-thanks-text"></p>
+
+            <dl class="rsvp-thanks-meta" hidden>
+              <div>
+                <dt>Ngày</dt>
+                <dd data-thanks="date"></dd>
+              </div>
+              <div>
+                <dt>Giờ</dt>
+                <dd data-thanks="time"></dd>
+              </div>
+              <div>
+                <dt>Khách</dt>
+                <dd data-thanks="guests"></dd>
+              </div>
+            </dl>
+            <p class="rsvp-thanks-venue" data-thanks="venue" hidden></p>
+
+            <div class="rsvp-thanks-actions">
+              <a class="rsvp-thanks-cal" data-thanks="calendar" hidden
+                >Thêm vào lịch</a
+              >
+              <button class="rsvp-thanks-again" type="button" data-rsvp-again>
+                Gửi thêm lời chúc
+              </button>
+              <button class="rsvp-thanks-again" type="button" data-rsvp-close>
+                Đóng
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ LỜI CHÚC: thiệp nhỏ vuốt ngang (assets/js/wish-wall.js) ═══ -->
+      <section class="wishes-section" id="wishes" aria-labelledby="wishes-title">
+        <div class="icon-title-main"></div>
+        <div class="block-title" id="wishes-title">
+          <div class="title-first">Sweet</div>
+          <div class="title-second">Wishes</div>
+        </div>
+        <p class="rsvp-intro">Những lời chúc gửi đến chúng mình</p>
+        <div class="ww ww--gold" data-wish-wall data-mode="fan" data-deco="❦ 囍 ❦" data-corner="❦" data-cta=".rsvp-section"></div>
+      </section>
+      <section class="gift-section" aria-labelledby="gift-title">
+        <div class="icon-title-main"></div>
+        <div class="block-title" id="gift-title">
+          <div class="title-first">Wedding</div>
+          <div class="title-second">Gift</div>
+        </div>
+
+        <p class="gift-intro">
+          Nếu bạn muốn gửi chút yêu thương đến chúng mình, hãy chạm vào phong bì
+          nhé.
+        </p>
+
+        <div class="gift-scene">
+          <div class="gift-bills" aria-hidden="true"></div>
+          <button
+            class="gift-envelope"
+            id="giftOpen"
+            type="button"
+            aria-haspopup="dialog"
+            aria-label="Mở mã QR mừng cưới"
+          >
+            <svg class="gift-env-svg" viewBox="0 0 180 260" aria-hidden="true">
+              <defs>
+                <linearGradient id="giftBodyGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop
+                    offset="0%"
+                    style="
+                      stop-color: color-mix(
+                        in srgb,
+                        var(--ink) 80%,
+                        var(--gold-500)
+                      );
+                    "
+                  />
+                  <stop offset="100%" style="stop-color: var(--ink)" />
+                </linearGradient>
+                <linearGradient id="giftFlapGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" style="stop-color: var(--gold-300)" />
+                  <stop offset="100%" style="stop-color: var(--gold-600)" />
+                </linearGradient>
+              </defs>
+              <rect
+                x="5"
+                y="5"
+                width="170"
+                height="250"
+                rx="14"
+                fill="url(#giftBodyGrad)"
+              />
+              <rect
+                x="5"
+                y="5"
+                width="170"
+                height="250"
+                rx="14"
+                fill="none"
+                stroke-width="3"
+                style="stroke: var(--gold-400)"
+              />
+              <rect
+                x="14"
+                y="14"
+                width="152"
+                height="232"
+                rx="10"
+                fill="none"
+                stroke-width=".8"
+                stroke-dasharray="4 3"
+                opacity=".4"
+                style="stroke: var(--gold-200)"
+              />
+              <circle
+                cx="28"
+                cy="28"
+                r="12"
+                fill="none"
+                stroke-width="1.5"
+                opacity=".5"
+                style="stroke: var(--gold-300)"
+              />
+              <circle
+                cx="152"
+                cy="28"
+                r="12"
+                fill="none"
+                stroke-width="1.5"
+                opacity=".5"
+                style="stroke: var(--gold-300)"
+              />
+              <circle
+                cx="28"
+                cy="232"
+                r="12"
+                fill="none"
+                stroke-width="1.5"
+                opacity=".5"
+                style="stroke: var(--gold-300)"
+              />
+              <circle
+                cx="152"
+                cy="232"
+                r="12"
+                fill="none"
+                stroke-width="1.5"
+                opacity=".5"
+                style="stroke: var(--gold-300)"
+              />
+              <circle
+                cx="90"
+                cy="130"
+                r="46"
+                fill="none"
+                stroke-width="1.5"
+                opacity=".45"
+                style="stroke: var(--gold-300)"
+              />
+              <text
+                x="90"
+                y="150"
+                text-anchor="middle"
+                font-size="58"
+                font-family="serif"
+                style="fill: var(--gold-200)"
+              >
+                囍
+              </text>
+              <text
+                x="90"
+                y="192"
+                text-anchor="middle"
+                font-size="26"
+                font-family="Corinthia, cursive"
+                style="fill: var(--gold-200)"
+                data-name="groom"
+              ></text>
+              <text
+                x="90"
+                y="208"
+                text-anchor="middle"
+                font-size="13"
+                font-style="italic"
+                font-family="Cormorant Garamond, serif"
+                style="fill: var(--gold-300)"
+              >
+                &amp;
+              </text>
+              <text
+                x="90"
+                y="230"
+                text-anchor="middle"
+                font-size="26"
+                font-family="Corinthia, cursive"
+                style="fill: var(--gold-200)"
+                data-name="bride"
+              ></text>
+              <path
+                d="M5 5 Q90 80 175 5"
+                fill="url(#giftFlapGrad)"
+                stroke-width="1.5"
+                style="stroke: var(--gold-100)"
+              />
+            </svg>
+          </button>
+        </div>
+        <p class="gift-hint">Chạm vào phong bì để lấy mã QR</p>
+
+        <div
+          class="gift-modal"
+          id="giftModal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="giftModalTitle"
+          hidden
+        >
+          <div class="gift-modal-card">
+            <button
+              class="gift-modal-close"
+              type="button"
+              data-gift-close
+              aria-label="Đóng"
+            >
+              ×
+            </button>
+            <p class="gift-modal-kicker">Mừng cưới</p>
+            <h3 class="gift-modal-title" id="giftModalTitle">Gửi yêu thương</h3>
+
+            <div class="gift-tabs" role="tablist" aria-label="Chọn người nhận">
+              <button
+                type="button"
+                role="tab"
+                id="giftTab-groom"
+                aria-controls="giftPanel-groom"
+                aria-selected="true"
+                data-gift-tab="groom"
+              >
+                Chú rể
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="giftTab-bride"
+                aria-controls="giftPanel-bride"
+                aria-selected="false"
+                tabindex="-1"
+                data-gift-tab="bride"
+              >
+                Cô dâu
+              </button>
+            </div>
+
+            <div
+              class="gift-panel"
+              role="tabpanel"
+              id="giftPanel-groom"
+              aria-labelledby="giftTab-groom"
+              data-gift-panel="groom"
+            >
+              <div class="gift-qr"><img data-gift-qr="groom" alt="" /></div>
+              <p class="gift-holder" data-gift-holder="groom"></p>
+              <p class="gift-bank" data-gift-bank="groom"></p>
+            </div>
+
+            <div
+              class="gift-panel"
+              role="tabpanel"
+              id="giftPanel-bride"
+              aria-labelledby="giftTab-bride"
+              data-gift-panel="bride"
+              hidden
+            >
+              <div class="gift-qr"><img data-gift-qr="bride" alt="" /></div>
+              <p class="gift-holder" data-gift-holder="bride"></p>
+              <p class="gift-bank" data-gift-bank="bride"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <footer class="site-footer">
+        <span class="footer-seal" aria-hidden="true"></span>
+        <p class="footer-names">
+          <span data-name="groom"></span>
+          <span class="footer-amp" aria-hidden="true">&amp;</span>
+          <span data-name="bride"></span>
+        </p>
+        <p class="footer-thanks">Cảm ơn bạn đã chung vui cùng chúng mình</p>
+      </footer>
+    </main>
+    <audio
+      id="wedding-music"
+      src="./assets/sound/vaycuoi.mp3"
+      loop
+      preload="none"
+    ></audio>
+    <button
+      class="music-toggle"
+      id="music-toggle"
+      type="button"
+      aria-label="Bật nhạc"
+      aria-pressed="false"
+      title="Bật nhạc"
+    >
+      <span aria-hidden="true">♪</span>
+    </button>
+  </body>
+  <script src="assets/js/guard.js"></script>
+</html>

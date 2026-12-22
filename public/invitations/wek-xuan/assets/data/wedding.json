@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 2,
+  "theme": "xuan",
+  "site": {
+    "title": "{groom} & {bride} - Wedding Invitation",
+    "description": "Thiệp mời cưới {groom} & {bride} — {dateHuman}."
+  },
+  "couple": {
+    "groom": {
+      "name": "Minh Quân",
+      "parents": {
+        "father": "Trần Văn Hải",
+        "mother": "Lê Thị Thu"
+      },
+      "address": [
+        "Số 18 Lê Lợi,",
+        "Phường Hội An, Quảng Nam"
+      ]
+    },
+    "bride": {
+      "name": "Ngọc Diệp",
+      "parents": {
+        "father": "Nguyễn Đức Thành",
+        "mother": "Phạm Thị Hạnh"
+      },
+      "address": [
+        "Số 42 Trần Phú,",
+        "Phường Minh An, Quảng Nam"
+      ]
+    }
+  },
+  "event": {
+    "date": "2027-03-14",
+    "time": "10:30",
+    "countdownTime": "09:00",
+    "lunarDate": "(Tức ngày 07/02 năm Đinh Mùi)",
+    "venue": "Trung tâm tiệc cưới Hoa Viên",
+    "city": null,
+    "schedule": [
+      {
+        "label": "Đón khách",
+        "time": "08:30"
+      },
+      {
+        "label": "Lễ thành hôn",
+        "time": "09:00"
+      },
+      {
+        "label": "Khai tiệc",
+        "time": "10:30"
+      }
+    ],
+    "ceremonies": {
+      "groom": null,
+      "bride": null
+    }
+  },
+  "locations": [
+    {
+      "side": "groom",
+      "label": "Trung tâm tiệc cưới Hoa Viên",
+      "address": "Số 5 Nguyễn Tất Thành, Hội An, Quảng Nam",
+      "mapUrl": ""
+    }
+  ],
+  "stories": {
+    "groom": {
+      "role": "Trưởng Nam",
+      "text": "Từ ngày có em, mùa xuân ở lại mãi bên anh.",
+      "image": "./assets/img/groom.jpg",
+      "imageAlt": "Chú rể Minh Quân"
+    },
+    "bride": {
+      "role": "Út Nữ",
+      "text": "Em gật đầu, vì bên anh mọi ngày đều dịu dàng.",
+      "image": "./assets/img/bride.jpg",
+      "imageAlt": "Cô dâu Ngọc Diệp"
+    }
+  },
+  "timeline": [],
+  "images": {
+    "envelope": null,
+    "heroSlides": [
+      {
+        "src": "./assets/img/vuon-nang/cong-hoa.webp",
+        "alt": "Ảnh cưới 1"
+      },
+      {
+        "src": "./assets/img/vuon-nang/ben-nhau.webp",
+        "alt": "Ảnh cưới 2"
+      },
+      {
+        "src": "./assets/img/vuon-nang/bac-them.webp",
+        "alt": "Ảnh cưới 3"
+      },
+      {
+        "src": "./assets/img/vuon-nang/xe-cuoi.webp",
+        "alt": "Ảnh cưới 4"
+      }
+    ],
+    "introduction": "./assets/img/vuon-nang/khan-voan.webp",
+    "gallery": [
+      "./assets/img/vuon-nang/cong-hoa.webp",
+      "./assets/img/vuon-nang/ben-nhau.webp",
+      "./assets/img/vuon-nang/cai-hoa.webp",
+      "./assets/img/vuon-nang/co-dau.webp",
+      "./assets/img/vuon-nang/chu-re.webp",
+      "./assets/img/vuon-nang/bac-them.webp",
+      "./assets/img/vuon-nang/nam-tay.webp",
+      "./assets/img/vuon-nang/khan-voan.webp",
+      "./assets/img/vuon-nang/nhan-cuoi.webp",
+      "./assets/img/vuon-nang/khieu-vu.webp",
+      "./assets/img/vuon-nang/thu-tinh.webp",
+      "./assets/img/vuon-nang/hoa-giay.webp",
+      "./assets/img/vuon-nang/xe-cuoi.webp",
+      "./assets/img/vuon-nang/ben-ho.webp",
+      "./assets/img/vuon-nang/dem-nen.webp",
+      "./assets/img/vuon-nang/cua-so.webp",
+      "./assets/img/vuon-nang/chay-tren-co.webp",
+      "./assets/img/vuon-nang/duoi-mua.webp",
+      "./assets/img/vuon-nang/bong-nang.webp",
+      "./assets/img/vuon-nang/ban-tiec.webp"
+    ],
+    "countdownMain": {
+      "src": "./assets/img/vuon-nang/ben-nhau.webp",
+      "alt": "Ảnh cưới"
+    },
+    "countdown": [
+      "./assets/img/hero1.jpg",
+      "./assets/img/hero2.jpg",
+      "./assets/img/hero3.jpg",
+      "./assets/img/image4.jpg"
+    ],
+    "calendar": null,
+    "thanks": "./assets/img/vuon-nang/khieu-vu.webp"
+  },
+  "gift": {
+    "groom": {
+      "holder": "TRAN MINH QUAN",
+      "bank": "Vietcombank",
+      "accountNumber": "0071000456789",
+      "qr": "./assets/img/qr-groom.png"
+    },
+    "bride": {
+      "holder": "NGUYEN NGOC DIEP",
+      "bank": "Techcombank",
+      "accountNumber": "19034567812345",
+      "qr": "./assets/img/qr-bride.png"
+    }
+  },
+  "music": {
+    "audio": "./assets/music/vaycuoi.mp3",
+    "icon": null
+  },
+  "rsvp": {
+    "endpoint": ""
+  }
+}

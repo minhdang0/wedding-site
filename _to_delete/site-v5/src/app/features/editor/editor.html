@@ -1,0 +1,233 @@
+@if (template(); as t) {
+  <div class="editor" [class.show-preview]="showPreview()">
+    <!-- ═════ thanh trên ═════ -->
+    <header class="bar">
+      <a class="back" [routerLink]="['/mau-thiep', t.id]" aria-label="Quay lại mẫu thiệp">‹</a>
+      <div class="bar-title">
+        <label class="switch">
+          <span class="sr">Đổi mẫu thiệp</span>
+          <select (change)="switchTemplate($any($event.target).value)">
+            @for (o of templates(); track o.id) {
+              <option [value]="o.id" [selected]="o.id === t.id">{{ o.name }}</option>
+            }
+          </select>
+        </label>
+        <span class="save" [attr.data-state]="saveState()">
+          @switch (saveState()) {
+            @case ('saved') { Bản nháp lưu tạm trên trình duyệt này }
+            @case ('full') { Ảnh quá nhiều để lưu tạm — tải lại trang sẽ mất thay đổi }
+            @default { Nội dung mẫu }
+          }
+        </span>
+      </div>
+      <div class="bar-actions">
+        <button type="button" class="btn btn--ghost btn--sm" (click)="reset()">Về mẫu gốc</button>
+        <a class="btn btn--ghost btn--sm" [routerLink]="['/demo', t.id]" [queryParams]="{ draft: 1 }" target="_blank">Xem toàn màn hình</a>
+        <a class="btn btn--primary btn--sm" routerLink="/dat-thiep" [queryParams]="{ mau: t.id }">Đặt thiệp này</a>
+      </div>
+    </header>
+
+    <!-- ═════ trái: chỉnh theo section ═════ -->
+    <aside class="panel">
+      @if (!ready()) {
+        <p class="loading">Đang tải nội dung thiệp…</p>
+      } @else {
+        @for (s of sections(); track s.key; let i = $index) {
+          <section class="sec" [id]="'sec-' + s.key" [class.open]="active() === s.key" (focusin)="open(s.key)">
+            <button type="button" class="sec-head" (click)="open(s.key)" [attr.aria-expanded]="active() === s.key">
+              <span class="num">{{ i + 1 }}</span>
+              <span class="sec-name">
+                <b>{{ s.title }}</b>
+                <small>{{ s.hint }}</small>
+              </span>
+              <span class="chev" aria-hidden="true">›</span>
+            </button>
+
+            @if (active() === s.key) {
+              <div class="sec-body">
+                @switch (s.key) {
+                  <!-- ── Cô dâu & chú rể ── -->
+                  @case ('couple') {
+                    @for (p of sides; track p.side) {
+                      <fieldset class="group">
+                        <legend>{{ p.house }}</legend>
+                        <label class="field">
+                          <span>Tên {{ p.who.toLowerCase() }}</span>
+                          <input class="input" [value]="str('couple.' + p.side + '.name')" (input)="input('couple.' + p.side + '.name', $event)" [placeholder]="p.side === 'groom' ? 'VD: Phùng Vinh' : 'VD: Phương Nhung'" />
+                        </label>
+                        <div class="row2">
+                          <label class="field">
+                            <span>Bố</span>
+                            <input class="input" [value]="str('couple.' + p.side + '.parents.father')" (input)="input('couple.' + p.side + '.parents.father', $event)" placeholder="Ông …" />
+                          </label>
+                          <label class="field">
+                            <span>Mẹ</span>
+                            <input class="input" [value]="str('couple.' + p.side + '.parents.mother')" (input)="input('couple.' + p.side + '.parents.mother', $event)" placeholder="Bà …" />
+                          </label>
+                        </div>
+                        <label class="field">
+                          <span>Địa chỉ gia đình <em>mỗi dòng một dòng trên thiệp</em></span>
+                          <textarea class="input" rows="2" [value]="lines('couple.' + p.side + '.address')" (change)="putLines('couple.' + p.side + '.address', $event)"></textarea>
+                        </label>
+                      </fieldset>
+                    }
+                  }
+
+                  <!-- ── Ảnh bìa ── -->
+                  @case ('cover') {
+                    <app-image-list label="Ảnh bìa" hint="Nên dùng ảnh dọc, 3–4 ảnh. Ảnh đầu tiên cũng dùng làm ảnh mở đầu thiệp." [items]="slideSrcs()" [base]="base()" (changed)="putSlides($event)" />
+                  }
+
+                  <!-- ── Thư ngỏ ── -->
+                  @case ('letter') {
+                    @for (p of sides; track p.side) {
+                      <fieldset class="group">
+                        <legend>{{ p.who }} {{ str('couple.' + p.side + '.name') }}</legend>
+                        <app-image-field label="Ảnh {{ p.who.toLowerCase() }}" hint="Ảnh chân dung" [src]="val('stories.' + p.side + '.image')" [base]="base()" (changed)="putImage('stories.' + p.side + '.image', $event)" />
+                        <label class="field">
+                          <span>Lời nhắn <em>ngắn gọn, 1–2 câu</em></span>
+                          <textarea class="input" rows="3" [value]="str('stories.' + p.side + '.text')" (input)="input('stories.' + p.side + '.text', $event)"></textarea>
+                        </label>
+                      </fieldset>
+                    }
+                  }
+
+                  <!-- ── Album ── -->
+                  @case ('album') {
+                    <app-image-list label="Album ảnh cưới" hint="Kéo thả hoặc dùng ‹ › để đổi thứ tự" [items]="list('images.gallery')" [base]="base()" (changed)="put('images.gallery', $event)" />
+                  }
+
+                  <!-- ── Thời gian: luôn nhập theo từng lễ ── -->
+                  @case ('event') {
+                    @for (p of sides; track p.side) {
+                      <fieldset class="group">
+                        <legend>{{ p.side === 'groom' ? 'Lễ thành hôn · nhà trai' : 'Lễ vu quy · nhà gái' }}</legend>
+                        @if (p.side === 'bride') {
+                          <p class="opt">Không tổ chức riêng thì để trống phần này.</p>
+                        }
+                        <div class="row2">
+                          <label class="field"><span>Ngày</span><input class="input" type="date" [value]="str('event.ceremonies.' + p.side + '.date')" (input)="input('event.ceremonies.' + p.side + '.date', $event)" /></label>
+                          <label class="field"><span>Giờ đón khách</span><input class="input" type="time" [value]="str('event.ceremonies.' + p.side + '.arrival')" (input)="input('event.ceremonies.' + p.side + '.arrival', $event)" /></label>
+                        </div>
+                        <div class="row2">
+                          <label class="field"><span>Giờ làm lễ</span><input class="input" type="time" [value]="str('event.ceremonies.' + p.side + '.ceremony')" (input)="input('event.ceremonies.' + p.side + '.ceremony', $event)" /></label>
+                          <label class="field"><span>Giờ khai tiệc</span><input class="input" type="time" [value]="str('event.ceremonies.' + p.side + '.banquet')" (input)="input('event.ceremonies.' + p.side + '.banquet', $event)" /></label>
+                        </div>
+                      </fieldset>
+                    }
+                    <label class="field"><span>Ngày âm lịch <em>của ngày cưới chính</em></span><input class="input" [value]="str('event.lunarDate')" (input)="input('event.lunarDate', $event)" placeholder="VD: (Tức ngày 19/11 năm Bính Ngọ)" /></label>
+                  }
+
+                  <!-- ── Địa điểm ── -->
+                  @case ('places') {
+                    <div class="rows">
+                      @for (l of list('locations'); track $index; let i = $index) {
+                        <fieldset class="group">
+                          <legend>
+                            <select class="input select" [value]="l?.side ?? 'groom'" (change)="input('locations.' + i + '.side', $event)">
+                              <option value="groom">Nhà trai</option>
+                              <option value="bride">Nhà gái</option>
+                              <option value="party">Tiệc cưới</option>
+                            </select>
+                            <button type="button" class="x" (click)="removeRow('locations', i)" aria-label="Xoá địa điểm">✕</button>
+                          </legend>
+                          <label class="field"><span>Tên nơi tổ chức</span><input class="input" [value]="l?.label ?? ''" (input)="input('locations.' + i + '.label', $event)" placeholder="VD: Tư gia nhà trai" /></label>
+                          <label class="field"><span>Địa chỉ</span><input class="input" [value]="l?.address ?? ''" (input)="input('locations.' + i + '.address', $event)" /></label>
+                          <label class="field"><span>Link Google Maps <em>Google Maps › Chia sẻ › Sao chép đường liên kết</em></span><input class="input" type="url" [value]="l?.mapUrl ?? ''" (input)="input('locations.' + i + '.mapUrl', $event)" placeholder="https://maps.app.goo.gl/…" /></label>
+                        </fieldset>
+                      }
+                      <button type="button" class="add-row" (click)="addRow('locations', { side: 'groom', label: '', address: '', mapUrl: '' })">＋ Thêm địa điểm</button>
+                    </div>
+                  }
+
+                  <!-- ── Đếm ngược ── -->
+                  @case ('countdown') {
+                    <app-image-list label="Ảnh phần đếm ngược" hint="Ảnh đầu tiên là ảnh chính" [items]="list('images.countdown')" [base]="base()" (changed)="put('images.countdown', $event)" />
+                  }
+
+                  <!-- ── Chuyện tình ── -->
+                  @case ('story') {
+                    <div class="rows">
+                      @for (r of list('timeline'); track $index; let i = $index) {
+                        <fieldset class="group">
+                          <legend>Cột mốc {{ i + 1 }} <button type="button" class="x" (click)="removeRow('timeline', i)" aria-label="Xoá cột mốc">✕</button></legend>
+                          <div class="row2">
+                            <label class="field"><span>Năm</span><input class="input" [value]="r?.year ?? ''" (input)="input('timeline.' + i + '.year', $event)" /></label>
+                            <label class="field"><span>Tiêu đề</span><input class="input" [value]="r?.title ?? ''" (input)="input('timeline.' + i + '.title', $event)" /></label>
+                          </div>
+                          <label class="field"><span>Nội dung</span><textarea class="input" rows="2" [value]="r?.text ?? ''" (input)="input('timeline.' + i + '.text', $event)"></textarea></label>
+                          <app-image-field label="Ảnh" [src]="r?.image" [base]="base()" (changed)="putImage('timeline.' + i + '.image', $event)" />
+                        </fieldset>
+                      }
+                      <button type="button" class="add-row" (click)="addRow('timeline', { year: '', title: '', text: '', image: '' })">＋ Thêm cột mốc</button>
+                    </div>
+                  }
+
+                  <!-- ── Mừng cưới ── -->
+                  @case ('gift') {
+                    @for (p of sides; track p.side) {
+                      <fieldset class="group">
+                        <legend>{{ p.house }} <em>để trống STK nếu không nhận</em></legend>
+                        <div class="row2">
+                          <label class="field"><span>Ngân hàng</span><input class="input" [value]="str('gift.' + p.side + '.bank')" (input)="input('gift.' + p.side + '.bank', $event)" placeholder="VD: Vietcombank" /></label>
+                          <label class="field"><span>Số tài khoản</span><input class="input" inputmode="numeric" [value]="str('gift.' + p.side + '.accountNumber')" (input)="input('gift.' + p.side + '.accountNumber', $event)" /></label>
+                        </div>
+                        <label class="field"><span>Chủ tài khoản</span><input class="input" [value]="str('gift.' + p.side + '.holder')" (input)="input('gift.' + p.side + '.holder', $event)" placeholder="VIẾT HOA KHÔNG DẤU" /></label>
+                        <app-image-field label="Mã QR" hint="Ảnh chụp mã QR từ app ngân hàng" [qr]="true" [src]="val('gift.' + p.side + '.qr')" [base]="base()" (changed)="putImage('gift.' + p.side + '.qr', $event, '')" />
+                      </fieldset>
+                    }
+                  }
+
+                  <!-- ── Lời cảm ơn ── -->
+                  @case ('thanks') {
+                    <app-image-field label="Ảnh lời cảm ơn" hint="Ảnh khép lại thiệp" [src]="val('images.thanks')" [base]="base()" (changed)="putImage('images.thanks', $event)" />
+                  }
+
+                  <!-- ── Tiêu đề & RSVP ── -->
+                  @case ('settings') {
+                    <label class="field">
+                      <span>Tiêu đề khi gửi link <em>để trống = “Tên chú rể & Tên cô dâu”</em></span>
+                      <input class="input" [value]="str('site.title')" (input)="input('site.title', $event)" />
+                    </label>
+                    <label class="field">
+                      <span>Mô tả khi gửi link</span>
+                      <textarea class="input" rows="2" [value]="str('site.description')" (input)="input('site.description', $event)"></textarea>
+                    </label>
+                    <label class="field">
+                      <span>Link nhận xác nhận tham dự <em>Google Apps Script (không bắt buộc)</em></span>
+                      <input class="input" type="url" [value]="str('rsvp.endpoint')" (input)="input('rsvp.endpoint', $event)" placeholder="https://script.google.com/macros/s/…/exec" />
+                    </label>
+                  }
+                }
+              </div>
+            }
+          </section>
+        }
+      }
+    </aside>
+
+    <!-- ═════ phải: thiệp thật ═════ -->
+    <div class="stage">
+      <div class="phone">
+        <span class="notch" aria-hidden="true"></span>
+        <div class="screen">
+          <iframe #frame class="frame" [class.on]="front() === 0" title="Xem trước thiệp" allow="autoplay"></iframe>
+          <iframe #frame class="frame" [class.on]="front() === 1" title="Xem trước thiệp" allow="autoplay"></iframe>
+          @if (previewBusy()) {
+            <span class="updating"><i></i>Đang cập nhật thiệp…</span>
+          }
+        </div>
+      </div>
+      <p class="stage-note">Bấm thẳng lên thiệp để sửa phần đó · đang sửa: <b>{{ activeTitle() }}</b></p>
+    </div>
+
+    <button type="button" class="toggle-preview" (click)="showPreview.set(!showPreview())">
+      {{ showPreview() ? 'Quay lại chỉnh' : 'Xem thiệp' }}
+    </button>
+  </div>
+} @else if (loaded()) {
+  <div class="container missing">
+    <p>Không tìm thấy mẫu thiệp này.</p>
+    <a class="btn btn--primary" routerLink="/mau-thiep">Xem các mẫu thiệp</a>
+  </div>
+}
