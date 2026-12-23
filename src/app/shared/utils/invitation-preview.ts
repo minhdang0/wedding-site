@@ -62,12 +62,13 @@ export function runInvitationPreview(frame: HTMLIFrameElement, cfg: TemplatePrev
   function startScroll() {
     const speed = cfg.scrollSpeed ?? 70; // px mỗi giây
     const el = doc.scrollingElement || doc.documentElement;
-    let last = performance.now();
+    // đồng hồ của iframe (rAF của thiệp tính giờ từ lúc thiệp nạp, khác đồng hồ trang chính)
+    let last = win.performance.now();
     let pausedUntil = 0;
     let y = el.scrollTop;
     const step = (now: number) => {
       if (stopped) return;
-      const dt = Math.min(64, now - last);
+      const dt = Math.max(0, Math.min(64, now - last));
       last = now;
       if (now > pausedUntil) {
         const max = el.scrollHeight - win.innerHeight;

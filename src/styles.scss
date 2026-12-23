@@ -21,6 +21,7 @@
   --f-ui: 'Be Vietnam Pro', system-ui, sans-serif;
   --f-serif: 'Cormorant Garamond', Georgia, serif;
   --f-script: 'Great Vibes', cursive;
+  --f-num: 'Manrope', 'Be Vietnam Pro', system-ui, sans-serif;
 }
 
 *,
@@ -170,5 +171,45 @@ img {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* =========================================================
+   Số chạy: mỗi chữ số là một cột 0–9 trượt dọc (xem shared/utils/roll-number.ts).
+   Chỉ dùng transform nên không phải tính lại bố cục khi đang chạy.
+   ========================================================= */
+[data-count] {
+  font-family: var(--f-num);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.roll {
+  display: inline-flex;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.roll-d {
+  position: relative;
+  overflow: hidden;
+  overflow: clip;
+
+  > i {
+    visibility: hidden; /* giữ chỗ cho đúng bề rộng một chữ số */
+    font-style: normal;
+  }
+
+  > span {
+    position: absolute;
+    inset: 0 0 auto;
+    text-align: center;
+  }
+
+  b {
+    display: block;
+    margin: 0;
+    font: inherit;
+    line-height: inherit;
+    color: inherit;
   }
 }

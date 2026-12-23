@@ -61,6 +61,47 @@
   }
 
   /* ───────── 2. ĐẾM NGƯỢC: Ảnh dọc + tờ lịch khung cổ điển ───────── */
+  /** trái tim khoanh ngày cưới: .hd-body thân tim · .hd-pen nét bút vẽ quanh · .hd-wave gợn theo nhịp đập · .hd-mini tim bay lên */
+  const HEART_PATH = "M60 92C40 76 16 58 16 37C16 19 41 11 60 32C79 11 104 19 104 37C104 58 80 76 60 92Z";
+  const HEART =
+    '<svg class="hd" viewBox="0 0 120 108" aria-hidden="true"><defs><radialGradient id="hd-g" cx=".34" cy=".26" r=".85"><stop offset="0" style="stop-color:var(--cd-heart-hi)"/><stop offset=".55" style="stop-color:var(--cd-heart)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--cd-heart) 82%,#000)"/></radialGradient></defs>' +
+    [0, 1, 2, 3, 4].map(() => '<path class="hd-mini" d="M0 7C-4 4-8 1-8-3C-8-7-3-8 0-4C3-8 8-7 8-3C8 1 4 4 0 7Z"/>').join("") +
+    `<path class="hd-wave" d="${HEART_PATH}"/><g class="hd-body"><path fill="url(#hd-g)" d="${HEART_PATH}"/><path class="hd-shine" d="M27 38C27 31 32 27 39 27"/></g>` +
+    '<path class="hd-pen" pathLength="1" d="M65 96C42 81 7 62 7 35C7 9 40 1 59 24C78 0 114 8 113 36C112 60 84 78 55 97"/></svg>';
+
+  /** tim hiện ra: bút vẽ một vòng -> thân tim nảy lên -> đập theo nhịp, tim nhỏ bay lên (chỉ chạy khi đang nhìn thấy) */
+  function heartMotion() {
+    const day = $("#sd-cal .is-day");
+    if (!day) return;
+    const q = gsap.utils.selector(day);
+    const minis = q(".hd-mini");
+    gsap.set(minis, { x: 60, y: 30 });
+    gsap.set([q(".hd-body"), q(".hd-wave")], { svgOrigin: "60 54" });
+    gsap.set(q(".hd-pen"), { strokeDasharray: 1, strokeDashoffset: 1 });
+    const beat = gsap.timeline({ paused: true, repeat: -1, repeatDelay: 0.7 })
+      .to(q(".hd-body"), { scale: 1.13, duration: 0.16, ease: "power2.out" })
+      .fromTo(q(".hd-wave"), { scale: 1, opacity: 0.7 }, { scale: 1.65, opacity: 0, duration: 1.1, ease: "power2.out" }, "<")
+      .to(q(".hd-body"), { scale: 1, duration: 0.2, ease: "power1.in" }, 0.16)
+      .to(q(".hd-body"), { scale: 1.08, duration: 0.15, ease: "power2.out" }, 0.4)
+      .to(q(".hd-body"), { scale: 1, duration: 0.5, ease: "power2.out" }, 0.55);
+    const fly = gsap.timeline({ paused: true, repeat: -1 });
+    minis.forEach((m, i) => {
+      const dir = i % 2 ? 1 : -1;
+      const at = i * 0.75;
+      fly.fromTo(m, { x: 60 + dir * (20 + i * 3), y: 24, scale: 0.35, rotation: 0, opacity: 0 }, { y: -30 - i * 4, scale: 0.95, rotation: dir * 18, duration: 2.6, ease: "sine.out" }, at)
+        .to(m, { x: 60 + dir * (50 + i * 2), duration: 2.6, ease: "sine.inOut" }, at)
+        .to(m, { opacity: 0.95, duration: 0.4 }, at)
+        .to(m, { opacity: 0, duration: 0.9 }, at + 1.7);
+    });
+    let ready = false;
+    let seen = false;
+    const run = () => [beat, fly].forEach((t) => (ready && seen ? t.play() : t.pause()));
+    gsap.timeline({ scrollTrigger: { trigger: day, start: "top 85%", once: true }, onComplete: () => ((ready = true), run()) })
+      .from([q(".hd-body"), q("strong")], { scale: 0, duration: 0.8, ease: "back.out(2.2)", stagger: 0.12 })
+      .to(q(".hd-pen"), { strokeDashoffset: 0, duration: 1.3, ease: "power2.inOut" }, 0.35);
+    new IntersectionObserver(([e]) => ((seen = e.isIntersecting), run())).observe(day);
+  }
+
   function calendar(box, d, md) {
     const first = new Date(Date.UTC(md.y, md.m - 1, 1));
     const days = new Date(Date.UTC(md.y, md.m, 0)).getUTCDate();
@@ -75,6 +116,7 @@
     for (let k = 0; k < lead; k++) grid.append(el("span"));
     for (let k = 1; k <= days; k++) {
       const s = el("span", k === md.day ? "is-day" : "", { textContent: String(k) });
+      if (k === md.day) s.innerHTML = `${HEART}<strong>${k}</strong>`;
       grid.append(s);
     }
     const foot = el("div", "sd-cal-f");
@@ -269,6 +311,7 @@
     gsap.registerPlugin(ScrollTrigger);
     const once = (trigger, start = "top 82%") => ({ trigger, start, once: true });
 
+    heartMotion();
     if ($(".tk")) gsap.from(".tk", { y: 60, rotate: (i) => (i % 2 ? 10 : -10), opacity: 0, stagger: 0.2, duration: 1.1, ease: "back.out(1.3)", scrollTrigger: once(".tk-list") });
     // Thank you: chữ tự viết từng nét như chữ ký rồi tô màu
     const sign = $(".ty3-sign text");

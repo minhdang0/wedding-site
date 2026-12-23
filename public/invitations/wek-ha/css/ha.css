@@ -33,6 +33,10 @@
   --page-w: min(100vw, 520px);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --app-h: 100vh;
+  /* đếm ngược: khung, dải ngày, giấy lịch, trái tim (css/extras.css) */
+  --cd-line: #c2a26a; --cd-line-2: #ead9ae; --cd-ribbon: #f8f3e6; --cd-ribbon-ink: #1f2a42; --cd-ribbon-deco: #b08f55;
+  --cd-ink: #f4eedf; --cd-sub: #dcc48f; --cd-sun: #e2cb92; --cd-heart: #c79d55; --cd-heart-hi: #f0dba6; --cd-heart-ink: #1a2234;
+  --cd-paper: linear-gradient(rgb(22 30 48 / 48%), rgb(22 30 48 / 48%)), url("../assets/img/backdrop-ha.webp"); --cd-ico: url("../assets/img/ha-icon.svg");
   --fall-kind: lotus; /* kiểu vật rơi: daisy | blossom | leaf | snow */
 }
 

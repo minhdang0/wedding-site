@@ -35,6 +35,10 @@
   --page-w: min(100vw, 520px);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --app-h: 100vh;
+  /* đếm ngược: khung, dải ngày, giấy lịch, trái tim (css/extras.css) */
+  --cd-line: #b5a79c; --cd-line-2: #ddd3ca; --cd-ribbon: #5f5650; --cd-ribbon-ink: #fbf7f3; --cd-ribbon-deco: #d9cbbf;
+  --cd-ink: #443e3a; --cd-sub: #8a7f76; --cd-sun: #a3796c; --cd-heart: #a8766a; --cd-heart-hi: #cfa598; --cd-heart-ink: #fffaf6;
+  --cd-paper: linear-gradient(rgb(252 249 247 / 74%), rgb(252 249 247 / 74%)), url("../assets/img/backdrop-xuan.webp"); --cd-ico: url("../assets/img/lily-icon.svg");
   --fall-kind: lily; /* kiểu vật rơi: daisy | blossom | leaf | snow */
 }
 

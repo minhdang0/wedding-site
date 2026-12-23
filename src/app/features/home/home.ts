@@ -1,8 +1,9 @@
-import { Component, DestroyRef, ElementRef, computed, effect, inject } from '@angular/core';
+import { Component, DestroyRef, ElementRef, computed, effect, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TemplateService } from '../../core/services/template.service';
 import { TemplateCard } from '../../shared/components/template-card/template-card';
 import { SectionTitle } from '../../shared/components/section-title/section-title';
+import { prepareRollNumber } from '../../shared/utils/roll-number';
 import { VndPipe } from '../../shared/pipes/vnd.pipe';
 
 /* GSAP được nạp sẵn từ public/vendor (xem src/index.html), không cần npm */
@@ -30,12 +31,15 @@ export class Home {
 
   protected readonly templates = this.store.templates;
   protected readonly featured = computed(() => this.templates().slice(0, 4));
-  /** tường thiệp hero: 3 cột, mỗi cột lệch thứ tự mẫu và lặp 2 lần để trôi vòng không đứt */
+  /**
+   * Tường thiệp hero: 3 cột, mỗi cột 5 mẫu lệch nhau, lặp 2 lần để trôi vòng không đứt.
+   * Giữ cột ngắn: cột quá dài thì trình duyệt không vẽ kịp phần ngoài màn hình, hiện ô trống.
+   */
   protected readonly wall = computed(() => {
     const t = this.templates();
     if (!t.length) return [];
     return [0, 1, 2].map((c) => {
-      const col = t.map((_, i) => t[(i + c * 2) % t.length]);
+      const col = Array.from({ length: 5 }, (_, i) => t[(i + c * 3) % t.length]);
       return [...col, ...col];
     });
   });
@@ -68,6 +72,27 @@ export class Home {
     { no: '03', title: 'Nhận link thiệp', text: 'Gửi link qua Zalo, Messenger. Mỗi khách có thể có link mang tên riêng.' },
   ];
 
+  /** phần "tự chỉnh thiệp": những gì sửa được ở /chinh-thiep */
+  protected readonly canEdit = [
+    { title: 'Tên và gia đình hai bên', text: 'Điền một lần, mọi chỗ trên thiệp đổi theo.' },
+    { title: 'Ảnh bìa và album', text: 'Tải ảnh cưới lên, kéo thả để sắp xếp.' },
+    { title: 'Ngày giờ và địa điểm', text: 'Lịch và đồng hồ đếm ngược tự tính lại.' },
+    { title: 'Lời nhắn và mừng cưới', text: 'Thư ngỏ, số tài khoản và mã QR của hai bạn.' },
+  ];
+
+  /* ô gõ thử: chỉ minh hoạ trên trang chủ, không lưu */
+  protected readonly groom = signal('Minh Quân');
+  protected readonly bride = signal('Ngọc Diệp');
+  protected readonly date = signal('2027-03-14');
+  protected readonly photo = signal(0);
+  protected readonly dateText = computed(() => this.date().split('-').reverse().join(' . ') || 'Ngày cưới');
+  protected readonly trialPhotos = computed(() =>
+    ['wek-xuan', 'wek-thu', 'wed-rose', 'wek-2']
+      .map((id) => this.templates().find((t) => t.id === id))
+      .filter((t) => !!t)
+      .map((t) => t.thumb || t.poster),
+  );
+
   protected readonly features = [
     { icon: '🎵', title: 'Nhạc nền', text: 'Bài hát của hai bạn phát khi khách mở thiệp.' },
     { icon: '📷', title: 'Album ảnh', text: 'Album ảnh cưới xem ngay trên điện thoại.' },
@@ -91,15 +116,21 @@ export class Home {
     const destroy = inject(DestroyRef);
     let ctx: { revert(): void } | null = null;
     let started = false;
-    destroy.onDestroy(() => ctx?.revert());
+    destroy.onDestroy(() => {
+      this.destroyed = true;
+      ctx?.revert();
+      this.observers.forEach((o) => o.disconnect());
+      this.loops.forEach((a) => a.cancel());
+    });
 
     // chạy hiệu ứng khi dữ liệu mẫu đã có và DOM đã vẽ xong
     effect(() => {
       if (started || !this.templates().length) return;
       started = true;
       setTimeout(async () => {
+        this.setupNumbers();
         const gsap = await waitGsap();
-        if (!gsap) return this.showStatic();
+        if (!gsap || this.destroyed) return;
         if (win.ScrollTrigger) gsap.registerPlugin(win.ScrollTrigger);
         if (win.SplitText) gsap.registerPlugin(win.SplitText);
         ctx = gsap.context(() => this.animate(gsap), this.host.nativeElement);
@@ -107,13 +138,56 @@ export class Home {
     });
   }
 
-  /** không có GSAP: hiện số cuối luôn */
-  private showStatic() {
-    this.host.nativeElement.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => (el.textContent = this.fmt(el)));
+  private readonly observers: IntersectionObserver[] = [];
+  private readonly loops: Animation[] = [];
+  private destroyed = false;
+
+  /** hiệu ứng lặp vô hạn chỉ chạy khi phần đó đang trên màn hình (đỡ tốn GPU khi đã cuộn qua) */
+  private runWhileVisible(el: Element | null, loops: Animation[]) {
+    if (!el) return;
+    const io = new IntersectionObserver((entries) => {
+      const on = entries[entries.length - 1].isIntersecting;
+      loops.forEach((a) => (on ? a.play() : a.pause()));
+    });
+    io.observe(el);
+    this.observers.push(io);
   }
 
-  private fmt(el: HTMLElement, v = Number(el.dataset['count'] || 0)) {
-    return Math.round(v).toLocaleString('vi-VN') + (el.dataset['suffix'] || '');
+  /**
+   * Trôi vòng vô hạn bằng Web Animations trên thuộc tính translate: trình duyệt tự chạy trên GPU,
+   * không tốn luồng chính như tween GSAP lặp vô hạn. transform vẫn để trống cho GSAP dùng.
+   */
+  private loop(el: Element, from: string, to: string, seconds: number): Animation {
+    const a = el.animate([{ translate: from }, { translate: to }], { duration: seconds * 1000, iterations: Infinity });
+    this.loops.push(a);
+    return a;
+  }
+
+  /** số chạy: dựng sẵn ở 0, lướt tới mới chạy một lần (không cần GSAP) */
+  private setupNumbers() {
+    if (this.destroyed) return;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const runs = new Map<Element, () => void>();
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          io.unobserve(e.target);
+          runs.get(e.target)?.();
+        }),
+      { rootMargin: '0px 0px -10% 0px' },
+    );
+    this.host.nativeElement.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
+      const value = Number(el.dataset['count'] || 0);
+      if (still) {
+        el.textContent = value.toLocaleString('vi-VN');
+        return;
+      }
+      const run = prepareRollNumber(el, value);
+      runs.set(el, () => run(el.closest('.hero') ? 700 : 150));
+      io.observe(el);
+    });
+    this.observers.push(io);
   }
 
   private animate(gsap: Gsap) {
@@ -122,20 +196,6 @@ export class Home {
     const qa = (s: string) => Array.from(root.querySelectorAll<HTMLElement>(s));
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const ST = !!win.ScrollTrigger;
-
-    /* ---------- số chạy ---------- */
-    const countUp = (el: HTMLElement, delay = 0) => {
-      const o = { v: 0 };
-      el.textContent = this.fmt(el, 0);
-      gsap.to(o, {
-        v: Number(el.dataset['count'] || 0),
-        duration: reduce ? 0 : 2.2,
-        delay,
-        ease: 'power3.out',
-        onUpdate: () => (el.textContent = this.fmt(el, o.v)),
-        scrollTrigger: ST && !el.closest('.hero') ? { trigger: el, start: 'top 90%', once: true } : undefined,
-      });
-    };
 
     /* ---------- HERO: chữ hiện từng ký tự, tường thiệp trồi lên rồi trôi vòng ---------- */
     const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
@@ -149,19 +209,26 @@ export class Home {
     } else {
       tl.from(lines, { y: 40, opacity: 0, duration: 1, stagger: 0.2 }, 0.2);
     }
-    tl.from('.hero .kicker, .hero .lead, .hero .cta .btn, .hero .big', { opacity: 0, y: 24, duration: 0.9, stagger: 0.1 }, 0.6)
-      .from('.wall .col', { yPercent: 30, opacity: 0, duration: 1.6, stagger: 0.15, ease: 'expo.out' }, 0);
-    qa('.hero [data-count]').forEach((el) => countUp(el, 1));
+    // không tween thẳng .btn: nút có transition transform riêng, GSAP sẽ để nút lệch chỗ
+    tl.from('.hero .kicker, .hero .lead, .hero .cta, .hero .big', { opacity: 0, y: 24, duration: 0.9, stagger: 0.1 }, 0.6);
 
     if (!reduce) {
       // 3 cột trôi ngược chiều nhau; rê chuột lên tường thì chậm lại để khách nhìn kỹ
+      // (không dùng GSAP trên .col: GSAP gộp translate của vòng trôi vào transform -> cột lệch chỗ)
       const cols = qa('.wall .col').map((c, k) => {
+        c.animate([{ opacity: 0, transform: 'translateY(30%)' }, { opacity: 1, transform: 'none' }], {
+          duration: 1600,
+          delay: k * 150,
+          easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+          fill: 'backwards',
+        });
         const up = k % 2 === 0;
-        return gsap.fromTo(c, { yPercent: up ? 0 : -50 }, { yPercent: up ? -50 : 0, duration: 40 + k * 6, ease: 'none', repeat: -1 });
+        return this.loop(c, up ? '0 0' : '0 -50%', up ? '0 -50%' : '0 0', 22 + k * 3.5);
       });
       const wall = q('.wall');
-      wall?.addEventListener('pointerenter', () => cols.forEach((t) => gsap.to(t, { timeScale: 0.2, duration: 0.6 })));
-      wall?.addEventListener('pointerleave', () => cols.forEach((t) => gsap.to(t, { timeScale: 1, duration: 0.6 })));
+      this.runWhileVisible(q('.hero'), cols);
+      wall?.addEventListener('pointerenter', () => cols.forEach((a) => a.updatePlaybackRate(0.2)));
+      wall?.addEventListener('pointerleave', () => cols.forEach((a) => a.updatePlaybackRate(1)));
 
       // cuộn: chữ lùi lên, tường trôi chậm hơn tạo chiều sâu
       if (ST) {
@@ -170,20 +237,32 @@ export class Home {
       }
 
       // dải tên mẫu chạy ngang, cuộn nhanh thì chạy nhanh hơn
-      const mq = gsap.to('.marquee-track', { xPercent: -50, duration: 40, ease: 'none', repeat: -1 });
-      if (ST) {
-        const T = win.ScrollTrigger as { create(o: object): unknown };
-        T.create({
-          start: 0,
-          end: 'max',
-          onUpdate: (s: { getVelocity(): number }) =>
-            gsap.to(mq, { timeScale: 1 + Math.min(5, Math.abs(s.getVelocity()) / 300), duration: 0.2, overwrite: true, onComplete: () => gsap.to(mq, { timeScale: 1, duration: 1.2 }) }),
-        });
+      const track = q('.marquee-track');
+      if (track) {
+        const mq = this.loop(track, '0 0', '-50% 0', 40);
+        this.runWhileVisible(q('.marquee'), [mq]);
+        if (ST) {
+          const T = win.ScrollTrigger as { create(o: object): unknown };
+          let rate = 1;
+          let calm = 0;
+          const setRate = (r: number) => {
+            if (r !== rate) mq.updatePlaybackRate((rate = r));
+          };
+          T.create({
+            trigger: '.marquee',
+            start: 'top bottom',
+            end: 'bottom top',
+            onUpdate: (s: { getVelocity(): number }) => {
+              setRate(1 + Math.min(5, Math.round(Math.abs(s.getVelocity()) / 300)));
+              clearTimeout(calm);
+              calm = window.setTimeout(() => setRate(1), 200);
+            },
+          });
+        }
       }
     }
 
     /* ---------- các phần bên dưới ---------- */
-    qa('.stats [data-count], .styles [data-count], .price [data-count]').forEach((el) => countUp(el));
     if (ST && !reduce) {
       gsap.from('.stat', { y: 50, opacity: 0, duration: 1, stagger: 0.12, ease: 'power3.out', scrollTrigger: { trigger: '.stats', start: 'top 85%' } });
       qa('.reveal-group').forEach((g) =>
@@ -191,6 +270,8 @@ export class Home {
       );
       gsap.from('.steps li', { y: 60, opacity: 0, duration: 1, stagger: 0.2, ease: 'power3.out', scrollTrigger: { trigger: '.steps', start: 'top 80%' } });
       gsap.from('.steps-line', { scaleX: 0, ease: 'none', scrollTrigger: { trigger: '.steps', start: 'top 80%', end: 'bottom 60%', scrub: 0.6 } });
+      gsap.from('.selfedit-copy > *', { y: 40, opacity: 0, duration: 1, stagger: 0.08, ease: 'power3.out', scrollTrigger: { trigger: '.selfedit', start: 'top 80%' } });
+      gsap.from('.trial', { y: 70, opacity: 0, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: '.trial', start: 'top 85%' } });
       gsap.from('.price', { y: 60, opacity: 0, scale: 0.96, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: '.price', start: 'top 85%' } });
       gsap.from('.banner', { y: 60, opacity: 0, scale: 0.96, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: '.banner', start: 'top 90%' } });
     }

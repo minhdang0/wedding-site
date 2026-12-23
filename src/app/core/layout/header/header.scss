@@ -2,8 +2,8 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgb(252 248 246 / 88%);
-  backdrop-filter: blur(10px);
+  /* không dùng backdrop-filter: phải làm mờ lại mỗi khung hình khi nền phía sau chuyển động -> giật trên máy yếu */
+  background: rgb(252 248 246 / 96%);
   border-bottom: 1px solid var(--line);
 }
 

@@ -34,17 +34,6 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition:
-    opacity 0.6s ease,
-    transform 0.8s var(--ease);
-
-  .tcard:hover & {
-    transform: scale(1.04);
-  }
-
-  &.is-hidden {
-    opacity: 0;
-  }
 }
 
 /* thiệp thật chạy ở kích thước điện thoại rồi thu nhỏ vừa thẻ */
@@ -134,6 +123,10 @@
   .tcard:hover &,
   .tcard.is-active & {
     opacity: 0;
+  }
+
+  .tcard:hover &.is-loading {
+    opacity: 1;
   }
 }
 

@@ -18,6 +18,8 @@
     "badge": "Mới",
     "url": "invitations/wek-xuan/index.html",
     "poster": "invitations/wek-xuan/assets/img/vuon-nang/cong-hoa.webp",
+    "cover": "covers/wek-xuan.webp",
+    "thumb": "covers/wek-xuan-thumb.webp",
     "preview": {
       "openSelector": "#gate-seal",
       "openDelay": 3200
@@ -67,6 +69,8 @@
     "views": 1935,
     "url": "invitations/wek-ha/index.html",
     "poster": "invitations/wek-ha/assets/img/vuon-nang/xe-cuoi.webp",
+    "cover": "covers/wek-ha.webp",
+    "thumb": "covers/wek-ha-thumb.webp",
     "preview": {
       "openSelector": "#gate-seal",
       "openDelay": 3200
@@ -117,6 +121,8 @@
     "badge": "Bán chạy",
     "url": "invitations/wek-thu/index.html",
     "poster": "invitations/wek-thu/assets/img/vuon-nang/ben-ho.webp",
+    "cover": "covers/wek-thu.webp",
+    "thumb": "covers/wek-thu-thumb.webp",
     "preview": {
       "openSelector": "#gate-seal",
       "openDelay": 3200
@@ -166,6 +172,8 @@
     "views": 1764,
     "url": "invitations/wek-dong/index.html",
     "poster": "invitations/wek-dong/assets/img/vuon-nang/dem-nen.webp",
+    "cover": "covers/wek-dong.webp",
+    "thumb": "covers/wek-dong-thumb.webp",
     "preview": {
       "openSelector": "#gate-seal",
       "openDelay": 3200
@@ -216,6 +224,8 @@
     "badge": "Cao cấp",
     "url": "invitations/wed-rose/index.html",
     "poster": "invitations/wed-rose/assets/img/vuon-nang/cua-so.webp",
+    "cover": "covers/wed-rose.webp",
+    "thumb": "covers/wed-rose-thumb.webp",
     "preview": {
       "openSelector": "#envelope",
       "openDelay": 5600
@@ -269,6 +279,8 @@
     "views": 2890,
     "url": "invitations/wek-1/index.html",
     "poster": "invitations/wek-1/assets/img/vuon-nang/chay-tren-co.webp",
+    "cover": "covers/wek-1.webp",
+    "thumb": "covers/wek-1-thumb.webp",
     "preview": {
       "openSelector": "#open-invitation",
       "openDelay": 5400
@@ -323,6 +335,8 @@
     "views": 2275,
     "url": "invitations/wek-2/index.html",
     "poster": "invitations/wek-2/assets/img/vuon-nang/duoi-mua.webp",
+    "cover": "covers/wek-2.webp",
+    "thumb": "covers/wek-2-thumb.webp",
     "preview": {
       "openSelector": "#op-open",
       "openDelay": 3600
@@ -376,6 +390,8 @@
     "views": 3540,
     "url": "invitations/wek-hs1/index.html",
     "poster": "invitations/wek-hs1/assets/img/vuon-nang/bong-nang.webp",
+    "cover": "covers/wek-hs1.webp",
+    "thumb": "covers/wek-hs1-thumb.webp",
     "preview": {
       "openSelector": "#gate-seal",
       "openDelay": 3000
@@ -424,6 +440,8 @@
     "views": 0,
     "url": "invitations/wek-moc-lan/index.html",
     "poster": "invitations/wek-moc-lan/assets/img/letter.webp",
+    "cover": "covers/wek-moc-lan.webp",
+    "thumb": "covers/wek-moc-lan-thumb.webp",
     "preview": {
       "openSelector": "#gate-seal",
       "openDelay": 5350

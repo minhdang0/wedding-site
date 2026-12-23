@@ -16,8 +16,12 @@ export interface WeddingTemplate {
   badge?: 'Mới' | 'Bán chạy' | 'Cao cấp';
   /** Đường dẫn tới trang thiệp (index.html) */
   url: string;
-  /** Ảnh bìa hiện trên thẻ khi chưa rê chuột */
+  /** Ảnh cưới đại diện của mẫu */
   poster: string;
+  /** Ảnh chụp màn cổng 390x693, hiện trên thẻ khi chưa rê chuột (thiếu thì dùng poster) */
+  cover?: string;
+  /** poster thu nhỏ (rộng 480px) cho tường ảnh trang chủ (thiếu thì dùng poster) */
+  thumb?: string;
   preview: TemplatePreview;
   features: string[];
   /** Cấu hình trang chỉnh thiệp (/chinh-thiep/:id) */

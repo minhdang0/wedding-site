@@ -152,12 +152,18 @@ export function bindPreviewPicking<K extends string>(
  * CẬP NHẬT TỨC THÌ: sửa chữ / đổi ảnh thì thay thẳng vào thiệp đang hiện,
  * không phải dựng lại thiệp. Lần đầu sửa một ô: tìm mọi chỗ trên thiệp đang
  * hiện giá trị cũ và ghi nhớ; các lần gõ sau chỉ cần thay đúng những chỗ đó.
- * Không tìm thấy (chữ bị tách từng ký tự để làm hiệu ứng, giá trị cũ rỗng…)
- * -> trả về false để trình chỉnh dựng lại thiệp.
+ * Cùng một tên có thể vừa ở chỗ chữ thường (bìa, chân trang) vừa ở chỗ bị hiệu ứng tách từng ký tự
+ * (phần introduce) -> luôn tìm cả hai kiểu.
+ * Không tìm thấy (giá trị cũ rỗng, chuỗi quá ngắn…) -> trả về false để trình chỉnh dựng lại thiệp.
  * ───────────────────────────────────────────────────────────── */
 interface TextSpot {
   node: Text;
   parts: string[]; // nội dung node tách theo giá trị cũ
+}
+interface AttrSpot {
+  el: Element;
+  name: string;
+  parts: string[];
 }
 interface ImgSpot {
   el: Element;
@@ -167,6 +173,7 @@ interface ImgSpot {
 
 export class LivePatcher {
   private readonly text = new Map<string, TextSpot[]>();
+  private readonly attrs = new Map<string, AttrSpot[]>();
   private readonly imgs = new Map<string, ImgSpot[]>();
   private titleParts: Map<string, string[]> = new Map();
 
@@ -185,7 +192,7 @@ export class LivePatcher {
       const needle = (oldVal || '').trim();
       if (needle.length < 2) return false;
       // chỉ khớp nguyên cụm (không dính chữ cái hai bên) -> gõ "Ng" không đụng vào "Nguyễn"
-      const esc = needle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const esc = needle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+');
       const re = new RegExp(`(?<![\\p{L}\\p{N}])${esc}(?![\\p{L}\\p{N}])`, 'u');
       spots = [];
       const walker = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT, {
@@ -198,15 +205,17 @@ export class LivePatcher {
       }
       // tiêu đề tab (site.title có tên dâu rể)
       if (re.test(doc.title)) this.titleParts.set(path, doc.title.split(new RegExp(re.source, 'gu')));
-      if (!spots.length) spots = this.findSplit(doc, re);
+      spots.push(...this.findSplit(doc, re, needle.length, spots.map((s) => s.node)));
       if (!spots.length || spots.length > 40) return false; // không thấy, hoặc chuỗi quá chung chung
       this.text.set(path, spots);
+      this.attrs.set(path, this.findAttrs(doc, re));
     }
     const val = newVal ?? '';
     spots.forEach((s) => {
       if (s.node.nodeType === Node.TEXT_NODE) s.node.nodeValue = s.parts.join(val);
       else (s.node as unknown as HTMLElement).textContent = s.parts.join(val);
     });
+    this.attrs.get(path)?.forEach((s) => s.el.setAttribute(s.name, s.parts.join(val)));
     const tp = this.titleParts.get(path);
     if (tp) doc.title = tp.join(val);
     return true;
@@ -214,15 +223,18 @@ export class LivePatcher {
 
   /**
    * Chữ bị hiệu ứng tách thành từng từ / ký tự (SplitText…): không node chữ nào chứa nguyên cụm.
-   * Tìm phần tử nhỏ nhất có nội dung chứa cụm đó và thay cả phần tử (hiệu ứng đã chạy xong).
+   * Tìm phần tử nhỏ nhất có nội dung chứa cụm đó và thay cả phần tử.
+   * Bỏ qua phần tử chứa chỗ đã tìm thấy ở dạng chữ thường (found) và khối có nội dung khác ngoài chữ bị tách.
    */
-  private findSplit(doc: Document, re: RegExp): TextSpot[] {
+  private findSplit(doc: Document, re: RegExp, needleLength: number, found: Text[]): TextSpot[] {
     const all = re.source;
     const hits: Element[] = [];
     doc.body.querySelectorAll('*').forEach((el) => {
       if (/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|SVG)$/i.test(el.tagName)) return;
       const t = el.textContent || '';
       if (t.length > 600 || !re.test(t)) return;
+      if (found.some((n) => el.contains(n))) return;
+      if (t.trim().length > needleLength + 80 || el.querySelector('img,svg,canvas,input,button,a,iframe')) return;
       // chỉ lấy phần tử sâu nhất: không có phần tử con nào cũng chứa cụm này
       for (const c of Array.from(el.children)) if (re.test(c.textContent || '')) return;
       hits.push(el);
@@ -231,6 +243,18 @@ export class LivePatcher {
       node: el as unknown as Text,
       parts: (el.textContent || '').split(new RegExp(all, 'gu')),
     }));
+  }
+
+  /** nhãn cho trình đọc màn hình và chữ thay ảnh: aria-label (SplitText tự thêm), alt, title */
+  private findAttrs(doc: Document, re: RegExp): AttrSpot[] {
+    const spots: AttrSpot[] = [];
+    doc.body.querySelectorAll('[aria-label],[alt],[title]').forEach((el) => {
+      for (const name of ['aria-label', 'alt', 'title']) {
+        const v = el.getAttribute(name);
+        if (v && re.test(v)) spots.push({ el, name, parts: v.split(new RegExp(re.source, 'gu')) });
+      }
+    });
+    return spots;
   }
 
   /** ảnh đơn (ảnh cô dâu, chú rể, QR, lời cảm ơn…): true nếu đã thay */

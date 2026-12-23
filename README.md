@@ -32,7 +32,7 @@ Sửa thiệp xong thì chạy lại `npm run sync` (hoặc khởi động lại
 | Liên hệ | `/lien-he` | Form liên hệ + câu hỏi thường gặp (`#faq`) |
 | Yêu thích | `/yeu-thich` | Mẫu đã bấm ♡ |
 
-**Xem thử khi rê chuột:** thẻ mẫu nạp thiệp vào iframe thu nhỏ, tắt tiếng, tự bấm mở cổng,
+**Xem thử khi rê chuột:** bình thường thẻ chỉ hiện ảnh chụp màn cổng (`public/covers/<id>.webp`); rê chuột mới nạp thiệp vào iframe thu nhỏ, mỗi lúc chỉ một thiệp chạy, tắt tiếng, tự bấm mở cổng,
 chờ hiệu ứng mở xong rồi cuộn chầm chậm từ trên xuống; hết trang thì quay lại đầu.
 Trên điện thoại (không có rê chuột) dùng nút **Xem thử** trên thẻ.
 Thiệp phải chạy cùng tên miền với trang (đã lo bằng `npm run sync`), nếu không trình duyệt sẽ không cho điều khiển iframe.
@@ -72,6 +72,7 @@ wedding-site/
 2. Thêm một mục vào `public/data/templates.json`:
    - `id` trùng tên thư mục, `url`: `invitations/wek-moi/index.html`
    - `poster`: ảnh bìa trong thư mục thiệp
+   - `cover`: ảnh chụp màn cổng cỡ 390×693 (đặt trong `public/covers`), `thumb`: poster thu nhỏ rộng 480px. Không có thì dùng `poster`. Đổi thiết kế cổng thì chụp lại `cover`
    - `preview.openSelector`: phần tử bấm để mở cổng (vd `#gate-seal`)
    - `preview.openDelay`: số ms chờ hiệu ứng mở cổng chạy xong
    - `editor.sections`: mỗi nhóm dữ liệu trong trang chỉnh thiệp ứng với phần tử nào trong thiệp (để thiệp tự cuộn tới), `null` nếu thiệp không có phần đó

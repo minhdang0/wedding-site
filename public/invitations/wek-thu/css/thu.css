@@ -33,6 +33,10 @@
   --page-w: min(100vw, 520px);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --app-h: 100vh;
+  /* đếm ngược: khung, dải ngày, giấy lịch, trái tim (css/extras.css) */
+  --cd-line: #9aa992; --cd-line-2: #d3dccd; --cd-ribbon: #46533f; --cd-ribbon-ink: #f7f8f2; --cd-ribbon-deco: #c3d0b6;
+  --cd-ink: #353d30; --cd-sub: #6f7d67; --cd-sun: #7f8f55; --cd-heart: #64794f; --cd-heart-hi: #a9ba90; --cd-heart-ink: #fbfcf6;
+  --cd-paper: linear-gradient(rgb(248 249 246 / 70%), rgb(248 249 246 / 70%)), url("../assets/img/backdrop-thu.webp"); --cd-ico: url("../assets/img/thu-icon.svg");
   --fall-kind: leaf; /* kiểu vật rơi: daisy | blossom | leaf | snow */
 }
 

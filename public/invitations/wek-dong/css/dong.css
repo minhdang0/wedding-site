@@ -33,6 +33,10 @@
   --page-w: min(100vw, 520px);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --app-h: 100vh;
+  /* đếm ngược: khung, dải ngày, giấy lịch, trái tim (css/extras.css) */
+  --cd-line: #b48f9f; --cd-line-2: #e4cdd7; --cd-ribbon: #fbf4f6; --cd-ribbon-ink: #4a2636; --cd-ribbon-deco: #986b7e;
+  --cd-ink: #f8ecf1; --cd-sub: #d9b7c5; --cd-sun: #e6bccb; --cd-heart: #b3667f; --cd-heart-hi: #e3adbf; --cd-heart-ink: #ffffff;
+  --cd-paper: linear-gradient(rgb(58 30 42 / 45%), rgb(58 30 42 / 45%)), url("../assets/img/backdrop-dong.webp"); --cd-ico: url("../assets/img/dong-icon.svg");
   --fall-kind: snow; /* kiểu vật rơi: daisy | blossom | leaf | snow */
 }
 

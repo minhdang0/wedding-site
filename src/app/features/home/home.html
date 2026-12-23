@@ -25,7 +25,7 @@
         <div class="col">
           @for (t of col; track $index) {
             <a class="tile" [routerLink]="['/mau-thiep', t.id]" tabindex="-1">
-              <img [src]="t.poster" alt="" />
+              <img [src]="t.thumb || t.poster" alt="" decoding="async" />
               <span>{{ t.name }}</span>
             </a>
           }
@@ -100,6 +100,52 @@
         </li>
       }
     </ol>
+  </div>
+</section>
+
+<section class="container block" id="tu-chinh-thiep">
+  <div class="selfedit">
+    <div class="selfedit-copy">
+      <p class="kicker">Make it yours</p>
+      <h2>Thiệp của hai bạn, hai bạn tự chỉnh được</h2>
+      <p class="muted">Mở mẫu bất kỳ, sửa ở cột bên trái và xem thiệp thật thay đổi ngay bên cạnh. Không cần biết thiết kế.</p>
+      <ul class="can">
+        @for (c of canEdit; track c.title) {
+          <li>
+            <b>{{ c.title }}</b>
+            <span>{{ c.text }}</span>
+          </li>
+        }
+      </ul>
+      <div>
+        <a class="btn btn--primary" routerLink="/chinh-thiep">Mở trang chỉnh thiệp</a>
+        <p class="selfedit-note">Chỉnh thử miễn phí. Bản nháp tự lưu trên trình duyệt bạn đang dùng.</p>
+      </div>
+    </div>
+
+    <div class="trial">
+      <div class="trial-form">
+        <label>Tên chú rể <input class="input" maxlength="24" autocomplete="off" [value]="groom()" (input)="groom.set($any($event.target).value)" /></label>
+        <label>Tên cô dâu <input class="input" maxlength="24" autocomplete="off" [value]="bride()" (input)="bride.set($any($event.target).value)" /></label>
+        <label>Ngày cưới <input class="input" type="date" [value]="date()" (input)="date.set($any($event.target).value)" /></label>
+        <fieldset class="photos">
+          <legend>Ảnh bìa</legend>
+          @for (p of trialPhotos(); track p; let i = $index) {
+            <button type="button" [class.is-on]="photo() === i" [attr.aria-pressed]="photo() === i" [attr.aria-label]="'Chọn ảnh ' + (i + 1)" (click)="photo.set(i)">
+              <img [src]="p" alt="" loading="lazy" decoding="async" />
+            </button>
+          }
+        </fieldset>
+      </div>
+      <div class="mini">
+        <img [src]="trialPhotos()[photo()]" alt="Ảnh bìa thiệp xem thử" loading="lazy" decoding="async" />
+        <div class="mini-text">
+          <small>Trân trọng kính mời</small>
+          <p>{{ groom() || 'Chú rể' }}<br />&amp;<br />{{ bride() || 'Cô dâu' }}</p>
+          <time [attr.datetime]="date()">{{ dateText() }}</time>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 

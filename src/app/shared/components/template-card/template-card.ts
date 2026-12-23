@@ -14,9 +14,10 @@ const PHONE_H = 693;
 
 /**
  * Thẻ mẫu thiệp.
- * - Thẻ lướt tới màn hình: nạp thiệp thật, dừng ở màn cổng (thấy con dấu sáp).
- * - Rê chuột (hoặc bấm "Xem thử" trên điện thoại): tự bấm mở cổng -> thiệp cuộn chầm chậm từ trên xuống.
- * - Rời chuột: nạp lại thiệp để quay về màn cổng.
+ * - Bình thường: chỉ là ảnh chụp màn cổng (template.cover), KHÔNG có iframe.
+ * - Rê chuột (hoặc bấm "Xem thử" trên điện thoại): nạp thiệp thật -> tự bấm mở cổng -> cuộn chầm chậm.
+ * - Rời chuột / cuộn khỏi thẻ / mở thẻ khác: bỏ iframe, quay về ảnh.
+ * Mỗi lúc chỉ MỘT thẻ có thiệp đang chạy: mỗi thiệp có canvas, GSAP, nhạc riêng nên nhiều iframe cùng lúc làm máy yếu bị giật.
  */
 @Component({
   selector: 'app-template-card',
@@ -35,9 +36,12 @@ export class TemplateCard {
   protected readonly favorites = inject(FavoriteService);
   private readonly views = inject(ViewService);
 
-  /** đã lướt tới -> nạp thiệp */
-  protected readonly visible = signal(false);
-  /** thiệp đã nạp xong (đang hiện màn cổng) */
+  /** thẻ duy nhất đang chạy thiệp thật */
+  private static running: TemplateCard | null = null;
+
+  /** đang có thiệp thật (iframe) trong thẻ */
+  protected readonly live = signal(false);
+  /** thiệp đã nạp xong */
   protected readonly ready = signal(false);
   /** đang chạy xem thử */
   protected readonly playing = signal(false);
@@ -49,28 +53,18 @@ export class TemplateCard {
   protected readonly viewCount = computed(() => this.views.total(this.template().id, this.template().views));
 
   private readonly screen = viewChild<ElementRef<HTMLElement>>('screen');
-  private readonly frame = viewChild<ElementRef<HTMLIFrameElement>>('frame');
   private stopPreview: () => void = () => {};
   private enterTimer = 0;
-  private wantPlay = false;
-  /** đang nạp lại thiệp (giữ hình cũ trên thẻ, không nháy ảnh bìa) */
-  private reloading = false;
 
   constructor() {
     const ro = new ResizeObserver(() => {
       const w = this.screen()?.nativeElement.clientWidth;
       if (w) this.scale.set(w / PHONE_W);
     });
-    // chỉ nạp thiệp khi thẻ sắp lướt tới màn hình
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          this.visible.set(true);
-          io.disconnect();
-        }
-      },
-      { rootMargin: '300px 0px' },
-    );
+    // cuộn khỏi thẻ (điện thoại không có "rời chuột") -> dừng thiệp
+    const io = new IntersectionObserver((entries) => {
+      if (!entries[entries.length - 1].isIntersecting) this.stop();
+    });
     afterNextRender(() => {
       const el = this.screen()?.nativeElement;
       if (!el) return;
@@ -80,7 +74,7 @@ export class TemplateCard {
     inject(DestroyRef).onDestroy(() => {
       ro.disconnect();
       io.disconnect();
-      this.stopPreview();
+      this.stop();
     });
   }
 
@@ -92,40 +86,35 @@ export class TemplateCard {
 
   stop(): void {
     clearTimeout(this.enterTimer);
-    this.wantPlay = false;
-    if (!this.playing()) return;
+    if (TemplateCard.running === this) TemplateCard.running = null;
     this.stopPreview();
     this.stopPreview = () => {};
     this.playing.set(false);
-    // nạp lại để thiệp quay về màn cổng
-    const f = this.frame()?.nativeElement;
-    if (f) {
-      this.reloading = true;
-      f.contentWindow?.location.reload();
-    }
+    this.ready.set(false);
+    this.live.set(false);
   }
 
   toggle(event: Event): void {
     event.stopPropagation();
-    if (this.playing()) this.stop();
+    if (this.live()) this.stop();
     else this.play();
   }
 
   private play(): void {
-    this.visible.set(true);
-    this.wantPlay = true;
-    const f = this.frame()?.nativeElement;
-    if (!this.ready() || this.reloading || !f || this.playing()) return; // chưa nạp xong: onFrameLoad sẽ chạy tiếp
-    this.playing.set(true);
-    this.views.hit(this.template().id);
-    this.stopPreview = runInvitationPreview(f, this.template().preview);
+    if (this.live()) return;
+    TemplateCard.running?.stop();
+    TemplateCard.running = this;
+    this.live.set(true); // iframe nạp xong -> onFrameLoad mở cổng
   }
 
   onFrameLoad(frame: HTMLIFrameElement): void {
+    // lần load đầu là trang trống (about:blank) lúc iframe vừa được chèn, chưa phải thiệp
+    if (!this.live() || this.playing() || frame.contentWindow?.location.href === 'about:blank') return;
     prepareInvitation(frame);
-    this.reloading = false;
     this.ready.set(true);
-    if (this.wantPlay) this.play();
+    this.playing.set(true);
+    this.views.hit(this.template().id);
+    this.stopPreview = runInvitationPreview(frame, this.template().preview);
   }
 
   toggleFav(event: Event): void {

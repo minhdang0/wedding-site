@@ -73,63 +73,39 @@
 @media (prefers-reduced-motion: reduce) { .tk-in { transition: none; } .tk-hint { animation: none; } }
 
 /* =========================================================
-   LỜI CHÚC — phong bì nắp ren vỏ sò trên khay bạc chạm viền; lời chúc đổi BÊN TRONG lá thư
-   (wish-wall.js, data-mode="letter"). Lớp từ sau ra trước:
-   khay · khăn ren · thân sau · nắp ren (mở: sau thư / đóng: trước thư) · lá thư · túi trước chữ V · ngọc trai
+   LỜI CHÚC — phong bì vintage giấy cổ mép sờn, dấu sáp, nhành hoa baby khô (wish-wall.js, data-mode="letter").
+   Lớp từ sau ra trước: lòng phong bì · nắp mở · lá thư · túi trước · nắp đóng · hoa + dấu sáp
+   Ảnh: assets/img/letter/ (seal.webp theo màu từng mùa)
    ========================================================= */
-.ww--env {
-  --ww-on: var(--rose-900); --ww-serif: var(--f-serif); --ww-script: var(--f-script); --ww-ui: var(--f-ui);
-  --env: var(--rose-700);
-  --env-dark: color-mix(in srgb, var(--rose-700) 70%, #000);
-}
-/* cảnh: khay bạc chạm viền · khăn ren · phong bì mở nắp ren vỏ sò, lá thư nằm trong · chuỗi ngọc trai */
-.wl-scene { position: relative; width: min(100%, 410px); aspect-ratio: 1 / 1.06; margin: 0 auto 0.6rem; outline: none; touch-action: pan-y; }
-.wl-scene > * { position: absolute; }
-.wl-tray { left: -2%; top: 24%; width: 104%; height: auto; rotate: 3deg; filter: drop-shadow(0 16px 18px rgb(30 25 30 / 22%)) drop-shadow(0 2px 2px rgb(30 25 30 / 18%)); }
-.wl-doily { right: -3%; top: 14%; width: 60%; height: auto; rotate: 8deg; filter: drop-shadow(0 2px 3px rgb(60 50 40 / 16%)); animation: wl-spin 80s linear infinite; }
-@keyframes wl-spin { to { rotate: 368deg; } }
-.wl-pearls { left: 0; top: 2%; width: 100%; height: auto; pointer-events: none; z-index: 2; }
-/* phong bì: bồng bềnh nhẹ trên khay */
-.wl-env {
-  z-index: 1; left: 9%; top: 47%; width: 82%; aspect-ratio: 1.5; rotate: -5deg; perspective: 700px;
-  filter: drop-shadow(0 12px 12px rgb(30 15 20 / 30%)); animation: wl-float 5s ease-in-out infinite;
-}
+.ww--env { --ww-on: var(--rose-900); --ww-serif: var(--f-serif); --ww-script: var(--f-script); --ww-ui: var(--f-ui); }
+.wl-scene { position: relative; width: min(100%, 410px); aspect-ratio: 1 / 1.2; margin: 0 auto 1.4rem; outline: none; touch-action: pan-y; cursor: pointer; }
+.wl-scene:focus-visible { outline: 1px dashed var(--rose-500); outline-offset: 4px; }
+.wl-float { position: absolute; left: 6%; top: 43%; width: 88%; aspect-ratio: 960 / 733; container-type: inline-size; animation: wl-float 6s ease-in-out infinite; }
 @keyframes wl-float { 50% { translate: 0 -5px; } }
+.wl-env { position: absolute; inset: 0; }
+/* bóng đổ là một lớp riêng để không phải tính lại filter khi phong bì chuyển động */
+.wl-env::before { content: ""; position: absolute; inset: 6% 2% -3%; background: rgb(66 44 24 / 46%); filter: blur(14px); }
 .wl-env > * { position: absolute; }
-.wl-back { inset: 0; z-index: 1; background: linear-gradient(var(--env-dark), color-mix(in srgb, var(--env-dark) 80%, #000)); }
-/* nắp: mở = lật lên trên miệng phong bì (sau lá thư); đóng = gập xuống che miệng (trước lá thư) */
-.wl-flap {
-  left: 0; top: 0; z-index: 5; width: 100%; height: 63.5%; overflow: visible; transform-origin: 50% 0;
-  transition: transform 0.45s cubic-bezier(0.5, 0, 0.3, 1), filter 0.45s, z-index 0s 0.22s;
-}
-.wl-env:not(.is-shut) .wl-flap { transform: rotateX(180deg); z-index: 2; filter: brightness(0.8); }
-.wl-front { inset: 0; z-index: 4; width: 100%; height: 100%; overflow: visible; }
-.wl-t1 { font-family: var(--f-script); font-size: 34px; fill: #f6ead2; }
-.wl-t2 { font-family: var(--f-ui); font-size: 8px; letter-spacing: 0.24em; text-transform: uppercase; fill: #f1e2c6; opacity: 0.9; }
-/* túi chứa lá thư: cắt phần thư ở dưới đáy phong bì */
-.wl-pocket { left: 6%; right: 6%; top: -30%; bottom: 3%; z-index: 3; overflow: hidden; }
-.wl-letter {
-  position: absolute; left: 0; right: 0; top: 2px; height: calc(100% - 2px); box-sizing: border-box; padding: 12px 15px 0; text-align: center; color: #3a302c;
-  background: linear-gradient(#fffdf7, #fffdf7) padding-box, repeating-linear-gradient(45deg, #ece2d0 0 2px, #fffdf7 2px 5px) border-box;
-  border: 5px solid transparent;
-  box-shadow: 0 2px 6px rgb(0 0 0 / 14%), inset 0 0 0 1px color-mix(in srgb, var(--rose-700) 20%, transparent);
-  transition: transform 0.65s cubic-bezier(0.34, 1.35, 0.5, 1);
-}
-/* trượt hẳn xuống dưới miệng chữ V của túi */
-.wl-letter.is-in { transform: translateY(72%); transition: transform 0.45s cubic-bezier(0.55, 0, 0.45, 1); }
-/* đổi lời chúc: chỉ chữ trong thư mờ đi rồi hiện lại, lá thư đứng yên */
-.wl-letter > * { transition: opacity 0.38s ease, transform 0.38s ease, filter 0.38s ease; }
-.wl-letter.is-swap > * { opacity: 0; transform: translateY(-4px); filter: blur(2px); }
-.wl-letter.is-new { box-shadow: 0 0 0 2px #e9d3a3, 0 2px 6px rgb(0 0 0 / 14%); }
-.wl-hi { margin: 0; padding-top: 0; font-family: var(--f-ui); font-size: 8px; letter-spacing: 0.18em; text-transform: uppercase; white-space: nowrap; color: var(--rose-500); }
-.wl-msg {
-  margin: 4px 0 0; font-family: var(--f-serif); font-style: italic; font-size: 15px; line-height: 1.36;
-  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere;
-}
-.wl-from { margin: 2px 0 0; }
-.wl-name { display: block; font-family: var(--f-script); font-size: 24px; line-height: 1.1; color: var(--rose-700); }
-.wl-time { display: block; font-family: var(--f-ui); font-size: 7.5px; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.55; }
-@media (prefers-reduced-motion: reduce) { .wl-letter, .wl-flap { transition: none; } .wl-env, .wl-doily { animation: none; } }
+.wl-env img { display: block; width: 100%; max-width: none; }
+.wl-back, .wl-pocket { left: 0; top: 0; }
+.wl-in { left: 0; top: -68.6%; width: 100%; transform-origin: 50% 97.6%; visibility: hidden; }
+.wl-flap { left: 0; top: 0; width: 100%; transform-origin: 50% 2.2%; }
+.wl-clip { left: 6.5%; right: 6.5%; top: -90%; bottom: 3%; overflow: hidden; }
+.wl-letter { position: absolute; left: 0; right: 0; top: 48.6%; height: 74%; background: url("../assets/img/letter/letter.webp") center / 100% 100%; }
+.wl-text { box-sizing: border-box; height: 64%; padding: 4% 9% 0; display: flex; flex-direction: column; justify-content: center; text-align: center; color: #45372a; }
+.wl-text > * { transition: opacity 0.38s ease, transform 0.38s ease; }
+.wl-text.is-swap > * { opacity: 0; transform: translateY(-6px); }
+.wl-hi { margin: 0; font-family: var(--f-ui); font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; white-space: nowrap; color: #8a6f4e; }
+.wl-msg { margin: 7px 0 0; font-family: var(--f-serif); font-style: italic; font-weight: 500; font-size: clamp(14px, 5.4cqw, 19px); line-height: 1.36; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.wl-from { margin: 9px 0 0; }
+.wl-name { display: block; font-family: var(--f-script); font-size: 8.8cqw; line-height: 1.15; color: var(--rose-700); }
+.wl-time { display: block; font-family: var(--f-ui); font-size: 8.5px; letter-spacing: 0.14em; color: #8a6f4e; }
+.wl-name.is-long { font-size: 6.6cqw; }
+.wl-letter.is-new .wl-time { font-weight: 600; }
+.wl-bloom { left: 50%; top: 64%; width: 0; height: 0; }
+.wl-env .wl-sprig { position: absolute; width: 34.5cqw; left: -16.6cqw; top: -48.4cqw; transform-origin: 48% 98%; transform: rotate(33deg); }
+.wl-env .wl-seal { position: absolute; width: 24.4cqw; left: -12.2cqw; top: -12.2cqw; transform: rotate(8deg); }
+@media (prefers-reduced-motion: reduce) { .wl-float { animation: none; } .wl-text > * { transition: none; } }
 
 /* =========================================================
    THANK YOU — scrapbook: khung oval · lịch · polaroid · ngọc trai
@@ -243,8 +219,6 @@
   background:var(--rose-900);color:var(--cream);border-radius:10cqw;
   outline:1px solid #fffa;outline-offset:-1cqw;height:13cqw;
 }
-#countdown aside svg {width:5cqw;transform:rotate(75deg);flex:none}
-#countdown aside svg:last-child {transform:scaleX(-1) rotate(75deg)}
 #countdown .sd-stamp {font-size:6cqw;letter-spacing:.12em;white-space:nowrap}
 #sd-cal {margin:10cqw 3cqw 0;color:var(--rose-900);text-align:center}
 #countdown .sd-month {display:flex;align-items:center;justify-content:center;gap:3cqw;margin:0 0 2cqw;font:400 9cqw/1.35 "Great Vibes",cursive}
@@ -252,9 +226,7 @@
 #countdown .sd-month::before,#countdown .sd-month::after {content:"";height:1px;background:currentColor;opacity:.45;flex:1}
 #countdown .sd-cal-g {display:grid;grid-template-columns:repeat(7,1fr);font-size:5cqw;line-height:1}
 #countdown .sd-cal-g span {height:8cqw;display:grid;place-items:center;position:relative}
-#countdown .sd-cal-g .day {font:500 max(10px,2.5cqw) "Be Vietnam Pro",Arial;letter-spacing:.12em;color:var(--rose-700);border-bottom:1px solid #94775455;margin-bottom:1.3cqw}
-#countdown .is-day {color:#fffaf0;isolation:isolate;padding-bottom:.35cqw}
-#countdown .is-day:before {content:"";position:absolute;z-index:-1;width:10cqw;height:9cqw;top:-.4cqw;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 36'%3E%3Cpath fill='%23942e28' d='M20 35C16 31 0 21 0 11C0 0 13 -4 20 6C27 -4 40 0 40 11C40 21 24 31 20 35Z'/%3E%3C/svg%3E") center/contain no-repeat}
+#countdown .sd-cal-g .day {font:500 max(10px,2.5cqw) "Be Vietnam Pro",Arial;letter-spacing:.12em;color:var(--cd-sub);border-bottom:1px solid var(--cd-line);margin-bottom:1.3cqw}
 #countdown .sd-cal-f {font-size:2.6cqw;border-top:3px double #94775488;margin-top:3cqw;padding-top:3cqw}
 #countdown time {font:italic 5cqw Georgia}
 
@@ -273,46 +245,51 @@
 #countdown.sd::before {display:none}
 #countdown header {position:relative;isolation:isolate;width:100%;border-radius:42cqw 42cqw 2cqw 2cqw;overflow:hidden;display:flex;text-align:left;align-items:end;color:#fffbef}
 #countdown header img, #countdown header::after {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-#countdown header::after {content:"";z-index:-1;background:linear-gradient(transparent 30%,#21150924 42%,#28170bb5 65%,#21150882)}
+#countdown header::after {content:"";z-index:-1;background:linear-gradient(transparent 30%,color-mix(in srgb,var(--rose-900) 16%,transparent) 42%,color-mix(in srgb,color-mix(in srgb,var(--rose-900) 80%,#000) 72%,transparent) 66%,color-mix(in srgb,color-mix(in srgb,var(--rose-900) 80%,#000) 58%,transparent))}
 #countdown .units .long {font-size:10cqw}
 #countdown .sd-btn {margin:4cqw 0 5cqw;background:transparent;color:var(--rose-900);letter-spacing:.18em;font-size:max(10px,2.5cqw)}
 #countdown .sd-btn:hover {background:var(--rose-900);color:var(--cream)}
 
 /* Countdown — hoa và bướm */
-#countdown .sd-cal-f{border-top:1px solid #92786560;font-size:2.45cqw;padding:2cqw 0 0}
+#countdown .sd-cal-f{border-top:1px solid var(--cd-line);font-size:2.45cqw;padding:2cqw 0 0}
 #countdown .sd-btn{margin:3cqw 0 4cqw}
 #countdown .sd-cal-g span{font-weight:600}
-#countdown .is-day:before{background-size:contain}
 #countdown .sd-month:after,#countdown .sd-month:before{display:none}
 #countdown .sd-cal-g .day{font:500 2.6cqw 'Be Vietnam Pro';letter-spacing:.08em}
-#countdown .sd-cal-g span:nth-child(7n):not(.day,.is-day){color:#9b4b51}
-#countdown .sd-cal-g .is-day{color:white}
+#countdown .sd-cal-g span:nth-child(7n):not(.day,.is-day){color:var(--cd-sun)}
 #countdown .sd-month small{font:500 5.4cqw "Cormorant Garamond"}
-#countdown .sd-cal-g span.is-day{isolation:isolate}
-#countdown .sd-cal-g .is-day:before{z-index:-1}
 #countdown .sd-month{white-space:nowrap}
-#countdown .sd-cal-g .is-day{font-weight:600}
 #countdown.sd{padding:9cqw 0 3cqw}
 #countdown .ttl{margin-bottom:6cqw}
 #countdown .sd-frame{border:none;padding:0;margin:0 6cqw}
 #countdown .sd-portrait{height:119cqw}
-#countdown header{border:1px solid #ac8658;outline:1px solid #edcda0;outline-offset:-1.6cqw;border-radius:44cqw 44cqw 0 0}
+#countdown header{border:1px solid var(--cd-line);outline:1px solid var(--cd-line-2);outline-offset:-1.6cqw;border-radius:44cqw 44cqw 0 0}
 #countdown .units div{height:13.5cqw}
 #countdown .units{padding-bottom:10cqw}
 #countdown .sd-portrait:before,#countdown .sd-portrait:after,#sd-cal:after,#sd-cal:before{content:"";position:absolute;pointer-events:none;z-index:3;background:center/contain no-repeat;filter:drop-shadow(0 2px 2px #2d13062a)}
 #countdown .sd-portrait:before{background-image:url(../assets/img/countdown/hoa.webp);width:32cqw;height:32cqw;left:-5cqw;top:1cqw;transform:rotate(-10deg)}
 #countdown .sd-portrait:after{background-image:url(../assets/img/countdown/buom.webp);width:15cqw;height:14cqw;right:1cqw;top:10cqw;transform:rotate(25deg)}
-#countdown aside{z-index:4;left:12%;right:12%;height:14cqw;background:#50212a;color:#fff5e2;outline:1px solid #d0a674;outline-offset:-1.1cqw;border:1px solid #c69b63;border-radius:2cqw 7cqw;box-shadow:0 3px 5px #32150833}
+#countdown aside{z-index:4;left:12%;right:12%;height:14cqw;background:var(--cd-ribbon);color:var(--cd-ribbon-ink);outline:1px solid var(--cd-line);outline-offset:-1.1cqw;border:1px solid var(--cd-line);border-radius:2cqw 7cqw;box-shadow:0 3px 6px rgb(0 0 0 / 18%)}
 #countdown .sd-stamp{font-size:5.4cqw}
-#countdown aside svg{color:#f2d09b}
-#sd-cal{position:relative;margin:0;padding:10cqw 6cqw 6cqw;border:1px solid #b48f60;outline:1px solid #be966a;outline-offset:-1.6cqw;border-radius:0 0 10cqw 10cqw;color:#592936}
+/* hoạ tiết riêng từng mùa: linh lan · sen · lá phong · bông tuyết */
+#countdown .sd-ico{flex:none;width:7cqw;height:7cqw;background:var(--cd-ribbon-deco);-webkit-mask:var(--cd-ico) center/contain no-repeat;mask:var(--cd-ico) center/contain no-repeat}
+#countdown .sd-ico:last-child{transform:scaleX(-1)}
+#sd-cal{position:relative;margin:0;padding:10cqw 6cqw 6cqw;border:1px solid var(--cd-line);outline:1px solid var(--cd-line);outline-offset:-1.6cqw;border-radius:0 0 10cqw 10cqw;color:var(--cd-ink);background:var(--cd-paper);background-size:auto,cover;background-position:center}
 #sd-cal:after{background-image:url(../assets/img/countdown/hoa.webp);width:21cqw;height:21cqw;right:-5cqw;bottom:-5cqw;transform:scaleX(-1)}
 #sd-cal:before{background-image:url(../assets/img/countdown/buom.webp);width:12cqw;height:11cqw;left:-4cqw;bottom:1cqw;transform:rotate(-28deg)}
 #countdown .sd-month{font-size:9cqw;margin-bottom:0}
-#countdown .sd-month:before,#countdown .sd-month:after{display:block;background:#be966a}
+#countdown .sd-month:before,#countdown .sd-month:after{display:block;background:var(--cd-line)}
 #countdown .sd-cal-f{margin:3cqw 7cqw 0 5cqw;letter-spacing:.07em;gap:2cqw;justify-content:center}
 #countdown .sd-cal-f span:first-child{display:none}
 #countdown .sd-cal-g span{height:7cqw;font-size:4.6cqw}
 #countdown .sd-cal-g .day{font-size:2.5cqw}
-#countdown .is-day:before{height:8cqw;top:-.4cqw}
 #countdown .sd-btn{margin-top:7cqw}
+
+/* Trái tim khoanh ngày cưới: thân tim + nét bút vẽ quanh, đập nhịp, tim nhỏ bay lên (season-extras.js) */
+#countdown .sd-cal-g .is-day{z-index:2;color:var(--cd-heart-ink)}
+#countdown .is-day strong{position:relative;font-weight:700;font-size:4.9cqw;translate:0 -.35cqw}
+.hd{position:absolute;left:50%;top:50%;width:12.4cqw;height:11.16cqw;margin:-5.4cqw 0 0 -6.2cqw;overflow:visible;pointer-events:none;filter:drop-shadow(0 .6cqw .7cqw rgb(0 0 0 / 22%))}
+.hd-wave{fill:none;stroke:var(--cd-heart);stroke-width:2;opacity:0}
+.hd-shine{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;opacity:.5}
+.hd-pen{fill:none;stroke:var(--cd-heart);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.hd-mini{fill:var(--cd-heart);opacity:0}
